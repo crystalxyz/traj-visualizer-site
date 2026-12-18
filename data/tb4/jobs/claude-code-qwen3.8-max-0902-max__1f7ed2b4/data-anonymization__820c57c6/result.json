@@ -1,0 +1,134 @@
+{
+    "id": "0a1f795a-5184-45e3-8c10-ae16363523f6",
+    "task_name": "terminal-bench/data-anonymization",
+    "trial_name": "data-anonymization__820c57c6",
+    "trial_uri": "file:///work/trials/33ddbf63-57e9-4a52-a71d-d88a6ce0c050/data-anonymization__820c57c6",
+    "task_id": {
+        "path": "/tmp/hosted-harbor-task-890idtl6/task"
+    },
+    "source": "terminal-bench/terminal-bench",
+    "task_checksum": "01e2d707a4173c0ca64e815016835c4ec307befb60229164d036332d8fa56349",
+    "config": {
+        "task": {
+            "path": "/tmp/hosted-harbor-task-890idtl6/task",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench/terminal-bench"
+        },
+        "trial_name": "data-anonymization__820c57c6",
+        "trials_dir": "/work/trials/33ddbf63-57e9-4a52-a71d-d88a6ce0c050",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "claude-code",
+            "import_path": null,
+            "model_name": "qwen/qwen3.8-max-0902",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.1.285",
+                "reasoning_effort": "max"
+            },
+            "env": {
+                "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
+                "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000",
+                "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": "hosted_harbor.isolation.environment:SupervisorEnvironment",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "33ddbf63-57e9-4a52-a71d-d88a6ce0c050",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "claude-code",
+        "version": "2.1.285",
+        "model_info": {
+            "name": "qwen3.8-max-0902",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 11411098,
+        "n_cache_tokens": 11083265,
+        "n_output_tokens": 229166,
+        "cost_usd": 15.268195250000005,
+        "model_usage": {
+            "qwen/qwen3.8-max-0902": {
+                "n_input_tokens": 11411098,
+                "n_cache_tokens": 11083265,
+                "n_output_tokens": 229166,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-09-30T22:20:37.641530Z",
+    "finished_at": "2026-10-01T00:42:31.934394Z",
+    "environment_setup": {
+        "started_at": "2026-09-30T22:20:37.727220Z",
+        "finished_at": "2026-09-30T22:20:46.553572Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-09-30T22:20:46.553664Z",
+        "finished_at": "2026-09-30T22:23:50.336514Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-09-30T22:23:50.463249Z",
+        "finished_at": "2026-10-01T00:33:22.981254Z"
+    },
+    "verifier": {
+        "started_at": "2026-10-01T00:35:07.555121Z",
+        "finished_at": "2026-10-01T00:42:31.934372Z"
+    },
+    "step_results": null
+}

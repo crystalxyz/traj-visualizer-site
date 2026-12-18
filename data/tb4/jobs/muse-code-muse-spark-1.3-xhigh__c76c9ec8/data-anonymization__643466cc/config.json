@@ -1,0 +1,23 @@
+{
+    "task": {
+        "path": "/tmp/hosted-harbor-task-9z4j8h41/task",
+        "source": "terminal-bench/terminal-bench"
+    },
+    "trial_name": "data-anonymization__643466cc",
+    "trials_dir": "/work/trials/87028ed2-2240-45a8-b2af-fdde9198445e",
+    "agent": {
+        "name": "muse-code",
+        "model_name": "meta/muse-spark-1.3",
+        "kwargs": {
+            "reasoning_effort": "xhigh"
+        },
+        "env": {
+            "META_API_KEY": "${META_API_KEY}"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "import_path": "hosted_harbor.isolation.environment:SupervisorEnvironment"
+    },
+    "job_id": "87028ed2-2240-45a8-b2af-fdde9198445e"
+}

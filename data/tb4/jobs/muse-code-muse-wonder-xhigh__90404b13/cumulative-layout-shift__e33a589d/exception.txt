@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/trial.py", line 613, in run
+    await self._prepare()
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/trial.py", line 651, in _prepare
+    self._validate_agent_capabilities()
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/trial.py", line 1792, in _validate_agent_capabilities
+    raise ValueError(
+ValueError: Agent 'muse-code' does not support skills; configured skills require capabilities.skills = True.

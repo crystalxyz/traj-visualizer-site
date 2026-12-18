@@ -1,0 +1,79 @@
+Trial cumulative-layout-shift__e33a589d failed: Agent 'muse-code' does not support skills; configured skills require capabilities.skills = True.
+Failed to download logs to /work/trials/e5eb418d-f660-4ae2-90b4-ec6e1427de6f/cumulative-layout-shift__e33a589d/agent: environment has not been started
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/trial.py", line 613, in run
+    await self._prepare()
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/trial.py", line 651, in _prepare
+    self._validate_agent_capabilities()
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/trial.py", line 1792, in _validate_agent_capabilities
+    raise ValueError(
+ValueError: Agent 'muse-code' does not support skills; configured skills require capabilities.skills = True.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/trial.py", line 833, in _download_role_logs
+    await self.agent_environment.download_dir(
+  File "/opt/harbor-src/hosted_harbor/isolation/environment.py", line 373, in download_dir
+    await self.service_download_dir(source_dir, target_dir)
+  File "/opt/harbor-src/hosted_harbor/isolation/environment.py", line 384, in service_download_dir
+    await self._download_dir_with_exclusions_impl(
+  File "/usr/local/lib/python3.12/site-packages/harbor/environments/base.py", line 1199, in _download_dir_with_exclusions_impl
+    result = await self.service_exec(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/harbor-src/hosted_harbor/isolation/environment.py", line 293, in service_exec
+    result = await self._call(
+             ^^^^^^^^^^^^^^^^^
+  File "/opt/harbor-src/hosted_harbor/isolation/environment.py", line 224, in _call
+    raise RuntimeError("environment has not been started")
+RuntimeError: environment has not been started
+Collecting main service artifacts
+Running collect hook in service 'main': 'rm -f /tmp/agent.patch /tmp/agent.patch.tmp && cd /app/barber-shop-site && git add -A && base=$(cat /root/.build_sha 2>/dev/null || git rev-list --max-parents=0 HEAD | tail -1) && [ -n "$base" ] && git diff --no-color --binary $base -- . \':(exclude)node_modules\' \':(exclude).next\' > /tmp/agent.patch.tmp 2>/dev/null && mv /tmp/agent.patch.tmp /tmp/agent.patch || true'
+Collect hook in service 'main' failed ('rm -f /tmp/agent.patch /tmp/agent.patch.tmp && cd /app/barber-shop-site && git add -A && base=$(cat /root/.build_sha 2>/dev/null || git rev-list --max-parents=0 HEAD | tail -1) && [ -n "$base" ] && git diff --no-color --binary $base -- . \':(exclude)node_modules\' \':(exclude).next\' > /tmp/agent.patch.tmp 2>/dev/null && mv /tmp/agent.patch.tmp /tmp/agent.patch || true'): environment has not been started
+Failed to download artifact '/logs/artifacts' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/trial.py", line 613, in run
+    await self._prepare()
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/trial.py", line 651, in _prepare
+    self._validate_agent_capabilities()
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/trial.py", line 1792, in _validate_agent_capabilities
+    raise ValueError(
+ValueError: Agent 'muse-code' does not support skills; configured skills require capabilities.skills = True.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/artifact_handler.py", line 351, in _download_artifact
+    await source_env.service_download_dir(
+  File "/opt/harbor-src/hosted_harbor/isolation/environment.py", line 384, in service_download_dir
+    await self._download_dir_with_exclusions_impl(
+  File "/usr/local/lib/python3.12/site-packages/harbor/environments/base.py", line 1199, in _download_dir_with_exclusions_impl
+    result = await self.service_exec(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/harbor-src/hosted_harbor/isolation/environment.py", line 293, in service_exec
+    result = await self._call(
+             ^^^^^^^^^^^^^^^^^
+  File "/opt/harbor-src/hosted_harbor/isolation/environment.py", line 224, in _call
+    raise RuntimeError("environment has not been started")
+RuntimeError: environment has not been started
+Failed to download artifact '/tmp/agent.patch' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/trial.py", line 613, in run
+    await self._prepare()
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/trial.py", line 651, in _prepare
+    self._validate_agent_capabilities()
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/trial.py", line 1792, in _validate_agent_capabilities
+    raise ValueError(
+ValueError: Agent 'muse-code' does not support skills; configured skills require capabilities.skills = True.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/harbor/trial/artifact_handler.py", line 359, in _download_artifact
+    await source_env.service_download_file(
+  File "/opt/harbor-src/hosted_harbor/isolation/environment.py", line 327, in service_download_file
+    handle = await self._call("download_file", source=source_path, service=service)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/harbor-src/hosted_harbor/isolation/environment.py", line 224, in _call
+    raise RuntimeError("environment has not been started")
+RuntimeError: environment has not been started

@@ -1,0 +1,25 @@
+{
+  "task": {
+    "path": "/tmp/hosted-harbor-task-4gugs8jg/task",
+    "source": "terminal-bench/terminal-bench"
+  },
+  "trial_name": "cumulative-layout-shift__afd6a5e0",
+  "trials_dir": "hosted-runs/3c35174a-3a05-4705-bf8e-c09a3d09f013",
+  "agent": {
+    "name": "claude-code",
+    "model_name": "anthropic/claude-opus-5",
+    "kwargs": {
+      "version": "2.1.273",
+      "reasoning_effort": "medium"
+    },
+    "env": {
+      "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000",
+      "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+    }
+  },
+  "environment": {
+    "type": "modal",
+    "import_path": "hosted_harbor.isolation.environment:SupervisorEnvironment"
+  },
+  "job_id": "3c35174a-3a05-4705-bf8e-c09a3d09f013"
+}

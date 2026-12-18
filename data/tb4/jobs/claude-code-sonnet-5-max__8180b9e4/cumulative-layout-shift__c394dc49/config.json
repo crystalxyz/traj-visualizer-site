@@ -1,0 +1,28 @@
+{
+    "task": {
+        "path": "/tmp/hosted-harbor-task-jn9mivcj/task",
+        "source": "terminal-bench/terminal-bench"
+    },
+    "trial_name": "cumulative-layout-shift__c394dc49",
+    "trials_dir": "hosted-runs/a5758f1a-9ef2-4100-9893-34a99c99bd9c",
+    "agent": {
+        "name": "claude-code",
+        "model_name": "anthropic/claude-sonnet-5",
+        "kwargs": {
+            "version": "2.1.231",
+            "reasoning_effort": "max"
+        },
+        "env": {
+            "CLAUDE_CODE_SIMPLE": "1",
+            "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "import_path": "hosted_harbor.modal_environment:HostedModalEnvironment",
+        "kwargs": {
+            "dynamic_network": true
+        }
+    },
+    "job_id": "a5758f1a-9ef2-4100-9893-34a99c99bd9c"
+}

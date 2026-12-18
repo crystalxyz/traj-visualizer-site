@@ -1,0 +1,26 @@
+{
+    "task": {
+        "path": "/tmp/hosted-harbor-task-wiotvot2/task",
+        "source": "terminal-bench/terminal-bench"
+    },
+    "trial_name": "cumulative-layout-shift__86304e68",
+    "trials_dir": "/work/trials/33ddbf63-57e9-4a52-a71d-d88a6ce0c050",
+    "agent": {
+        "name": "claude-code",
+        "model_name": "qwen/qwen3.8-max-0902",
+        "kwargs": {
+            "version": "2.1.285",
+            "reasoning_effort": "max"
+        },
+        "env": {
+            "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
+            "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000",
+            "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "import_path": "hosted_harbor.isolation.environment:SupervisorEnvironment"
+    },
+    "job_id": "33ddbf63-57e9-4a52-a71d-d88a6ce0c050"
+}

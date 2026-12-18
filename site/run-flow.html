@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Host for the slim-web-design `sequence/` template (vendor/slim, copied by its copy_deps.py; never edited here).
+     It lives in its own frame because the template's tokens.css styles :root and body and shares five variable names
+     with css/app.css. The Analysis tab (js/analysis.js) mounts the sequence (or, for the other views, a flow) into #seq through this frame's window. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run flow</title>
+<link rel="stylesheet" href="vendor/slim/references/tokens.css">
+<link rel="stylesheet" href="vendor/slim/references/effects.css">
+<link rel="stylesheet" href="vendor/slim/references/palettes.css">
+<link rel="stylesheet" href="vendor/slim/references/lines.css">
+<link rel="stylesheet" href="vendor/slim/templates/charts/charts.css">
+<link rel="stylesheet" href="vendor/slim/templates/charts/charts-dist-rel.css">
+<link rel="stylesheet" href="vendor/slim/templates/charts/charts-stats.css">
+<link rel="stylesheet" href="vendor/slim/templates/relseq/relseq.css">
+<link rel="stylesheet" href="vendor/slim/templates/sequence/sequence.css">
+<link rel="stylesheet" href="vendor/slim/templates/sequence/sequence-motifs.css">
+<link rel="stylesheet" href="vendor/slim/templates/flows/flows.css">
+<link rel="stylesheet" href="vendor/slim/templates/effects/gesture.css">
+<style>
+  /* the frame sits inside a panel of the host page: fill it, and let the panel's own ground show */
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; background: transparent; overflow: hidden; }
+  body::before { display: none; }
+  #seq { flex: 1; min-height: 0; display: flex; }
+</style>
+</head>
+<body>
+<div id="seq"></div>
+<script src="vendor/slim/templates/charts/charts-core.js"></script>
+<script src="vendor/slim/templates/charts/charts-basic.js"></script>
+<script src="vendor/slim/templates/charts/charts-dist.js"></script>
+<script src="vendor/slim/templates/charts/charts-rel.js"></script>
+<script src="vendor/slim/templates/charts/charts-sets-graph-time.js"></script>
+<script src="vendor/slim/templates/charts/charts-stats.js"></script>
+<script src="vendor/slim/templates/lines/arrows.js"></script>
+<script src="vendor/slim/templates/relseq/relseq.js"></script>
+<script src="vendor/slim/templates/sequence/sequence.js"></script>
+<script src="vendor/slim/templates/sequence/sequence-paths.js"></script>
+<script src="vendor/slim/templates/sequence/sequence-flow.js"></script>
+<script src="vendor/slim/templates/sequence/sequence-motifs.js"></script>
+<script src="vendor/slim/templates/flows/flows.js"></script>
+<script src="vendor/slim/templates/flows/flows-seq.js"></script>
+<script src="vendor/slim/templates/effects/lines.js"></script>
+<script src="vendor/slim/templates/effects/gesture.js"></script>
+<script src="vendor/slim/templates/effects/effects.js"></script>
+<script src="vendor/slim/templates/effects/cards.js"></script>
+</body>
+</html>

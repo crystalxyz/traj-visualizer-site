@@ -1,0 +1,86 @@
+{
+  "id": "d2829477-4b1e-4e4e-8a29-c91f935888f9",
+  "task_name": "terminal-bench/cumulative-layout-shift",
+  "trial_name": "cumulative-layout-shift__1d265ee8",
+  "trial_uri": "file:///root/hosted-runs/cf440c37-307c-4a9a-9baf-71d52572fab4/cumulative-layout-shift__1d265ee8",
+  "task_id": {
+    "path": "/tmp/hosted-harbor-task-h69x2n6h/task"
+  },
+  "source": "terminal-bench/terminal-bench",
+  "task_checksum": "1987c52231c8968faa66dbd51cc17ba5a57637cfbcd8a4c7d25d491ffde23557",
+  "config": {
+    "task": {
+      "path": "/tmp/hosted-harbor-task-h69x2n6h/task",
+      "source": "terminal-bench/terminal-bench"
+    },
+    "trial_name": "cumulative-layout-shift__1d265ee8",
+    "trials_dir": "hosted-runs/cf440c37-307c-4a9a-9baf-71d52572fab4",
+    "agent": {
+      "name": "claude-code",
+      "model_name": "anthropic/claude-opus-5",
+      "kwargs": {
+        "version": "2.1.273",
+        "reasoning_effort": "high"
+      },
+      "env": {
+        "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000",
+        "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+      }
+    },
+    "environment": {
+      "type": "modal",
+      "import_path": "hosted_harbor.isolation.environment:SupervisorEnvironment"
+    },
+    "job_id": "cf440c37-307c-4a9a-9baf-71d52572fab4"
+  },
+  "agent_info": {
+    "name": "claude-code",
+    "version": "2.1.273",
+    "model_info": {
+      "name": "claude-opus-5",
+      "provider": "anthropic"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 29085861,
+    "n_cache_tokens": 28094273,
+    "n_output_tokens": 144217,
+    "cost_usd": 23.849581500000014,
+    "model_usage": {
+      "claude-opus-5": {
+        "n_input_tokens": 29085861,
+        "n_cache_tokens": 28094273,
+        "n_output_tokens": 144217,
+        "cost_usd": 23.84958150000001
+      }
+    },
+    "rollout_details": null,
+    "metadata": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "exception_info": null,
+  "started_at": "2026-09-16T20:09:57.148317Z",
+  "finished_at": "2026-09-16T22:04:44.159665Z",
+  "environment_setup": {
+    "started_at": "2026-09-16T20:09:57.213483Z",
+    "finished_at": "2026-09-16T20:10:38.794648Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-09-16T20:10:38.794705Z",
+    "finished_at": "2026-09-16T20:10:51.000057Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-09-16T20:10:51.617090Z",
+    "finished_at": "2026-09-16T21:59:39.736389Z"
+  },
+  "verifier": {
+    "started_at": "2026-09-16T22:00:07.692264Z",
+    "finished_at": "2026-09-16T22:04:44.159406Z"
+  },
+  "step_results": null
+}
