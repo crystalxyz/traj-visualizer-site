@@ -1,0 +1,30 @@
+/* Rotate (rotate.js): the controls a turning figure puts in its view's header, and its labels' fades. */
+.rot-bar { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; order: 99; font: 500 11.5px/1 var(--f-ui, Inter, system-ui, sans-serif); color: var(--ink-2); white-space: nowrap; }
+.rot-bar button { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border: 1px solid var(--line-2, var(--line)); border-radius: 12px; background: var(--paper, transparent);
+  color: inherit; font: inherit; cursor: pointer; transition: background .12s var(--ease, ease), color .12s var(--ease, ease), border-color .12s var(--ease, ease); }
+/* quiet feedback: the figure answers the press on the next frame, the button only shows its pressed state */
+.rot-bar button:hover { background: var(--hl-sel); color: var(--accent); }
+.rot-bar button:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
+.rot-bar button[aria-disabled="true"] { opacity: .45; cursor: default; }
+.rot-bar button[aria-disabled="true"]:hover { background: var(--paper, transparent); color: inherit; }
+/* the speed steps: one segmented control, quieter until the figure turns */
+.rot-speed { display: inline-flex; border: 1px solid var(--line-2, var(--line)); border-radius: 12px; overflow: hidden; }
+.rot-bar:not(.on) .rot-sp { color: var(--ink-3); }
+.rot-speed .rot-sp { height: 22px; border: 0; border-radius: 0; padding: 0 8px; background: transparent; }
+.rot-speed .rot-sp + .rot-sp { border-left: 1px solid var(--line-2, var(--line)); }
+.rot-bar.on .rot-sp[aria-pressed="true"] { background: var(--accent-soft, var(--hl-sel)); color: var(--accent); }
+.rot-bar:not(.on) .rot-sp[aria-pressed="true"] { color: var(--ink); }
+.rot-play[aria-pressed="true"] { background: var(--accent-soft, var(--hl-sel)); color: var(--accent); border-color: transparent; }
+.rot-ic { display: inline-grid; width: 12px; height: 12px; }
+.rot-ic svg { width: 12px; height: 12px; fill: currentColor; }
+.rot-reset { width: 24px; padding: 0 !important; justify-content: center; }
+.rot-reset svg { width: 13px; height: 13px; }
+.rot-bar.idle { opacity: .5; }
+/* a chart's header row keeps its height while it holds the controls */
+.ch-top.empty:has(> .rot-bar) { min-height: 26px; margin-bottom: 6px; }
+/* the figure: grab it to turn it */
+.rot-svg .rot-fig { cursor: grab; }
+.rot-svg.rot-grabbing, .rot-svg.rot-grabbing * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+/* labels fade out where they would collide (or cross the top of a donut) and fade back in */
+:where(.rot-lab) { transition: opacity .24s var(--ease, ease); }
+.rot-lab.rot-off { opacity: 0 !important; pointer-events: none; }

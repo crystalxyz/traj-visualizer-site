@@ -1,0 +1,84 @@
+{
+  "id": "0b58f5e3-9177-446a-ab9e-1635aeabdceb",
+  "task_name": "terminal-bench/cumulative-layout-shift",
+  "trial_name": "cumulative-layout-shift__a1ae3f19",
+  "trial_uri": "file:///root/hosted-runs/0f01715e-2f98-40e3-836f-1ac4fdce39a4/cumulative-layout-shift__a1ae3f19",
+  "task_id": {
+    "path": "/tmp/hosted-harbor-task-io5b0aux/task"
+  },
+  "source": "terminal-bench/terminal-bench",
+  "task_checksum": "3d390f13ff5e71c9adf35a75031ed7e5757876651284a576ccfb82f0a6d54074",
+  "config": {
+    "task": {
+      "source": "terminal-bench/terminal-bench",
+      "name": "terminal-bench/cumulative-layout-shift",
+      "ref": "sha256:3d390f13ff5e71c9adf35a75031ed7e5757876651284a576ccfb82f0a6d54074"
+    },
+    "trial_name": "cumulative-layout-shift__a1ae3f19",
+    "trials_dir": "hosted-runs/0f01715e-2f98-40e3-836f-1ac4fdce39a4",
+    "agent": {
+      "name": "codex",
+      "model_name": "openai/gpt-6-astra",
+      "kwargs": {
+        "version": "0.151.0",
+        "reasoning_effort": "max"
+      },
+      "env": {
+        "OPENAI_PROJECT": "REDACTED_OPENAI_PROJECT",
+        "OPENAI_ORGANIZATION": "REDACTED_OPENAI_ORGANIZATION",
+        "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+      }
+    },
+    "environment": {
+      "type": "modal",
+      "import_path": "hosted_harbor.modal_environment:HostedModalEnvironment",
+      "kwargs": {
+        "dynamic_network": true,
+        "hosted_modal_proxy_name": "hh-proxy"
+      }
+    },
+    "job_id": "0f01715e-2f98-40e3-836f-1ac4fdce39a4"
+  },
+  "agent_info": {
+    "name": "codex",
+    "version": "0.151.0",
+    "model_info": {
+      "provider": "openai",
+      "name": "gpt-6-astra"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 20808230,
+    "n_cache_tokens": 20073316,
+    "n_output_tokens": 159717,
+    "cost_usd": 35.408306,
+    "rollout_details": null,
+    "metadata": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "exception_info": null,
+  "started_at": "2026-08-31T04:52:56.734381Z",
+  "finished_at": "2026-08-31T08:18:02.243933Z",
+  "environment_setup": {
+    "started_at": "2026-08-31T04:52:56.805713Z",
+    "finished_at": "2026-08-31T04:54:03.937368Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-08-31T04:54:03.937448Z",
+    "finished_at": "2026-08-31T04:54:54.247560Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-08-31T04:54:54.439873Z",
+    "finished_at": "2026-08-31T08:13:07.633845Z"
+  },
+  "verifier": {
+    "started_at": "2026-08-31T08:13:41.731248Z",
+    "finished_at": "2026-08-31T08:18:02.243918Z"
+  },
+  "step_results": null
+}

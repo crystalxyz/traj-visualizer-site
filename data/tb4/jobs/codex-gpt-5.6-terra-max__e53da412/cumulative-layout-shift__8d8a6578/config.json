@@ -1,0 +1,27 @@
+{
+    "task": {
+        "path": "/tmp/hosted-harbor-task-9qaatn09/task",
+        "source": "terminal-bench/terminal-bench"
+    },
+    "trial_name": "cumulative-layout-shift__8d8a6578",
+    "trials_dir": "hosted-runs/3de0aee9-6de7-4d94-83c4-ac5e789fe757",
+    "agent": {
+        "name": "codex",
+        "model_name": "openai/gpt-5.6-terra",
+        "kwargs": {
+            "version": "0.149.1",
+            "reasoning_effort": "max"
+        },
+        "env": {
+            "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "import_path": "hosted_harbor.modal_environment:HostedModalEnvironment",
+        "kwargs": {
+            "dynamic_network": true
+        }
+    },
+    "job_id": "3de0aee9-6de7-4d94-83c4-ac5e789fe757"
+}

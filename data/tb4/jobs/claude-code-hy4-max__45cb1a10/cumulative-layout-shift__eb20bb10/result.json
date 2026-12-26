@@ -1,0 +1,137 @@
+{
+    "id": "2ebd986c-64f3-428e-82b1-18af415479ce",
+    "task_name": "terminal-bench/cumulative-layout-shift",
+    "trial_name": "cumulative-layout-shift__eb20bb10",
+    "trial_uri": "file:///work/trials/cdf6c836-2cba-46ee-9d7f-a9c8a63f38f3/cumulative-layout-shift__eb20bb10",
+    "task_id": {
+        "path": "/tmp/hosted-harbor-task-iy3d4pth/task"
+    },
+    "source": "terminal-bench/terminal-bench",
+    "task_checksum": "1987c52231c8968faa66dbd51cc17ba5a57637cfbcd8a4c7d25d491ffde23557",
+    "config": {
+        "task": {
+            "path": "/tmp/hosted-harbor-task-iy3d4pth/task",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench/terminal-bench"
+        },
+        "trial_name": "cumulative-layout-shift__eb20bb10",
+        "trials_dir": "/work/trials/cdf6c836-2cba-46ee-9d7f-a9c8a63f38f3",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "claude-code",
+            "import_path": null,
+            "model_name": "openrouter/tencent/hy4",
+            "base_url": "https://openrouter.ai/api",
+            "model_api_key_name": "OPENROUTER_API_KEY",
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.1.311",
+                "reasoning_effort": "max"
+            },
+            "env": {
+                "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000",
+                "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": "hosted_harbor.isolation.environment:SupervisorEnvironment",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "cdf6c836-2cba-46ee-9d7f-a9c8a63f38f3",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "claude-code",
+        "version": "2.1.311",
+        "model_info": {
+            "name": "tencent/hy4",
+            "provider": "openrouter"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 20103125,
+        "n_cache_tokens": 19659328,
+        "n_output_tokens": 173624,
+        "cost_usd": 16.67075099999999,
+        "model_usage": {
+            "tencent/hy4": {
+                "n_input_tokens": 20103125,
+                "n_cache_tokens": 19659328,
+                "n_output_tokens": 173624,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-11-06T06:50:29.631235Z",
+    "finished_at": "2026-11-06T08:00:41.747919Z",
+    "environment_setup": {
+        "started_at": "2026-11-06T06:50:30.139609Z",
+        "finished_at": "2026-11-06T06:51:09.911632Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-06T06:51:09.911700Z",
+        "finished_at": "2026-11-06T06:51:21.797114Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-06T06:51:21.892626Z",
+        "finished_at": "2026-11-06T07:56:16.902009Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-06T07:56:32.766536Z",
+        "finished_at": "2026-11-06T08:00:41.747897Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,26 @@
+{
+    "task": {
+        "path": "/tmp/hosted-harbor-task-c8cfoy8c/task",
+        "source": "terminal-bench/terminal-bench"
+    },
+    "trial_name": "data-anonymization__65d8ef19",
+    "trials_dir": "/work/trials/ba2dfc40-f515-4f62-ba44-d0cca7bf323f",
+    "agent": {
+        "name": "mini-swe-agent",
+        "model_name": "openrouter/minimax/minimax-m3",
+        "base_url": "https://openrouter.ai/api/v1",
+        "model_api_key_name": "OPENROUTER_API_KEY",
+        "model_api_format": "openai_chat_completions",
+        "kwargs": {
+            "version": "2.4.6"
+        },
+        "env": {
+            "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "import_path": "hosted_harbor.isolation.environment:SupervisorEnvironment"
+    },
+    "job_id": "ba2dfc40-f515-4f62-ba44-d0cca7bf323f"
+}

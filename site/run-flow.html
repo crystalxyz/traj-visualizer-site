@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- Host for the slim-web-design `sequence/` template (vendor/slim, copied by its copy_deps.py; never edited here).
+     It lives in its own frame because the template's tokens.css styles :root and body and shares five variable names
+     with css/app.css. The Analysis tab (js/analysis.js) mounts the sequence (or, for the other views, a flow) into #seq through this frame's window. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run flow</title>
+<link rel="stylesheet" href="vendor/slim/references/tokens.css?v=fa534119d7">
+<link rel="stylesheet" href="vendor/slim/references/effects.css?v=cfdfd54e9a">
+<link rel="stylesheet" href="vendor/slim/references/palettes.css?v=9b40ef39a3">
+<link rel="stylesheet" href="vendor/slim/references/lines.css?v=f4b69dfb0e">
+<link rel="stylesheet" href="vendor/slim/templates/charts/charts.css?v=ac8223e1ea">
+<link rel="stylesheet" href="vendor/slim/templates/charts/charts-dist-rel.css?v=03b4d4532c">
+<link rel="stylesheet" href="vendor/slim/templates/charts/charts-stats.css?v=79712975f0">
+<link rel="stylesheet" href="vendor/slim/templates/relseq/relseq.css?v=c4bf9b7096">
+<link rel="stylesheet" href="vendor/slim/templates/sequence/sequence.css?v=79e9a29a8f">
+<link rel="stylesheet" href="vendor/slim/templates/sequence/sequence-motifs.css?v=ffaac2e492">
+<link rel="stylesheet" href="vendor/slim/templates/flows/flows.css?v=81e885310f">
+<link rel="stylesheet" href="vendor/slim/templates/effects/gesture.css?v=d1b4a7fefe">
+<style>
+  /* the frame sits inside a panel of the host page: fill it, and let the panel's own ground show */
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; background: transparent; overflow: hidden; }
+  body::before { display: none; }
+  /* a gutter on every side: the headline, the legend, the notes and the zoom controls otherwise touch the panel's edges.
+     Margin, not padding: the templates measure their host's clientWidth, which includes padding, and draw past the edge. */
+  #seq { flex: 1; min-height: 0; display: flex; margin: 4px 14px 10px; }
+  /* a drawing taller than the panel (js/runviews.js, tall): the frame scrolls */
+  body:has(#seq.tall) { overflow-y: auto; scrollbar-gutter: stable; scrollbar-width: thin; }
+  #seq.tall { flex: 1 0 auto; min-height: calc(100% - 14px); }
+  /* a long left-to-right drawing at full height (js/runviews.js, wide): the frame scrolls sideways */
+  body:has(#seq.wide) { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+  #seq.wide { flex: 1 0 auto; min-width: calc(100% - 28px); }
+  #seq.wide .fl-lanel { z-index: 3; }
+  /* the legend (failed, passed, skipped, goes back) stays in view too */
+  #seq.wide .fl-top { position: sticky; left: 14px; z-index: 4; align-self: flex-start; width: max-content; max-width: calc(100vw - 28px); }
+  #seq.wide .fl-ll { left: -20px; width: 130px; padding-left: 26px; box-sizing: border-box;
+    background: color-mix(in srgb, var(--c) 8%, var(--paper)); box-shadow: 6px 0 8px -6px rgba(30, 50, 90, .18); }
+  /* Who did what (js/runviews.js, C.roles): a clear fill and edge in the lane's color, dark text, a red edge where it failed */
+  .work .fl-n { background: color-mix(in oklab, var(--c) 28%, var(--paper)); outline: 1px solid color-mix(in oklab, var(--c) 72%, var(--paper)); outline-offset: -1px;
+    --fl-ink: var(--ink); --fl-ink-2: var(--ink-2); font-size: 13.5px; }
+  .work .fl-n.fl-hov { background: color-mix(in oklab, var(--c) 40%, var(--paper)); }
+  .work .fl-n.fl-s-failed { outline: 2px solid #E07583; outline-offset: -2px; }
+  /* the template makes warm hues near-solid in dark; here every lane gets the same strength */
+  [data-theme="dark"] .work .fl-n { background: color-mix(in oklab, var(--c) 34%, var(--paper)); --fl-ink: var(--ink); --fl-ink-2: var(--ink-2); }
+  [data-theme="dark"] .work .fl-n.fl-warm:not(.fl-k-more) { background: color-mix(in oklab, var(--c) 34%, var(--paper)); --fl-ink: var(--ink); --fl-ink-2: var(--ink-2); }
+  .work .fl-n .fl-nl { -webkit-line-clamp: 5; }
+  /* a subagent's card: the same fill as its row, a dashed edge (its name is in the card's second line) */
+  .work .fl-n.fl-k-sub { outline-style: dashed; outline-width: 1.5px; }
+  .work .fl-n .fl-ns { font-size: 12.5px; }
+  .work .fl-st[data-s="failed"] { --sc: #E07583; }
+  .work .fl-st[data-s="passed"] { --sc: #4DB89F; }
+  .work .fl-ll { color: var(--ink); font-size: 13px; }
+  /* How the run went (js/analysis.js): the page's fresh pastels, the same as in What the steps were for (css/steptypes.css):
+     mint = looking around, yellow = writing, blue = running, lilac = checking, pink = key moments */
+  .phases { --ph-task: #FBD3BC; --ph-task-ink: #9A4F26; --ph-finish: #FBD3BC; --ph-finish-ink: #9A4F26; --ph-explore: #A6E3D0; --ph-explore-ink: #1C6B55; --ph-plan: #E6EBF3; --ph-plan-ink: #5D6980; --ph-think: #E6EBF3; --ph-think-ink: #5D6980; --ph-edit: #FBDF9F; --ph-edit-ink: #80590C; --ph-run: #B9DDF6; --ph-run-ink: #2A6A98; --ph-test: #D8CDF7; --ph-test-ink: #5A4FB0; --ph-wrong: #F7BDB8; --ph-wrong-ink: #9C3A34; --ph-moment: #F8C3D9; --ph-moment-ink: #A03868; --ph-line: #EAF1F8; }
+  .phases[data-theme="dark"] { --ph-task: #5C3C2B; --ph-task-ink: #FBD3BC; --ph-finish: #5C3C2B; --ph-finish-ink: #FBD3BC; --ph-explore: #25504A; --ph-explore-ink: #A6E3D0; --ph-plan: #2B3440; --ph-plan-ink: #B4BFCF; --ph-think: #2B3440; --ph-think-ink: #B4BFCF; --ph-edit: #5F4C1E; --ph-edit-ink: #FBDF9F; --ph-run: #264A69; --ph-run-ink: #B9DDF6; --ph-test: #433A6C; --ph-test-ink: #D8CDF7; --ph-wrong: #5F302D; --ph-wrong-ink: #F7BDB8; --ph-moment: #5E3049; --ph-moment-ink: #F8C3D9; --ph-line: #28323F; }
+  .phases .sq-track, .phases .sq-trace { stroke: var(--ph-line); }
+  .phases .sq-num { fill: var(--ink-c); }
+  /* stages and branches: the same hues, a step stronger because they are lines */
+  .stages { --series-1: #8FC8EE; --series-2: #F0A6C6; --series-3: #F3CC78; --series-4: #82D3BE; --series-5: #BDACEF; --series-6: #F4B08E; --series-7: #B7DB92; --series-8: #A9B8E8; --series-9: #EE9F98; --series-10: #9ADBE0; }
+  .stages:not([data-theme="dark"]) { --series-1-ink: #2A6A98; --series-2-ink: #A03868; --series-3-ink: #80590C; --series-4-ink: #1C6B55; --series-5-ink: #5A4FB0; --series-6-ink: #9A4F26; --series-7-ink: #48661C; --series-8-ink: #45568F; --series-9-ink: #9C3A34; --series-10-ink: #1F6A72; }
+  /* the metro drawings (How the run went: stages and branches, subagents) colour each line by what it means, the same
+     hue on its stations and in the legend: the lead's line sky, a right answer or a branch that came back mint, a wrong
+     one rose, partly right amber, not checked by the grader lilac, a dropped detour grey. js/analysis.js maps each
+     track's series slot to one of these tones; the labels carry the word, so colour is never the only cue. */
+  :root { --tone-lead: #8FC8EE; --tone-lead-ink: #2A6A98; --tone-right: #82D3BE; --tone-right-ink: #1C6B55; --tone-wrong: #EE9F98; --tone-wrong-ink: #9C3A34;
+    --tone-partly: #F3CC78; --tone-partly-ink: #80590C; --tone-unknown: #BDACEF; --tone-unknown-ink: #5A4FB0; --tone-dropped: #C3CBD8; --tone-dropped-ink: #4E5A6E;
+    --tone-sub1: #BDA2EC; --tone-sub1-ink: #5A40A0; --tone-sub2: #F5BF62; --tone-sub2-ink: #7E5608; --tone-sub3: #7CCAD3; --tone-sub3-ink: #1E6670;
+    --tone-sub4: #F0A3BC; --tone-sub4-ink: #93345A; --tone-sub5: #B9C97A; --tone-sub5-ink: #56631C; --tone-sub6: #D9B48F; --tone-sub6-ink: #7A5130; }
+  [data-theme="dark"] { --tone-lead: #4F8DBA; --tone-lead-ink: #B9DDF6; --tone-right: #3F9C84; --tone-right-ink: #A6E3D0; --tone-wrong: #B9605A; --tone-wrong-ink: #F7BDB8;
+    --tone-partly: #A8842F; --tone-partly-ink: #FBDF9F; --tone-unknown: #7566B8; --tone-unknown-ink: #D8CDF7; --tone-dropped: #5B6678; --tone-dropped-ink: #C9D1DD;
+    --tone-sub1: #7B63B8; --tone-sub1-ink: #DCD0F8; --tone-sub2: #A8842F; --tone-sub2-ink: #FBDF9F; --tone-sub3: #3F8F98; --tone-sub3-ink: #B3E6EC;
+    --tone-sub4: #B0607E; --tone-sub4-ink: #F6C6D6; --tone-sub5: #7C8A3E; --tone-sub5-ink: #DDE8AE; --tone-sub6: #9A7552; --tone-sub6-ink: #EFD6BD; }
+  /* the reason of a move (Modes of work) is a sentence: wrap it inside the card */
+  .ch-tip td.r { white-space: normal; overflow-wrap: anywhere; }
+  .ch-tip td:first-child { vertical-align: top; white-space: nowrap; }
+  /* The templates redraw when their scroll box changes size. A scrollbar that takes space makes a loop: the drawing
+     overflows, a scrollbar appears, the box shrinks, the redraw fits, the scrollbar goes, the box grows… (seen with
+     classic scrollbars, zoomed past 100%). Scrollbars here take no space; the drawings pan by drag, zoom and Fit. */
+  .sq-view, .fls-view { scrollbar-width: none; }
+  .sq-view::-webkit-scrollbar, .fls-view::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body>
+<div id="seq"></div>
+<script src="vendor/slim/templates/charts/charts-core.js?v=34d4a7c4a4"></script>
+<script src="vendor/slim/templates/charts/charts-basic.js?v=305244f194"></script>
+<script src="vendor/slim/templates/charts/charts-dist.js?v=c016aba629"></script>
+<script src="vendor/slim/templates/charts/charts-rel.js?v=b876a68811"></script>
+<script src="vendor/slim/templates/charts/charts-sets-graph-time.js?v=88985a0584"></script>
+<script src="vendor/slim/templates/charts/charts-stats.js?v=b83b6ccca0"></script>
+<script src="vendor/slim/templates/lines/arrows.js?v=21d1a4f3db"></script>
+<script src="vendor/slim/templates/relseq/relseq.js?v=e51392ffc4"></script>
+<script src="vendor/slim/templates/sequence/sequence.js?v=80b90bed52"></script>
+<script src="vendor/slim/templates/sequence/sequence-paths.js?v=7b70f06d07"></script>
+<script src="vendor/slim/templates/sequence/sequence-flow.js?v=c6257ec3ca"></script>
+<script src="vendor/slim/templates/sequence/sequence-motifs.js?v=1bb1b65e50"></script>
+<script src="vendor/slim/templates/flows/flows.js?v=8a29e964a9"></script>
+<script src="vendor/slim/templates/flows/flows-seq.js?v=f25fb92af8"></script>
+<script src="vendor/slim/templates/effects/lines.js?v=85e7badd1e"></script>
+<script src="vendor/slim/templates/effects/gesture.js?v=fd8f7c6815"></script>
+<script src="vendor/slim/templates/effects/effects.js?v=e0622668f7"></script>
+<script src="vendor/slim/templates/effects/cards.js?v=4022c6e886"></script>
+</body>
+</html>

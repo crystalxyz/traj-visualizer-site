@@ -1,0 +1,23 @@
+{
+    "task": {
+        "path": "/tmp/hosted-harbor-task-u63q6xb5/task",
+        "source": "terminal-bench/terminal-bench"
+    },
+    "trial_name": "cumulative-layout-shift__ef535a21",
+    "trials_dir": "/work/trials/6d7da12e-96c3-428f-90a1-8433bb748b32",
+    "agent": {
+        "name": "antigravity-cli",
+        "model_name": "gemini/gemini-3.1-pro-preview",
+        "kwargs": {
+            "reasoning_effort": "high"
+        },
+        "env": {
+            "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "import_path": "hosted_harbor.isolation.environment:SupervisorEnvironment"
+    },
+    "job_id": "6d7da12e-96c3-428f-90a1-8433bb748b32"
+}

@@ -1,0 +1,132 @@
+{
+    "id": "30920c87-98e5-492f-be1b-f6ac6e554777",
+    "task_name": "terminal-bench/cumulative-layout-shift",
+    "trial_name": "cumulative-layout-shift__6da0536e",
+    "trial_uri": "file:///work/trials/1b09c1f6-6b83-4ec8-8016-fe04e6683e9e/cumulative-layout-shift__6da0536e",
+    "task_id": {
+        "path": "/tmp/hosted-harbor-task-u684hezn/task"
+    },
+    "source": "terminal-bench/terminal-bench",
+    "task_checksum": "1987c52231c8968faa66dbd51cc17ba5a57637cfbcd8a4c7d25d491ffde23557",
+    "config": {
+        "task": {
+            "path": "/tmp/hosted-harbor-task-u684hezn/task",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench/terminal-bench"
+        },
+        "trial_name": "cumulative-layout-shift__6da0536e",
+        "trials_dir": "/work/trials/1b09c1f6-6b83-4ec8-8016-fe04e6683e9e",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "codex",
+            "import_path": null,
+            "model_name": "openai/gpt-6-luna",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "0.159.0",
+                "reasoning_effort": "max"
+            },
+            "env": {
+                "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": "hosted_harbor.isolation.environment:SupervisorEnvironment",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "1b09c1f6-6b83-4ec8-8016-fe04e6683e9e",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "codex",
+        "version": "0.159.0",
+        "model_info": {
+            "name": "gpt-6-luna",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 15612677,
+        "n_cache_tokens": 15284003,
+        "n_output_tokens": 143717,
+        "cost_usd": 0.2656888049999998,
+        "model_usage": {
+            "openai/gpt-6-luna": {
+                "n_input_tokens": 15612677,
+                "n_cache_tokens": 15284003,
+                "n_output_tokens": 143717,
+                "cost_usd": 0.2656888049999998
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-09-29T17:36:24.986164Z",
+    "finished_at": "2026-09-29T18:18:04.904947Z",
+    "environment_setup": {
+        "started_at": "2026-09-29T17:36:25.103200Z",
+        "finished_at": "2026-09-29T17:37:04.302358Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-09-29T17:37:04.302441Z",
+        "finished_at": "2026-09-29T17:37:23.272752Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-09-29T17:37:23.447194Z",
+        "finished_at": "2026-09-29T18:13:03.628863Z"
+    },
+    "verifier": {
+        "started_at": "2026-09-29T18:13:29.210942Z",
+        "finished_at": "2026-09-29T18:18:04.904925Z"
+    },
+    "step_results": null
+}

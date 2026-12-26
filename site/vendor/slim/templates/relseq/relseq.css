@@ -1,0 +1,23 @@
+/* RelSeq: the shared Text switch (Rich · Summary · Title), Replay button and transport of relationship / sequence views */
+.rs-ctl { display: inline-flex; align-items: center; gap: 6px; font: 500 11.5px/1 var(--f-ui, var(--font-sans, Inter, "PingFang SC", system-ui, sans-serif)); color: var(--ink-3); white-space: nowrap; }
+.rs-lab { letter-spacing: .01em; }
+.rs-seg { display: inline-flex; padding: 2px; gap: 1px; border-radius: 8px; background: color-mix(in oklch, var(--ink) 5%, transparent); }
+.rs-b { appearance: none; border: 0; background: transparent; color: var(--ink-2); font: inherit; padding: 5px 8px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.rs-b:hover { color: var(--ink); }
+.rs-seg .rs-b[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px color-mix(in oklch, var(--ink) 14%, transparent); }
+.rs-b:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
+.rs-rp { border: 1px solid var(--line); }
+.rs-ctl svg, .rs-tp svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rs-rp svg path, .rs-play svg path[d^="M8 5.5"] { fill: currentColor; }
+
+.rs-tp { display: flex; align-items: center; gap: 6px; padding: 6px 2px 0; font: 500 11.5px/1.2 var(--f-ui, var(--font-sans, Inter, "PingFang SC", system-ui, sans-serif)); color: var(--ink-3); min-width: 0; }
+.rs-tb { appearance: none; border: 0; background: transparent; color: var(--ink-2); width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; cursor: pointer; flex: none; }
+.rs-tb:hover { background: color-mix(in oklch, var(--ink) 6%, transparent); color: var(--ink); }
+.rs-play { background: color-mix(in oklch, var(--accent) 12%, transparent); color: var(--accent-ink, var(--accent)); }
+.rs-scrub { flex: 1 1 120px; min-width: 60px; accent-color: var(--accent); }
+.rs-pos { flex: none; font-variant-numeric: tabular-nums; }
+.rs-cur { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.rs-spd { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.rs-spd input { width: 64px; accent-color: var(--accent, #4b7bec); }
+.rs-spd output { width: 34px; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .rs-cur, .rs-spd output { display: none; } .rs-lab { display: none; } }

@@ -1,0 +1,60 @@
+/* "What the steps were for": one square per step (js/steptypes.js), in fresh pastels with the number in a deeper shade of
+   the same hue. The same colors as How the run went (run-flow.html, .phases). */
+.st { padding: 12px 18px 14px; font-size: 12.5px; }
+.st-find { --c: #A6E3D0; --n: #1C6B55; }
+.st-read { --c: #D3EBBB; --n: #48661C; }
+.st-write { --c: #FBDF9F; --n: #80590C; }
+.st-run { --c: #B9DDF6; --n: #2A6A98; }
+.st-check { --c: #D8CDF7; --n: #5A4FB0; }
+.st-other { --c: #E6EBF3; --n: #5D6980; }
+[data-theme="dark"] .st-find { --c: #25504A; --n: #A6E3D0; }
+[data-theme="dark"] .st-read { --c: #3D4D2C; --n: #D3EBBB; }
+[data-theme="dark"] .st-write { --c: #5F4C1E; --n: #FBDF9F; }
+[data-theme="dark"] .st-run { --c: #264A69; --n: #B9DDF6; }
+[data-theme="dark"] .st-check { --c: #433A6C; --n: #D8CDF7; }
+[data-theme="dark"] .st-other { --c: #2B3440; --n: #B4BFCF; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .st-find { --c: #25504A; --n: #A6E3D0; }
+  :root:not([data-theme="light"]) .st-read { --c: #3D4D2C; --n: #D3EBBB; }
+  :root:not([data-theme="light"]) .st-write { --c: #5F4C1E; --n: #FBDF9F; }
+  :root:not([data-theme="light"]) .st-run { --c: #264A69; --n: #B9DDF6; }
+  :root:not([data-theme="light"]) .st-check { --c: #433A6C; --n: #D8CDF7; }
+  :root:not([data-theme="light"]) .st-other { --c: #2B3440; --n: #B4BFCF; }
+}
+.st-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 12px; }
+.st-rows { display: grid; grid-template-columns: minmax(96px, 210px) minmax(0, 1fr) auto; gap: 8px 16px; align-items: start; }
+.st-name, .st-n { line-height: 24px; }
+.st-name b, .st-n b { font-weight: 600; color: var(--ink); }
+.st-name span { display: block; font-size: 11px; line-height: 1.35; color: var(--muted); }
+.st-n { text-align: right; font-variant-numeric: tabular-nums; }
+.st-n span { display: inline-block; min-width: 3em; color: var(--muted); }
+.st-cells { display: flex; flex-wrap: wrap; gap: 5px; min-height: 26px; align-items: center; }
+.st-sq { width: 28px; height: 26px; padding: 0; border: 0; border-radius: 8px; font: 600 11px/26px var(--sans); font-variant-numeric: tabular-nums; text-align: center; cursor: pointer; background: var(--c); color: var(--n); }
+.st-sq:hover { box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 3px var(--muted); }
+.st-sq.now, .st-sq:focus-visible { outline: none; box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 3.5px var(--ink); }
+.st-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; color: var(--muted); }
+.st-key i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; background: var(--c); }
+.st-key b { color: var(--ink); font-weight: 600; }
+@media (max-width: 620px) { .st-rows { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 12px 10px; } .st-name span { display: none; } }
+
+/* the steps by tool kind (js/callmatrix.js STEP_KINDS): run, read, write and other keep their colours above; search is find's */
+.st-search { --c: #A6E3D0; --n: #1C6B55; }
+.st-web { --c: #F6C9D9; --n: #8A2E55; }
+.st-delegate { --c: #D8CDF7; --n: #5A4FB0; }
+.st-plan { --c: #F9D3BE; --n: #8A4420; }
+.st-wait { --c: #DDE3EC; --n: #4F5B70; }
+.st-say { --c: #F1EEE6; --n: #6E6550; }
+[data-theme="dark"] .st-search { --c: #25504A; --n: #A6E3D0; }
+[data-theme="dark"] .st-web { --c: #5A2B3E; --n: #F6C9D9; }
+[data-theme="dark"] .st-delegate { --c: #433A6C; --n: #D8CDF7; }
+[data-theme="dark"] .st-plan { --c: #5E3A28; --n: #F9D3BE; }
+[data-theme="dark"] .st-wait { --c: #323B48; --n: #C3CCD9; }
+[data-theme="dark"] .st-say { --c: #3A362C; --n: #D9D2C0; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .st-search { --c: #25504A; --n: #A6E3D0; }
+  :root:not([data-theme="light"]) .st-web { --c: #5A2B3E; --n: #F6C9D9; }
+  :root:not([data-theme="light"]) .st-delegate { --c: #433A6C; --n: #D8CDF7; }
+  :root:not([data-theme="light"]) .st-plan { --c: #5E3A28; --n: #F9D3BE; }
+  :root:not([data-theme="light"]) .st-wait { --c: #323B48; --n: #C3CCD9; }
+  :root:not([data-theme="light"]) .st-say { --c: #3A362C; --n: #D9D2C0; }
+}

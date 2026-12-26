@@ -1,0 +1,33 @@
+/* Dotted lines and point markers (templates/effects/lines.js): one family for charts, timelines, graphs and legends.
+   Needs tokens.css. The styles are drawn by lines.js from tokens; this file holds what CSS can say once. */
+.ln { pointer-events: none; }
+.ln-guide { fill: none; stroke: none !important; }
+.ln-dot { pointer-events: none; }
+/* a drifting chart gets its own layer, so each frame repaints that SVG and not the page around it */
+svg.ln-live { will-change: transform; }
+/* a marker on a line always sits on a paper disc (part of every dot style), so a line passes under it, never through */
+@media (prefers-reduced-motion: reduce) { .ln * { animation: none !important; } }
+/* how much of the series colour the light parts of a marker take; stronger in dark, where a weak mix into navy looks dull */
+:root { --ln-halo: 16%; --ln-body: 46%; --ln-tint: 26%; --ln-disc: 22%; }
+:root[data-theme="dark"] { --ln-halo: 24%; --ln-body: 64%; --ln-tint: 38%; --ln-disc: 34%; }
+/* dark: a marker's halo mixes toward a deep step of its own hue, not the navy paper (warm hues over navy go grey) */
+[data-theme="dark"] :is(.ln-dot, .ch-pt) { --ln-hb: oklch(from var(--ln-c) .33 calc(c * .45) h); }
+/* the chosen dotted line (J) for pages drawn in CSS: round dots; --ln-j-dash-short is the short-dash form */
+:root { --ln-j-dash: .1 6.5; --ln-j-w: 2.6; --ln-j-period: 6.6; --ln-j-dash-short: 3.4 5.2; --ln-j-w-short: 2; }
+/* the two line roles, one rule: a relation, flow, link, forecast or frontier is the dotted J above (SlimLines.line in
+   SVG); a guide (grid, median, mean, threshold, target, reference, diagonal, today, size-key tick, planned outline) is
+   faint, about 1 px: solid, or the fine short dash below. No other dash pattern anywhere. */
+:root { --ln-guide-dash: 2 3; --ln-guide-w: 1.1; }
+.ln-sw { display: block; flex: none; overflow: visible; }
+
+/* ---------- the one legend (every chart, diagram and view) and the one tick size ----------
+   Label 12.5 px in --ink-2, a count in --ink-3 tabular numerals. Swatch: the point marker for points, lines and nodes
+   (SlimLines.swatch / SlimLines.legend; .sl-sw where a legend is written in HTML: the same core, paper ring and faint
+   halo as ratio C), a flat 10 × 10 chip (.sl-chip) for areas, bars and cells. Axis tick text is 11 px (--tick-fs). */
+:root { --legend-fs: 12.5px; --tick-fs: 11px; }
+.sl-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font: 500 var(--legend-fs)/1.4 var(--f-ui, inherit); color: var(--ink-2); }
+.sl-li { display: inline-flex; align-items: center; gap: 6px; }
+.sl-sw { --c: var(--accent-fill); display: inline-block; flex: none; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: var(--c);
+  box-shadow: 0 0 0 1.1px var(--paper), 0 0 0 3.6px color-mix(in srgb, var(--c) calc(var(--ln-halo) * .7), transparent); }
+.sl-chip { --c: var(--accent-fill); display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.sl-n { font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }

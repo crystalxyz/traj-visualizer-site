@@ -1,0 +1,295 @@
+/* Effects: slow light washes, one featured block per view, and hover that lifts a coloured block in its own colour.
+   Needs tokens.css. Every colour is a token (theme-aware); every animation moves transform or opacity only, on the
+   element that shows it; nothing writes an inherited variable on <html> or <body>. All motion stops under
+   prefers-reduced-motion. JS helpers (pointer-follow wash, tilt, the shaded-curve demo): templates/effects/effects.js.
+
+   1  .fx-wash      pointer (default) | drift | tide | turn | still    light washes for a page, a header band or a tile
+   2  .fx-feature   ring (default) | halo | float | shimmer            the one featured block of a view (named exception to "no frame lines")
+   3  .fx-sem       glow (default) | lift | tilt                       hover for small blocks whose colour means something (set --fx-c)
+   3b .fx-card, .fx-glow                                            every card: lift + glow in its own colour; panels: glow only
+   Defaults are the user's picks (9 Dec 2026): a bare class gives the chosen variant.
+*/
+
+:root { --fx-spring: cubic-bezier(.34, 1.56, .64, 1); --fx-glide: var(--ease, cubic-bezier(.22, .8, .24, 1)); }
+@property --fx-k { syntax: "<percentage>"; initial-value: 58%; inherits: false; }
+
+/* ------------------------------------------------------------------ 1. washes
+   The wash sits under the block's content (isolation + z-index -1), clipped to its rounded shape. Hues are the
+   theme's ambient colours (--wash-a/-b/-c, defined per theme in light and dark, dark at about half strength);
+   never --mint or amber, which mean Accept and Revise. Override per block with --fx-w1/2/3 (tokens only). */
+.fx-wash { position: relative; isolation: isolate; overflow: hidden;
+  --fx-w1: var(--wash-a, rgba(var(--hl-rgb), .22)); --fx-w2: var(--wash-b, rgba(var(--hl-rgb), .16)); --fx-w3: var(--wash-c, rgba(var(--hl-rgb), .12)); }
+.fx-wash::before, .fx-wash::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+
+/* A · drift: two layers of soft pastel blobs drifting on their own slow loops (26 s and 34 s, alternate) */
+.fx-wash.drift::before, .fx-wash.drift::after { inset: -22%; will-change: transform; }
+.fx-wash.drift::before {
+  background: radial-gradient(closest-side at 28% 36%, var(--fx-w1), transparent),
+              radial-gradient(closest-side at 74% 60%, var(--fx-w2), transparent);
+  animation: fx-drift-a 26s ease-in-out infinite alternate; }
+.fx-wash.drift::after {
+  background: radial-gradient(closest-side at 52% 26%, var(--fx-w3), transparent 92%);
+  animation: fx-drift-b 34s ease-in-out infinite alternate; }
+@keyframes fx-drift-a { from { transform: translate(-3%, -2%) rotate(-4deg); } to { transform: translate(5%, 4%) rotate(7deg) scale(1.06); } }
+@keyframes fx-drift-b { from { transform: translate(4%, 3%) rotate(5deg) scale(1.04); } to { transform: translate(-6%, -3%) rotate(-8deg) scale(1.1); } }
+
+/* B · tide: one wide band of the three hues slides sideways and loops (60 s); the colour under any point changes slowly */
+.fx-wash.tide::before { top: 0; bottom: 0; left: 0; width: 300%; will-change: transform;
+  background: linear-gradient(90deg, var(--fx-w1), var(--fx-w2) 17%, var(--fx-w3) 33%, var(--fx-w1) 50%, var(--fx-w2) 67%, var(--fx-w3) 83%, var(--fx-w1));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 92%); mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+  animation: fx-tide 60s linear infinite; }
+@keyframes fx-tide { to { transform: translateX(-50%); } }
+
+/* B′ · turn: the gradient's direction turns once every 48 s. A large square carrying the gradient rotates (transform,
+   composited) under the block's still clip; animating the angle itself (@property) would restyle and repaint on the
+   main thread every frame and slow every other animation on the page (measured: 689 ms of main-thread work per 3 s
+   at 4× CPU, against a few ms rotated) */
+.fx-wash.turn::before { left: 50%; top: 50%; width: 260%; aspect-ratio: 1; translate: -50% -50%; will-change: transform;
+  background: linear-gradient(90deg, var(--fx-w1) 30%, transparent 42%, var(--fx-w2) 52%, transparent 62%, var(--fx-w3) 72%);
+  animation: fx-spin 48s linear infinite; }
+
+/* C · pointer (the default: a bare .fx-wash): a soft glow that follows the pointer with a little lag (SlimFx.pointerWash
+   moves .fx-spot with transform; SlimFx.auto binds it). At rest a faint wash in the upper left. */
+.fx-wash.pointer::before, .fx-wash:not(.drift, .tide, .turn, .still)::before { inset: 0; background: radial-gradient(70% 90% at 0% 0%, var(--fx-w1), transparent 70%); opacity: .7; }
+.fx-spot { position: absolute; z-index: -1; left: 0; top: 0; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%;
+  pointer-events: none; opacity: 0; will-change: transform, opacity; transition: opacity .45s var(--fx-glide);
+  background: radial-gradient(closest-side, var(--fx-w1), color-mix(in srgb, var(--fx-w2) 60%, transparent) 55%, transparent); }
+.fx-wash.pointer.on .fx-spot, .fx-wash:not(.drift, .tide, .turn, .still).on .fx-spot { opacity: 1; }
+
+/* D · still: the same hues, no motion. For data-heavy pages, print, and anyone who finds motion distracting */
+.fx-wash.still::before { inset: 0;
+  background: radial-gradient(60% 120% at 0% 0%, var(--fx-w1), transparent 70%),
+              radial-gradient(50% 110% at 100% 100%, var(--fx-w2), transparent 72%),
+              radial-gradient(40% 80% at 70% 0%, var(--fx-w3), transparent 70%); }
+
+/* a whole-page wash: one fixed layer behind everything; panels stay opaque paper on top of it */
+.fx-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.fx-backdrop.fx-wash { position: fixed; }
+.fx-backdrop.fx-wash.drift::before, .fx-backdrop.fx-wash.drift::after { opacity: .75; }
+
+/* ------------------------------------------------------------------ 2. the featured block
+   Scope: at most ONE per view — the spotlight, the recommended option, or the one item opened from a set of cards.
+   Everything else keeps "no frame lines". Put the class on the card itself and give it no background: its face is
+   ::after (a faint corner wash on --fx-bg, default --paper), the effect is ::before underneath. Set --fx-r to the
+   card's radius (default --r-l). --fx-bg must be opaque: a translucent tint (most --accent-soft in dark) lets the
+   spinning ring show through the whole face; lay it over the paper: `linear-gradient(tint, tint), var(--paper)`.
+   Hues: the theme accent fill (--fx-c1), the theme's ambient lilac and third wash at full strength (--fx-c2,
+   --fx-c4), and the pale accent (--fx-c3); never a data hue. --fx-g is the glow colour. */
+.fx-feature { position: relative; isolation: isolate; --fx-r: var(--r-l, 18px); --fx-w: 0px; border-radius: var(--fx-r); background: transparent;
+  --fx-c1: var(--accent-fill); --fx-c2: var(--iris); --fx-c3: var(--accent-pastel); --fx-c4: var(--accent-pastel);
+  --fx-g: rgba(var(--hl-rgb), .5); --fx-rb: color-mix(in srgb, var(--fx-c1) 55%, var(--fx-c3)); }
+@supports (color: rgb(from red r g b)) {
+  .fx-feature { --fx-c2: rgb(from var(--wash-b, var(--iris)) r g b); --fx-c4: rgb(from var(--wash-c, var(--accent-pastel)) r g b); }
+}
+/* ink is the one neutral theme: its accent and washes are grey, so the featured block takes a defined cool pastel
+   (the chart base blue and lilac) instead of turning grey */
+:root[data-accent="ink"] .fx-feature, [data-accent="ink"] .fx-feature {
+  --fx-c1: var(--viz-base-line); --fx-c2: var(--iris); --fx-c3: color-mix(in srgb, var(--viz-base-line) 45%, var(--paper)); --fx-c4: var(--iris);
+  --fx-g: color-mix(in srgb, var(--viz-base-line) 55%, transparent); }
+/* the face: paper with a faint wash in two corners, so a featured card reads as lit even before it moves */
+.fx-feature::after { content: ""; position: absolute; z-index: -1; inset: var(--fx-w); border-radius: calc(var(--fx-r) - var(--fx-w)); pointer-events: none;
+  background: radial-gradient(85% 70% at 100% 0%, color-mix(in srgb, var(--fx-c2) 20%, transparent), transparent 70%),
+              radial-gradient(70% 60% at 0% 100%, color-mix(in srgb, var(--fx-c1) 12%, transparent), transparent 70%), var(--fx-bg, var(--paper)); }
+.fx-feature::before { content: ""; position: absolute; z-index: -2; pointer-events: none; }
+
+/* A · ring (the default: a bare .fx-feature): a 2.25 px gradient ring that is visible all the way round (pale accent), with a brighter arc of three
+   hues that travels round it every 9 s, and a soft glow of the same hues */
+.fx-feature.ring, .fx-feature:not(.halo, .float, .shimmer) { --fx-w: 2.25px; overflow: hidden;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fx-c1) 14%, transparent), 0 0 26px -2px color-mix(in srgb, var(--fx-c1) 62%, transparent),
+              0 18px 40px -16px color-mix(in srgb, var(--fx-c2) 90%, transparent), var(--shadow-1); }
+.fx-feature.ring::before, .fx-feature:not(.halo, .float, .shimmer)::before, .fx-feature.shimmer::before { left: 50%; top: 50%; width: var(--fx-ring-size, 260%); aspect-ratio: 1; translate: -50% -50%; will-change: transform; }
+.fx-feature.ring::before, .fx-feature:not(.halo, .float, .shimmer)::before {
+  background: conic-gradient(var(--fx-rb) 0 34%, var(--fx-c4) 50%, var(--fx-c1) 64%, var(--fx-c2) 79%, var(--fx-c1) 90%, var(--fx-rb) 100%);
+  animation: fx-spin 9s linear infinite; }
+@keyframes fx-spin { to { rotate: 360deg; } }
+
+/* B · halo: no line; a glow in the theme colour around the card, breathing between clearly there and brighter (5.5 s) */
+.fx-feature.halo { box-shadow: var(--shadow-1); }
+.fx-feature.halo::before { inset: 0; border-radius: inherit;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--fx-g) 28%, transparent), 0 0 28px 4px color-mix(in srgb, var(--fx-g) 70%, transparent),
+              0 20px 44px -18px var(--fx-g);
+  animation: fx-breathe 5.5s ease-in-out infinite alternate; will-change: opacity; }
+@keyframes fx-breathe { from { opacity: .72; } to { opacity: 1; } }
+
+/* C · float: a blurred pastel gradient under the card sinks and rises (6 s), so the card seems to hover above it */
+.fx-feature.float { box-shadow: var(--shadow-1); }
+.fx-feature.float::before { left: 6%; right: 6%; top: 34%; bottom: -16px; border-radius: inherit; filter: blur(16px); will-change: transform, opacity;
+  background: linear-gradient(100deg, var(--fx-c1), var(--fx-c2) 50%, var(--fx-c4));
+  animation: fx-float 6s ease-in-out infinite alternate; }
+@keyframes fx-float { from { transform: translateY(0) scale(.95); opacity: .55; } to { transform: translateY(8px) scale(1.02); opacity: .85; } }
+
+/* D · shimmer: a thin still ring in the pale accent; every 7 s a short light runs once round the edge */
+.fx-feature.shimmer { --fx-w: 1px; overflow: hidden; background: var(--fx-c3); box-shadow: 0 10px 26px -16px var(--fx-g), var(--shadow-1); }
+.fx-feature.shimmer::before {
+  background: conic-gradient(transparent 0 70%, var(--fx-c4) 80%, var(--fx-c1) 88%, var(--fx-c2) 93%, transparent 98%);
+  animation: fx-sweep 7s cubic-bezier(.45, 0, .3, 1) infinite; }
+@keyframes fx-sweep { 0% { rotate: 0deg; opacity: 0; } 5% { opacity: 1; } 40% { rotate: 360deg; opacity: 1; } 46%, 100% { rotate: 360deg; opacity: 0; } }
+
+/* a featured card still lifts on hover like any card */
+.fx-feature.lifts { transition: transform .3s var(--fx-glide); }
+.fx-feature.lifts:hover { transform: translateY(-3px); }
+
+/* ------------------------------------------------------------------ 3. colour-meaning hover
+   Only for blocks whose colour carries meaning (a verdict tile, a series chip, a category block, a bar segment):
+   set --fx-c to that colour's fill token (e.g. style="--fx-c: var(--v-accept)"). The block lifts on a spring and its
+   shadow or glow takes its own hue; neighbours never move (transform only, z-index up while hovered).
+   Plain cards keep the ordinary 3 px lift with the navy shadow (§12). Packed grid cells keep "grow into half the gap". */
+.fx-sem { position: relative; isolation: isolate; --fx-c: var(--accent-fill);
+  transition: transform .42s var(--fx-spring), --fx-k .25s var(--fx-glide); }
+.fx-sem::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  transition: opacity .28s var(--fx-glide); }
+.fx-sem:hover, .fx-sem:focus-visible { z-index: 2; }
+/* optional fill from the meaning colour, so hover can deepen it smoothly (--fx-k is a registered percentage) */
+.fx-sem.fill { background: color-mix(in oklch, var(--fx-c) var(--fx-k), var(--paper)); }
+/* dark: the dark fill tokens are already tuned pastels; mixing them into navy turns them olive or muddy, so use them whole */
+:root[data-theme="dark"] .fx-sem.fill { --fx-k: 100%; }
+
+/* A · lift: up 4 px, scale 1.02, a soft shadow tinted in its own hue */
+.fx-sem.lift::after { box-shadow: 0 14px 26px -12px color-mix(in srgb, var(--fx-c) 88%, transparent), 0 4px 10px -5px color-mix(in srgb, var(--fx-c) 60%, transparent); }
+.fx-sem.lift:hover { transform: translateY(-4px) scale(1.02); }
+.fx-sem.lift:hover::after { opacity: 1; }
+
+/* B · glow (the default: a bare .fx-sem): lift, a halo of its hue, and the fill turns a little richer */
+.fx-sem.glow::after, .fx-sem:not(.lift, .tilt)::after { box-shadow: 0 0 0 4px color-mix(in srgb, var(--fx-c) 26%, transparent), 0 12px 30px -8px color-mix(in srgb, var(--fx-c) 80%, transparent), 0 0 22px color-mix(in srgb, var(--fx-c) 40%, transparent); }
+.fx-sem.glow:hover, .fx-sem:not(.lift, .tilt):hover { transform: translateY(-4px) scale(1.03); --fx-k: 82%; }
+.fx-sem.glow:hover::after, .fx-sem:not(.lift, .tilt):hover::after { opacity: 1; }
+
+/* C · tilt: leans a few degrees toward the pointer (SlimFx.tilt writes the transform once per frame), tinted shadow,
+   and a light sheen under the pointer */
+.fx-sem.tilt { transition: transform .5s var(--fx-spring); transform-style: preserve-3d; }
+.fx-sem.tilt.tilting { transition: transform .12s linear; }
+.fx-sem.tilt::after { box-shadow: 0 16px 30px -14px color-mix(in srgb, var(--fx-c) 85%, transparent); }
+.fx-sem.tilt:hover::after { opacity: 1; }
+/* the sheen sits under the block's content (z -1 inside its isolated layer), so text keeps its contrast */
+.fx-sheen { position: absolute; z-index: -1; left: 0; top: 0; width: 180px; height: 180px; margin: -90px 0 0 -90px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 45%, transparent), transparent); opacity: 0; transition: opacity .3s var(--fx-glide); }
+:root[data-theme="dark"] .fx-sheen { background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 18%, transparent), transparent); }
+.fx-sem.tilt.tilting .fx-sheen { opacity: 1; }
+
+/* ------------------------------------------------------------------ 3b. cards: lift and a glow in the card's own colour
+   .fx-card   every card-like block (overview, collection, leaderboard, KPI tile, detail, node, swatch, code card):
+              on hover it floats up 3 px on a spring (.22 s), its shadow and a 1 px ring take its colour, and a soft
+              360 px glow of that colour follows the pointer inside it (fades in over .28 s).
+   .fx-glow   whole board panels: only the pointer glow, at a lower strength; no lift.
+   Colour (SlimFx.cards resolves it on hover, so theme and palette switches need nothing): --fx-c or data-fx-c set by
+   the template (e.g. plan.of(record).color from Encode.plan) → data-series="n" → a verdict or status word in its
+   data or class (data-f="Accept", .reject) → a colour property on the card →
+   the first small swatch, dot, verdict chip or icon tile inside → the card's own tint → none: the theme accent at a lower strength
+   (.fx-n). The glow uses a soft step of that hue (dark: a deeper step, never grey).
+   It answers 8 px before the pointer arrives. A card the size of a panel (> 560 × 420) only glows.
+   The pointer target never moves: the hovered state is held over the card's resting box, and a transparent pad
+   (::after) fills the strip the card rose from. Moves translate (not transform), so a card's own transform stays.
+   SlimFx.cards() binds one delegated, frame-throttled pointermove for the whole page; nothing runs at rest. */
+@property --fx-ga { syntax: "<percentage>"; initial-value: 0%; inherits: false; }
+:root { --fx-lift: 3px; --fx-glow-r: 360px; --fx-glow-k: 12%; --fx-glow-n: 7%; --fx-glow-p: 6%; }
+.fx-card, .fx-glow { --fx-gc: var(--fx-c, var(--fx-auto, var(--accent-fill))); --fx-gd: var(--fx-gc);
+  --fx-gl: color-mix(in srgb, var(--fx-gd) var(--fx-ga), transparent); }
+@supports (color: oklch(from red l c h)) {
+  .fx-card, .fx-glow { --fx-gd: oklch(from var(--fx-gc) clamp(.7, l, .84) clamp(.07, c, .16) h); }
+  [data-theme="dark"] .fx-card, [data-theme="dark"] .fx-glow { --fx-gd: oklch(from var(--fx-gc) .6 clamp(.07, c, .14) h); }
+}
+[data-theme="dark"] .fx-card, [data-theme="dark"] .fx-glow { --fx-glow-k: 20%; --fx-glow-n: 12%; --fx-glow-p: 10%; }
+.fx-card { --fx-sh: 0 12px 28px -16px color-mix(in srgb, var(--fx-gd) 75%, transparent), 0 4px 10px -6px color-mix(in srgb, var(--fx-gd) 50%, transparent),
+  inset 0 0 0 1px color-mix(in srgb, var(--fx-gd) 42%, transparent); }
+.fx-card.fx-n { --fx-glow-k: var(--fx-glow-n); --fx-sh: 0 12px 26px -16px rgba(42, 50, 68, .3), 0 3px 8px -5px rgba(42, 50, 68, .16), inset 0 0 0 1px color-mix(in srgb, var(--fx-gd) 30%, transparent); }
+[data-theme="dark"] .fx-card.fx-n { --fx-sh: 0 14px 30px -14px rgba(0, 0, 0, .55), inset 0 0 0 1px color-mix(in srgb, var(--fx-gd) 38%, transparent); }
+[data-theme="dark"] .fx-card { --fx-sh: 0 14px 30px -14px rgba(0, 0, 0, .55), 0 0 26px -10px color-mix(in srgb, var(--fx-gd) 60%, transparent),
+  inset 0 0 0 1px color-mix(in srgb, var(--fx-gd) 50%, transparent); }
+.fx-rel { position: relative; }
+/* the doubled class outranks a card's own :hover rule, so every card moves the same way */
+.fx-card.fx-card.fx-on, .fx-card.fx-card:focus-visible { translate: 0 calc(-1 * var(--fx-lift)); --fx-ga: var(--fx-glow-k);
+  box-shadow: var(--fx-sh), var(--fx-rest-sh, 0 0 #0000); }
+.fx-card.fx-card.fx-tn.fx-on, .fx-card.fx-card.fx-tn:focus-visible { transform: none; }
+.fx-card.fx-z.fx-on { z-index: 2; }
+.fx-card.fx-card.fx-big.fx-on { translate: none; transform: none; --fx-ga: var(--fx-glow-p); box-shadow: var(--fx-rest-sh, none); }
+.fx-glow.fx-glow.fx-on { --fx-ga: var(--fx-glow-p); }
+.fx-card.fx-pad.fx-on::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--fx-lift) + 3px); }
+/* a card that already paints a background image carries the glow on ::before instead */
+.fx-card.fx-pb { isolation: isolate; }
+.fx-card.fx-pb::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(var(--fx-glow-r) circle at var(--mx, 50%) var(--my, 30%), var(--fx-gl), transparent 68%); }
+
+/* ------------------------------------------------------------------ 4. shaded curve (SlimFx.curve; a demo for the chart library)
+   Line in the series fill (light, never the deep ink), shade = vertical gradient of the same fill (.30 → .10 → 0),
+   crosshair glides between points. */
+:root { --fx-shade-a: .30; }
+:root[data-theme="dark"] { --fx-shade-a: .36; }
+.fx-curve { position: relative; overflow: hidden; min-height: 160px; }
+.fx-curve svg { display: block; }
+.fx-curve .grid line { stroke: var(--line-2); stroke-width: 1; }
+.fx-curve .grid text, .fx-curve .ax text { font: 11px var(--f-ui); fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+.fx-curve .line { fill: none; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.fx-curve .fx-sl { position: absolute; left: 0; top: 0; pointer-events: none; }
+.fx-curve .fx-main { position: relative; }
+.fx-curve .fx-sl.breathe { animation: fx-shade 7s ease-in-out infinite alternate; will-change: opacity; }
+@keyframes fx-shade { from { opacity: 1; } to { opacity: .72; } }
+.fx-curve.pre .lines, .fx-curve.pre .fx-sl { opacity: 0; }
+.fx-curve .xh { opacity: 0; transition: transform .14s var(--fx-glide), opacity .15s; pointer-events: none; }
+.fx-curve .xh.jump, .fx-curve .xh.jump .pt { transition: none; }
+.fx-curve svg.on .xh { opacity: 1; }
+.fx-curve .xh line { stroke: var(--accent-pastel); stroke-width: 1; }
+.fx-curve .pt { transition: transform .14s var(--fx-glide); }
+.fx-curve .pt .dot { stroke: var(--paper); stroke-width: 2; }
+.fx-curve .pt .halo { opacity: .22; transform: scale(.4); transform-box: fill-box; transform-origin: center; transition: transform .32s var(--fx-spring); }
+.fx-curve svg.on .pt .halo { transform: scale(1); }
+.fx-curve .hit { fill: transparent; cursor: crosshair; }
+
+/* off screen (.fx-off, SlimFx.pauseOffscreen) and during any drag or resize (.fx-hold, effects.js): ambient loops pause */
+.fx-off::before, .fx-off::after, .fx-off .fx-sl.breathe,
+.fx-hold::before, .fx-hold::after, .fx-hold .fx-sl.breathe { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-curve .fx-sl.breathe { animation: none; }
+  .fx-curve .xh, .fx-curve .pt, .fx-curve .pt .halo { transition: none !important; }
+}
+/* ---------- cells: the one highlight layer of a rows × columns view (SlimCells.hover in templates/effects/effects.js;
+   the corner and timing tokens are tokens.css "cells"). The hovered cell lifts as one tile that glides from cell to
+   cell: a paper ring, a soft shadow tinted by its own colour, a glow in its hue and a slightly richer fill; four paper
+   veils dim every cell outside its row and column; the row and column labels take the accent ink. A locked cell keeps
+   a deeper ring of its hue and rings out once. Only transform and opacity move; colours cross-fade. */
+@property --cl-c { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --cl-ink { syntax: "<color>"; inherits: true; initial-value: transparent; }
+.cl-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 1; pointer-events: none; }
+.cl-lift { position: absolute; left: 0; top: 0; box-sizing: border-box; display: grid; align-items: center; justify-items: center; opacity: 0;
+  background: oklch(from var(--cl-c) calc(l - .025) calc(c * 1.38 + .004) h); color: var(--cl-ink); font-variant-numeric: tabular-nums; white-space: nowrap;
+  --cl-sh: color-mix(in oklab, oklch(from var(--cl-c) calc(l - .22) calc(c * 1.6) h / .6) 65%, rgb(29 58 80 / .3));
+  --cl-gl: color-mix(in oklab, oklch(from var(--cl-c) calc(l - .04) calc(c * 1.8 + .02) h) 60%, transparent);
+  box-shadow: 0 0 0 1.5px var(--paper), 0 2px 4px -2px rgb(29 58 80 / .12), 0 8px 14px -9px var(--cl-sh), 0 0 18px 2px var(--cl-gl);
+  transition: transform var(--cell-glide, .22s) var(--ease), width var(--cell-glide, .22s) var(--ease), height var(--cell-glide, .22s) var(--ease),
+    opacity .18s var(--ease), --cl-c var(--cell-glide, .22s) var(--ease), --cl-ink var(--cell-glide, .22s) var(--ease), box-shadow .26s var(--ease);
+  will-change: transform, opacity; }
+.cl-layer[data-on] .cl-lift { opacity: 1; }
+.cl-t { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.cl-lift.no-glow { box-shadow: 0 0 0 1.5px var(--paper), 0 3px 7px -3px var(--cl-sh); }
+.cl-layer[data-lock] .cl-lift { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px oklch(from var(--cl-c) calc(l - .2) calc(c * 1.5 + .02) h / .75), 0 2px 4px -2px rgb(29 58 80 / .12), 0 8px 14px -8px var(--cl-sh), 0 0 20px 3px var(--cl-gl); }
+:root[data-theme="dark"] .cl-lift { --cl-sh: rgb(0 0 0 / .6); --cl-gl: color-mix(in oklab, var(--cl-c) 50%, transparent); background: oklch(from var(--cl-c) calc(l + .025) calc(c * 1.18) h); }
+:root[data-theme="dark"] .cl-layer[data-lock] .cl-lift { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px oklch(from var(--cl-c) calc(l + .14) calc(c * 1.3) h / .8), 0 10px 20px -8px var(--cl-sh), 0 0 20px 2px var(--cl-gl); }
+/* a shaped cell (item matrix: circle, leaf, hexagon…) lifts as its own outline on a paper edge */
+.cl-lift[data-shaped] { background: none; box-shadow: none; filter: drop-shadow(0 2px 2.5px var(--cl-sh)); }
+.cl-lift[data-shaped] svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cl-lift[data-shaped] .s { stroke: var(--paper); stroke-width: 1.5px; paint-order: stroke; }
+.cl-lift[data-shaped] .x { stroke: var(--na-x); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+.cl-veils { position: absolute; overflow: hidden; visibility: hidden; transition: visibility 0s linear .26s; }
+.cl-layer[data-on] .cl-veils { visibility: visible; transition-delay: 0s; }
+.cl-v { position: absolute; inset: 0; background: var(--paper); opacity: 0; will-change: transform;
+  transition: transform var(--cell-glide, .22s) var(--ease), opacity .24s var(--ease); }
+.cl-v.tl { transform-origin: 0 0; } .cl-v.tr { transform-origin: 100% 0; } .cl-v.bl { transform-origin: 0 100%; } .cl-v.br { transform-origin: 100% 100%; }
+.cl-layer[data-on] .cl-v { opacity: var(--cell-dim, .18); }
+.cl-rip { position: absolute; left: 0; top: 0; opacity: 0; box-shadow: 0 0 0 2px oklch(from var(--cl-c) calc(l - .12) calc(c * 1.4) h); }
+:root[data-theme="dark"] .cl-rip { box-shadow: 0 0 0 2px oklch(from var(--cl-c) calc(l + .1) calc(c * 1.2) h); }
+.cl-layer[data-snap] .cl-lift, .cl-layer[data-snap] .cl-v { transition: none !important; }
+:is(th, td, span, div, b, button)[data-cell-lab][data-cell-lab] { color: var(--accent); }
+/* a label in HTML pops a little as it lights (an SVG label keeps its own transform, so only its colour changes) */
+:is(span, div, b)[data-cell-lab][data-cell-lab] { transform: scale(1.05); }
+:is(.nm-lt, .mxs-rh > span, .mxs-ch > span, .mxs-diag > span) { transition: color .2s var(--ease), transform .22s var(--ease); }
+text[data-cell-lab][data-cell-lab] { fill: var(--accent); transition: fill .2s var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-lift, .cl-v { transition: none !important; }
+  .fx-wash::before, .fx-wash::after, .fx-feature::before, .fx-feature::after, .fx-spot { animation: none !important; transition: none !important; }
+  .fx-feature.shimmer::before { opacity: 0; }
+  .fx-sem, .fx-sem.tilt { transition: none !important; }
+  .fx-sem:hover, .fx-sem.glow:hover, .fx-sem:not(.lift, .tilt):hover { transform: none; }
+  .fx-card, .fx-glow { transition: none !important; }
+  .fx-card.fx-card.fx-on, .fx-card.fx-card:focus-visible { translate: none; }
+}

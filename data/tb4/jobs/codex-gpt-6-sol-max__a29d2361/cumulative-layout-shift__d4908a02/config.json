@@ -1,0 +1,24 @@
+{
+    "task": {
+        "path": "/tmp/hosted-harbor-task-krb4w_pl/task",
+        "source": "terminal-bench/terminal-bench"
+    },
+    "trial_name": "cumulative-layout-shift__d4908a02",
+    "trials_dir": "/work/trials/4ca4741c-4bea-4ae6-b573-675c9ed7e7d9",
+    "agent": {
+        "name": "codex",
+        "model_name": "openai/gpt-6-sol",
+        "kwargs": {
+            "version": "0.159.0",
+            "reasoning_effort": "max"
+        },
+        "env": {
+            "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "import_path": "hosted_harbor.isolation.environment:SupervisorEnvironment"
+    },
+    "job_id": "4ca4741c-4bea-4ae6-b573-675c9ed7e7d9"
+}
