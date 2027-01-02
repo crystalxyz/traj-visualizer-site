@@ -1,0 +1,141 @@
+{
+    "id": "37af0516-b080-4c4c-9789-0dcc73df5661",
+    "task_name": "terminal-bench/data-anonymization",
+    "trial_name": "data-anonymization__6edf4845",
+    "trial_uri": "file:///work/trials/e5eb418d-f660-4ae2-90b4-ec6e1427de6f/data-anonymization__6edf4845",
+    "task_id": {
+        "path": "/tmp/hosted-harbor-task-m6jc_62m/task"
+    },
+    "source": "terminal-bench/terminal-bench",
+    "task_checksum": "01e2d707a4173c0ca64e815016835c4ec307befb60229164d036332d8fa56349",
+    "config": {
+        "task": {
+            "path": "/tmp/hosted-harbor-task-m6jc_62m/task",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench/terminal-bench"
+        },
+        "trial_name": "data-anonymization__6edf4845",
+        "trials_dir": "/work/trials/e5eb418d-f660-4ae2-90b4-ec6e1427de6f",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "muse-code",
+            "import_path": null,
+            "model_name": "meta/muse-wonder-1.0",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "reasoning_effort": "xhigh"
+            },
+            "env": {
+                "META_API_KEY": "${META_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": "hosted_harbor.isolation.environment:SupervisorEnvironment",
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "e5eb418d-f660-4ae2-90b4-ec6e1427de6f",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "muse-code",
+        "version": "1.4.14",
+        "model_info": {
+            "name": "muse-wonder-1.0",
+            "provider": "meta"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 4521033,
+        "n_cache_tokens": 4345929,
+        "n_output_tokens": 52999,
+        "cost_usd": null,
+        "model_usage": {
+            "muse-wonder-1.0": {
+                "n_input_tokens": 4455604,
+                "n_cache_tokens": 4342744,
+                "n_output_tokens": 50800,
+                "cost_usd": null
+            },
+            "muse-spark-1.3": {
+                "n_input_tokens": 65429,
+                "n_cache_tokens": 3185,
+                "n_output_tokens": 2199,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-11-03T06:23:27.646395Z",
+    "finished_at": "2026-11-03T06:50:48.978783Z",
+    "environment_setup": {
+        "started_at": "2026-11-03T06:23:27.682858Z",
+        "finished_at": "2026-11-03T06:23:35.763712Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-03T06:23:35.763772Z",
+        "finished_at": "2026-11-03T06:23:47.999300Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-03T06:23:48.184529Z",
+        "finished_at": "2026-11-03T06:44:42.826052Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-03T06:44:45.881150Z",
+        "finished_at": "2026-11-03T06:50:48.978737Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,122 @@
+{
+    "id": "6feea78f-1549-4fd0-94bf-f7d126261fd5",
+    "task_name": "terminal-bench/data-anonymization",
+    "trial_name": "data-anonymization__4bc1477e",
+    "trial_uri": "file:///root/hosted-runs/51a17348-a8b8-4c5e-b8d2-73a9a724c3b6/data-anonymization__4bc1477e",
+    "task_id": {
+        "path": "/tmp/hosted-harbor-task-x0rlf6rm/task"
+    },
+    "source": "terminal-bench/terminal-bench",
+    "task_checksum": "01e2d707a4173c0ca64e815016835c4ec307befb60229164d036332d8fa56349",
+    "config": {
+        "task": {
+            "path": "/tmp/hosted-harbor-task-x0rlf6rm/task",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench/terminal-bench"
+        },
+        "trial_name": "data-anonymization__4bc1477e",
+        "trials_dir": "hosted-runs/51a17348-a8b8-4c5e-b8d2-73a9a724c3b6",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "grok-build",
+            "import_path": null,
+            "model_name": "xai/grok-4.5",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "env": {
+                "XAI_API_KEY": "${XAI_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "modal",
+            "import_path": "hosted_harbor.modal_environment:HostedModalEnvironment",
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {
+                "dynamic_network": true
+            },
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "51a17348-a8b8-4c5e-b8d2-73a9a724c3b6",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "grok-build",
+        "version": "1.0.5",
+        "model_info": {
+            "name": "grok-4.5",
+            "provider": "xai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1885039,
+        "n_cache_tokens": 1785088,
+        "n_output_tokens": 51746,
+        "cost_usd": 1.0459044000000002,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-08-26T23:38:16.822007Z",
+    "finished_at": "2026-08-27T00:23:44.317661Z",
+    "environment_setup": {
+        "started_at": "2026-08-26T23:38:16.875303Z",
+        "finished_at": "2026-08-26T23:38:18.210029Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-08-26T23:38:18.210089Z",
+        "finished_at": "2026-08-26T23:38:27.114246Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-08-26T23:38:27.223711Z",
+        "finished_at": "2026-08-27T00:13:43.524106Z"
+    },
+    "verifier": {
+        "started_at": "2026-08-27T00:13:48.522538Z",
+        "finished_at": "2026-08-27T00:23:44.317643Z"
+    },
+    "step_results": null
+}

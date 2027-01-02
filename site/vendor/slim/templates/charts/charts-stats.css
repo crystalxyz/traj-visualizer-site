@@ -1,0 +1,124 @@
+/* Slim charts: statistics and uncertainty (charts-stats.js). Needs charts.css first. Fills are light and come from
+   tokens; deep inks only for text. */
+.ch { --cs-tie: color-mix(in oklab, var(--accent-fill) 12%, var(--paper)); --cs-zero: color-mix(in oklab, var(--accent-fill) 5%, var(--paper));
+  --cs-miss: var(--fill-neg-hi); }
+:root[data-theme="dark"] .ch { --cs-tie: color-mix(in oklab, var(--accent-fill) 22%, var(--paper)); --cs-zero: color-mix(in oklab, var(--accent-fill) 9%, var(--paper)); }
+
+/* rows: a faint band every other row, the hovered row lit */
+.cs-band { fill: color-mix(in oklab, var(--accent-fill) 6%, var(--paper)); }
+:root[data-theme="dark"] .cs-band { fill: color-mix(in oklab, var(--accent-fill) 9%, var(--paper)); }
+.cs-hit { fill: transparent; cursor: pointer; }
+.cs-row.on .cs-band, .cs-frow.on .cs-hit { fill: color-mix(in oklab, var(--accent-fill) 12%, var(--paper)); }
+.cs-row.on .cs-rl { fill: var(--ink); }
+.cs-row.small .cs-iv, .cs-row.small .ch-pt { opacity: .45; }
+.cs-row.na .cs-rl, .cs-na { fill: var(--ink-3); font-style: italic; }
+.cs-small, .cs-warn { fill: var(--warn); }
+.cs-rv.w-up, .cs-rv.w-down { fill: var(--ink); font-weight: 650; }
+.cs-rv.w-tie, .cs-rv.w-small, .cs-rv.w-na { fill: var(--ink-3); font-weight: 500; }
+
+/* intervals, four styles */
+.cs-iv-line { stroke: var(--c); stroke-width: 1.6; stroke-linecap: round; }
+.cs-iv-line.thin { stroke-width: 1.6; opacity: .75; }
+.cs-iv-cap { stroke: var(--c); stroke-width: 1.8; stroke-linecap: round; }
+.cs-iv-mid { fill: color-mix(in oklab, var(--c) 78%, var(--paper)); }
+.cs-iv-end { fill: color-mix(in oklab, var(--c) 90%, var(--paper)); }
+.cs-iv-tick { stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; }
+:root[data-theme="dark"] .cs-iv-mid { fill: color-mix(in oklab, var(--c) 92%, var(--paper)); }
+
+/* reference lines: zero / no effect solid and quiet, references dotted */
+.cs-ref { stroke: var(--ch-axis); stroke-width: var(--ln-guide-w, 1.1); stroke-dasharray: var(--ln-guide-dash, 2 3); }
+.cs-ref.zero, .cs-null { stroke: color-mix(in oklab, var(--accent) 45%, transparent); stroke-width: 1.3; stroke-dasharray: none; }
+.cs-poolline { stroke: color-mix(in oklab, var(--accent-fill) 85%, transparent); stroke-width: 1.2; stroke-dasharray: var(--ln-guide-dash, 2 3); }
+
+/* effect bands */
+.cs-bandbg { fill: color-mix(in oklab, var(--accent-fill) calc(var(--k) * 100%), transparent); }
+:root[data-theme="dark"] .cs-bandbg { fill: color-mix(in oklab, var(--accent-fill) calc(var(--k) * 70%), transparent); }
+.cs-bandlab { fill: var(--accent); font-weight: 600; }
+
+/* differences matrix */
+.cs-dmcell { stroke: none; transition: filter .18s var(--ease); cursor: pointer; }
+.cs-dmcell:hover { filter: brightness(1.04) drop-shadow(0 2px 6px var(--glow)); }
+.cs-dmdiag { fill: color-mix(in oklab, var(--accent-fill) 22%, var(--paper)); }
+.cs-dmv { font-weight: 650; }
+.cs-dmv.tie { fill: var(--ink-3); font-weight: 500; }
+
+/* bootstrap */
+.cs-cibg { fill: color-mix(in oklab, var(--c) 9%, transparent); }
+/* every bin fades from the axis (c.barFill); the bins outside the interval are the same bars, fainter */
+.cs-bbar { fill: color-mix(in oklab, var(--c) 34%, transparent); }
+.cs-bbar:not(.in) { opacity: .42; }
+.cs-bbar.in { fill: color-mix(in oklab, var(--c) 80%, var(--paper)); }
+:root[data-theme="dark"] .cs-bbar { fill: color-mix(in oklab, var(--c) 46%, transparent); }
+:root[data-theme="dark"] .cs-bbar.in { fill: color-mix(in oklab, var(--c) 92%, var(--paper)); }
+/* the interval's end values sit over the bars outside it: a paper halo is their ground */
+.cs-bend { paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.cs-obs { stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; }
+
+/* fan chart */
+.cs-fan { fill: var(--c); }
+.cs-fan.l95 { opacity: .16; } .cs-fan.l80 { opacity: .22; } .cs-fan.l50 { opacity: .34; }
+:root[data-theme="dark"] .cs-fan.l95 { opacity: .24; } :root[data-theme="dark"] .cs-fan.l80 { opacity: .3; } :root[data-theme="dark"] .cs-fan.l50 { opacity: .44; }
+.cs-med { stroke-dasharray: var(--ln-guide-dash, 2 3); }
+.cs-path { fill: none; stroke-width: 1.1; opacity: .26; }
+.cs-now { stroke: var(--ch-axis); stroke-width: var(--ln-guide-w, 1.1); stroke-dasharray: var(--ln-guide-dash, 2 3); }
+
+/* hypothetical outcome plot */
+.cs-lane { stroke: var(--ch-grid); stroke-width: 1; }
+.cs-hopci { fill: color-mix(in oklab, var(--c) 30%, transparent); }
+.cs-hopbar { fill: var(--c); stroke: var(--paper); stroke-width: 1.4; }
+.cs-tick { stroke: var(--c); stroke-width: 2; stroke-linecap: round; }
+.cs-hopm, .cs-trail { pointer-events: none; }
+.cs-play { cursor: pointer; outline: none; }
+.cs-playbg { fill: var(--accent-soft, color-mix(in oklab, var(--accent-fill) 18%, var(--paper))); transition: fill .15s var(--ease); }
+.cs-play:hover .cs-playbg, .cs-play:focus-visible .cs-playbg { fill: color-mix(in oklab, var(--accent-fill) 34%, var(--paper)); }
+.cs-playico { fill: var(--accent); stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cs-playico.cs-replay { fill: none; stroke-width: 1.9; }
+.cs-hopcount { fill: var(--ink-2); }
+
+/* ROC / PR */
+.cs-chance { stroke: var(--ch-axis); }
+.cs-roc { stroke-width: 2.2; stroke-linejoin: round; }
+
+/* confusion matrix */
+.cs-cmcell { transition: opacity .18s var(--ease), filter .18s var(--ease); cursor: pointer; }
+.cs-cm.lit .cs-cmcell:not(.on) { opacity: .45; }
+.cs-cmv { font-weight: 600; }
+.cs-cmv.diag { font-weight: 700; fill: var(--ink); }
+.cs-mtrack { fill: color-mix(in oklab, var(--accent-fill) 12%, transparent); }
+.cs-mbar { fill: var(--bt, color-mix(in oklab, var(--accent-fill) 70%, var(--paper))); transition: fill .18s var(--ease); }
+.cs-met.on .cs-mbar { fill: var(--bt-on, var(--accent-fill)); }
+.cs-met.on .cs-mv { fill: var(--ink); font-weight: 650; }
+:root[data-theme="dark"] .cs-mbar { fill: var(--bt, color-mix(in oklab, var(--accent-fill) 82%, var(--paper))); }
+
+/* ablation */
+.cs-onoff { fill: none; stroke: color-mix(in oklab, var(--accent-fill) 55%, transparent); stroke-width: 1.4; }
+.ch-val.cs-tie { fill: var(--ink-3); font-weight: 500; }
+
+/* sample size */
+.cs-okzone { fill: color-mix(in oklab, var(--fill-pos-hi) 16%, transparent); }
+:root[data-theme="dark"] .cs-oknote { fill: var(--mint-ink); }
+.cs-pw.ok { fill: var(--ok); } .cs-pw.low { fill: var(--warn); }
+
+/* results table */
+.cs-rcell { fill: color-mix(in oklab, var(--accent-fill) calc(4% + var(--k) * 22%), var(--paper)); cursor: pointer; transition: filter .18s var(--ease); }
+.cs-rcell:hover { filter: drop-shadow(0 2px 6px var(--glow)); }
+.cs-rcell.best { fill: color-mix(in oklab, var(--accent-fill) calc(14% + var(--k) * 24%), var(--paper)); }
+.cs-rv.best { font-weight: 750; fill: var(--ink); }
+.cs-rci { stroke: color-mix(in oklab, var(--accent-fill) 75%, var(--paper)); stroke-width: 2.4; stroke-linecap: round; }
+.cs-rkstop { fill: color-mix(in oklab, var(--accent-fill) 40%, transparent); }
+.cs-rkbar { fill: color-mix(in oklab, var(--accent-fill) 62%, transparent); }
+.cs-rk { font-weight: 700; }
+.cs-allh { fill: var(--accent); }
+
+/* box-plot comparison: faint items behind each box, the p column in tabular numerals */
+/* the box is opaque over the row band and its items sit on top as small opaque dots of the same hue; the mean
+   diamond keeps its paper ring but no shadow (a shadow would tint the box) */
+.cs-brow .c2-box .bx { fill: color-mix(in oklab, var(--c) 30%, var(--paper)); stroke: color-mix(in oklab, var(--c) 82%, var(--paper)); }
+:root[data-theme="dark"] .cs-brow .c2-box .bx { fill: color-mix(in oklab, var(--c) 40%, var(--paper)); }
+.cs-brow .ch-pt-shadow { display: none; }
+.cs-p { font-variant-numeric: tabular-nums; fill: var(--ink-3); font-weight: 500; }
+.cs-p.sig { fill: var(--ink); font-weight: 650; }
+.cs-brow.ref .cs-rl { fill: var(--ink); font-weight: 650; }
+
+/* labels placed in free space, with a hairline leader when they sit away from their point */
+.cs-leader { stroke: color-mix(in srgb, var(--ink-3) 45%, var(--paper)); stroke-width: 1; }

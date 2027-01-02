@@ -1,0 +1,27 @@
+/* Overlap (SKILL.md §6 / §7): how colours compose where marks touch. Helpers in overlap.js.
+   Set --ov-c on a mark (its hue); the classes give its track, ring, soft fill, seam and lift. Mixes go toward the
+   paper in OKLab, so each part is opaque: overlaps occlude instead of blending into a third colour. */
+:root, [data-theme="light"] { --ov-tbase: var(--paper); --ov-track: 18%; --ov-ring: 46%; --ov-soft: 62%; --ov-seam: 1.5px; --ov-deep: #1d4f7a; }
+/* dark: a track mixes a little of its hue into the navy wash; mixed toward navy at 24% a warm hue cancels to grey */
+[data-theme="dark"] { --ov-tbase: var(--wash); --ov-track: 12%; --ov-ring: 58%; --ov-soft: 86%; --ov-deep: #ffffff; }
+
+/* HTML */
+.ov-track { background: color-mix(in oklab, var(--ov-c, var(--accent-fill)) var(--ov-track), var(--ov-tbase)); }
+.ov-fill { background: var(--ov-c, var(--accent-fill)); }
+.ov-ringed { box-shadow: 0 0 0 var(--ov-seam) var(--paper), 0 0 0 calc(var(--ov-seam) + 1.5px) color-mix(in oklab, var(--ov-c, var(--accent-fill)) var(--ov-ring), var(--paper)); }
+/* a highlight over coloured cells: lifted on a paper ring with a soft shadow of its own hue (never a wash on top) */
+.ov-lift { position: relative; z-index: 2; transform: translateY(-1px) scale(1.06);
+  box-shadow: 0 0 0 2px var(--paper), 0 5px 12px -4px color-mix(in oklab, var(--ov-c, var(--accent-fill)) 70%, transparent);
+  transition: transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s var(--ease, ease); }
+/* a shadow on a tinted surface takes the surface's hue, deeper; never grey or black on a tint */
+.ov-shadow { box-shadow: 0 6px 14px -6px color-mix(in oklab, var(--ov-c, var(--accent-fill)) 60%, transparent); }
+
+/* SVG */
+.ov-track-s { fill: color-mix(in oklab, var(--ov-c, var(--accent-fill)) var(--ov-track), var(--ov-tbase)); }
+.ov-soft-s { fill: color-mix(in oklab, var(--ov-c, var(--accent-fill)) var(--ov-soft), var(--paper)); }
+.ov-ring-s { fill: none; stroke: color-mix(in oklab, var(--ov-c, var(--accent-fill)) var(--ov-ring), var(--paper)); }
+.ov-seam { stroke: var(--paper); stroke-width: var(--ov-seam); paint-order: stroke; }
+/* a line that runs over bars or areas gets a paper casing so it never fuses with the fill under it */
+.ov-cased { paint-order: stroke; }
+.ov-casing { fill: none; stroke: var(--paper); stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .ov-lift { transition: none; } }

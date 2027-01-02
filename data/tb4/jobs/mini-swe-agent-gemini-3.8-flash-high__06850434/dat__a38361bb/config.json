@@ -1,0 +1,45 @@
+{
+  "task": {
+    "path": "/tmp/hosted-harbor-task-j8j3mpnn/task",
+    "source": "terminal-bench/terminal-bench"
+  },
+  "trial_name": "dat__a38361bb",
+  "trials_dir": "hosted-runs/0e1a4181-26a9-42de-9d5a-6a36515f13e2",
+  "agent": {
+    "name": "mini-swe-agent",
+    "model_name": "gemini/gemini-3.8-flash",
+    "kwargs": {
+      "config": {
+        "model": {
+          "model_kwargs": {
+            "extra_body": {
+              "generationConfig": {
+                "thinkingConfig": {
+                  "thinkingLevel": "high",
+                  "includeThoughts": true
+                }
+              }
+            },
+            "allowed_openai_params": [
+              "reasoning_effort"
+            ]
+          }
+        }
+      },
+      "version": "2.4.6",
+      "reasoning_effort": "high"
+    },
+    "env": {
+      "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+    }
+  },
+  "environment": {
+    "type": "modal",
+    "import_path": "hosted_harbor.modal_environment:HostedModalEnvironment",
+    "kwargs": {
+      "dynamic_network": true,
+      "hosted_modal_proxy_name": "hh-proxy"
+    }
+  },
+  "job_id": "0e1a4181-26a9-42de-9d5a-6a36515f13e2"
+}

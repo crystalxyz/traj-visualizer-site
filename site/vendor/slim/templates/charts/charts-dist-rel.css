@@ -1,0 +1,374 @@
+/* Slim charts: styles for charts-dist.js and charts-rel.js (distributions, relationships, hierarchies, flows).
+   Load after charts.css. Fills are light translucent tints of the series colour (--c on the mark) with a slightly
+   stronger edge of the same hue; deep inks only for text. */
+
+/* ---------- boxes (§11: classic and calm) ---------- */
+.c2-box { cursor: pointer; }
+.c2-box line { stroke: color-mix(in srgb, var(--c) 82%, var(--ink-3)); stroke-width: 1.4; stroke-linecap: round; }
+.c2-box .bx { fill: color-mix(in srgb, var(--c) 36%, transparent); stroke: color-mix(in srgb, var(--c) 82%, transparent); stroke-width: 1; transition: fill .2s var(--ease); }
+.c2-box .md { stroke: color-mix(in srgb, var(--c) 62%, var(--ink-2)); stroke-width: 2; }
+.c2-box:hover .bx { fill: color-mix(in srgb, var(--c) 50%, transparent); }
+.c2-box.locked .bx { fill: color-mix(in srgb, var(--c) 58%, transparent); stroke-width: 1.8; }
+.c2-box.soft .bx { fill: color-mix(in srgb, var(--c) 62%, transparent); stroke: none; }
+.c2-box.soft .wh { stroke: color-mix(in srgb, var(--c) 70%, transparent); stroke-width: 2.2; }
+.c2-box.soft .md { stroke: var(--paper); stroke-width: 2.2; }
+.c2-box.minimal .wh { stroke: color-mix(in srgb, var(--c) 75%, transparent); stroke-width: 1.4; }
+.c2-box.minimal .iq { stroke: var(--c); stroke-width: 5; stroke-linecap: round; }
+:root[data-theme="dark"] .c2-box line { stroke: var(--c); }
+:root[data-theme="dark"] .c2-box .md { stroke: color-mix(in srgb, var(--c) 55%, #fff); }
+:root[data-theme="dark"] .c2-box.soft .md { stroke: var(--paper); }
+
+/* ---------- a locked range and its hover preview: the preview is much fainter than the lock ---------- */
+.c2-pvb { fill: rgba(var(--hl-rgb), .05); pointer-events: none; }
+.c2-lock { fill: rgba(var(--hl-rgb), .15); stroke: rgba(var(--hl-rgb), .38); stroke-width: 1.2; pointer-events: none; animation: c2LockIn .32s var(--ease); }
+@keyframes c2LockIn { from { opacity: 0; } }
+.c2-hd { cursor: ew-resize; } .c2-hd.y { cursor: ns-resize; }
+.c2-hd .hit { stroke: transparent; stroke-width: 14; }
+.c2-hd .ed { stroke: rgba(var(--hl-rgb), .45); stroke-width: 1.5; stroke-linecap: round; }
+.c2-hd .kn { fill: var(--paper); stroke: var(--accent-fill); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; transition: transform .2s cubic-bezier(.34,1.56,.64,1); }
+.c2-hd:hover .kn { transform: scale(1.2); }
+.c2-hitbg { cursor: default; }
+
+/* ---------- dots: a soft filled tint with a slightly stronger edge, no ring ---------- */
+.c2-dot { fill: color-mix(in oklab, var(--c, var(--accent-fill)) 58%, var(--paper)); stroke: var(--c, var(--accent-fill)); stroke-width: .9; }
+.c2-dot.picked { fill: var(--c); filter: drop-shadow(0 0 5px var(--glow)); }
+.c2-dot.mid { fill: var(--c); }
+:root[data-theme="dark"] .c2-dot { fill: color-mix(in oklab, var(--c, var(--accent-fill)) 66%, var(--paper)); }
+/* point style proposals (scatter): rings, solid */
+.c2-pts-rings .c2-dot { fill: color-mix(in oklab, var(--c) 10%, var(--paper)); stroke-width: 1.6; }
+.c2-pts-solid .c2-dot { fill: var(--c); stroke: var(--paper); stroke-width: 1.2; }
+
+/* ---------- lanes, medians, thresholds ---------- */
+.c2-lane { fill: rgba(var(--hl-rgb), .045); }
+.c2-med { stroke: color-mix(in srgb, var(--c) 70%, var(--ink-2)); stroke-width: 2; stroke-linecap: round; cursor: default; }
+.c2-medl { stroke: color-mix(in srgb, var(--c, var(--accent-fill)) 80%, var(--ink-3)); stroke-width: 1.2; stroke-dasharray: var(--ln-guide-dash, 2 3); }
+.c2-thr { stroke: var(--ch-cross); stroke-width: var(--ln-guide-w, 1.1); stroke-dasharray: var(--ln-guide-dash, 2 3); }
+.c2-diag { stroke: var(--ch-cross); }
+
+/* ---------- histogram bins ---------- */
+.c2-bin { transition: opacity .2s var(--ease), filter .2s var(--ease); }
+.c2-bin.out { opacity: .32; }
+.c2-over { opacity: .55; }
+.c2-bin.locked { filter: saturate(1.15); }
+
+/* ---------- violin ---------- */
+.c2-vbody { stroke: color-mix(in srgb, var(--c) 75%, transparent); stroke-width: 1; }
+.c2-vin .wh { stroke: color-mix(in srgb, var(--c) 72%, var(--ink-2)); stroke-width: 1.4; stroke-linecap: round; }
+.c2-vin .bx { fill: color-mix(in srgb, var(--c) 80%, var(--paper)); stroke: none; }
+.c2-vin .md { stroke: var(--paper); stroke-width: 2.2; stroke-linecap: round; }
+:root[data-theme="dark"] .c2-vin .wh { stroke: var(--c); }
+
+/* ---------- ridgeline ---------- */
+.c2-ridge { transition: opacity .2s var(--ease); cursor: default; }
+.c2-rarea { stroke: none; }
+.c2-rbase { stroke: color-mix(in srgb, var(--c) 45%, transparent); stroke-width: 1; }
+
+/* ================= relationships (charts-rel.js) ================= */
+/* markers: one group per point; the inner group pops on hover; logo badges on a light tint of their colour. Fills are
+   opaque mixes toward the paper (overlap.css), so overlapping points of two groups occlude instead of mixing a third colour */
+.c2-pt .pi { transform-box: fill-box; transform-origin: center; transition: transform .22s cubic-bezier(.34,1.56,.64,1); }
+.c2-pt:hover .pi, .c2-pt.ch-hover .pi { transform: scale(1.25); }
+.c2-pt { cursor: pointer; }
+.c2-pt .mk { fill: color-mix(in oklab, var(--c) 62%, var(--paper)); stroke: var(--c); stroke-width: 1.2; }
+.c2-pt .bk { fill: var(--paper); }
+.c2-pt .ring { fill: none; stroke: color-mix(in srgb, var(--c) 85%, var(--ink-3)); stroke-width: 1.5; stroke-linecap: round; }
+.c2-pt .lt, .c2-lt { fill: color-mix(in oklab, var(--c) 16%, var(--paper)); }
+:root[data-theme="dark"] .c2-pt .lt, :root[data-theme="dark"] .c2-lt { fill: color-mix(in oklab, color-mix(in srgb, var(--c) 70%, #fff) 24%, var(--paper)); }
+.c2-dense .c2-pt .mk { fill: color-mix(in oklab, var(--c) 38%, var(--paper)); stroke-width: .7; }
+.c2-pts-rings .c2-pt .mk { fill: color-mix(in oklab, var(--c) 10%, var(--paper)); stroke-width: 1.7; }
+.c2-pts-solid .c2-pt .mk { fill: var(--c); stroke: var(--paper); stroke-width: 1.2; }
+.c2-cal-core { fill: var(--paper); stroke: var(--paper); stroke-width: 2; }
+.c2-cal-outline { fill: none; stroke-width: 3; }
+.c2-cal-point:hover .c2-cal-core, .c2-cal-point.ch-pinned .c2-cal-core { fill: var(--wash); }
+.c2-sw-mk { fill: color-mix(in oklab, var(--c) 62%, var(--paper)); stroke: var(--c); stroke-width: 1.2; }
+.c2-li { gap: 7px; }
+.c2-li svg { flex: none; display: block; }
+.c2-ringkey { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; margin-left: 8px; font: 500 12px var(--f-ui); color: var(--ink-2); align-items: center; }
+.c2-rk { display: inline-flex; align-items: center; gap: 4px; }
+.c2-rk-c { fill: none; stroke: var(--accent-fill); stroke-width: 1.6; stroke-linecap: round; }
+
+/* the restyle picker */
+.c2-pop { position: fixed; z-index: 230; width: 300px; padding: 14px 16px; border-radius: 16px; background: var(--paper); box-shadow: var(--shadow-2); font: 13px/1.45 var(--f-ui); color: var(--ink);
+  transform-origin: top left; animation: c2Pop .34s var(--spring, cubic-bezier(.34,1.56,.64,1)); }
+.c2-pop.out { opacity: 0; transform: translateY(-4px); transition: opacity .16s var(--ease), transform .16s var(--ease); }
+@keyframes c2Pop { from { opacity: 0; transform: scale(.94) translateY(-4px); } }
+.c2-pop-h { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 4px; }
+.c2-pop-l { font-size: 12px; color: var(--ink-3); margin: 10px 0 7px; }
+.c2-pop-n { font-size: 11.5px; color: var(--ink-3); margin-top: 12px; }
+.c2-pop-row { display: flex; gap: 6px; align-items: center; }
+.c2-cols { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; }
+.c2-c { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: var(--av); cursor: pointer; justify-self: center; transition: transform .24s cubic-bezier(.34,1.56,.64,1), box-shadow .24s; }
+.c2-c:hover { transform: scale(1.12); }
+.c2-c.logo { background: conic-gradient(from 210deg, var(--av) 0 50%, color-mix(in srgb, var(--av) 40%, var(--paper)) 50% 100%); }
+.c2-c.on { transform: scale(1.18) translateY(-2px); box-shadow: 0 6px 12px -6px var(--av), 0 0 12px -2px var(--av); }
+.c2-shapes { display: flex; flex-wrap: wrap; gap: 6px; }
+.c2-s { display: inline-grid; place-items: center; width: 36px; height: 34px; padding: 0; border: 0; border-radius: 10px; background: var(--paper-2); cursor: pointer; transition: background .2s, transform .22s cubic-bezier(.34,1.56,.64,1); }
+.c2-s > * { transition: transform .22s cubic-bezier(.34,1.56,.64,1); }
+.c2-s:hover > * { transform: translateY(-2px); }
+.c2-s.on { background: var(--accent-soft); }
+.c2-b { height: 28px; padding: 0 11px; border: 0; border-radius: 8px; background: var(--paper-2); color: var(--ink); font: 600 12px var(--f-ui); cursor: pointer; transition: background .2s, transform .2s cubic-bezier(.34,1.56,.64,1); }
+.c2-b:hover { background: var(--accent-soft); color: var(--accent); transform: scale(1.04); }
+.c2-b:active { transform: scale(.94); }
+
+/* bubble, connected scatter, hexbin, regression, calibration */
+/* a paper ring keeps overlapping bubbles apart: each one's edge stays readable where it sits on another */
+.c2-bub { fill: color-mix(in oklab, var(--c) 50%, var(--paper)); stroke: var(--paper); stroke-width: 1.6; }
+.c2-skl { stroke: color-mix(in srgb, var(--accent-fill) 60%, transparent); stroke-width: 1; }
+.c2-sizekey circle { fill: none; stroke: color-mix(in srgb, var(--accent-fill) 70%, transparent); stroke-width: 1; }
+.c2-arrow { stroke: none; pointer-events: none; }
+.c2-hex { stroke: none; }
+.c2-band { fill-opacity: .2; stroke: none; }
+.c2-fit { stroke-width: 2.6; }
+.c2-gap { fill-opacity: .14; stroke: none; }
+.c2-cnt { fill: color-mix(in oklab, var(--accent-fill) 45%, var(--paper)); }
+.c2-cnt.wrong { fill: color-mix(in oklab, var(--fill-neg-hi) 50%, var(--paper)); }
+.c2-cnt.right { fill: color-mix(in oklab, var(--accent-fill) 62%, var(--paper)); }
+.c2-cnt.row { fill: color-mix(in oklab, var(--c) 55%, var(--paper)); }
+
+/* parallel coordinates */
+/* lines (≤ 60): opaque, mixed toward the paper, so a crossing occludes cleanly and a bundle never darkens into a knot */
+.c2-parl { fill: none; stroke: color-mix(in oklab, var(--c) 62%, var(--paper)); stroke-width: 1.35; stroke-linecap: round; pointer-events: none; transition: opacity .28s var(--ease), stroke .28s var(--ease); }
+:root[data-theme="dark"] .c2-parl { stroke: color-mix(in oklab, var(--c) 74%, var(--paper)); }
+.c2-par.thin .c2-parl { stroke: var(--c); stroke-opacity: var(--pa); stroke-width: 1; }
+.c2-par.brushing .c2-parl.out { opacity: .1; }
+.c2-par.thin.brushing .c2-parl.out { opacity: .04; }
+/* hover / legend: the lit group stays, the rest fade; the hovered curve is lifted on top with a soft halo of its hue */
+.ch-focusing .c2-par .c2-parl:not(.ch-lit) { opacity: .22; }
+.c2-plifting .c2-par .c2-parl { opacity: .2; }
+.c2-plifting.ch-focusing .c2-par .c2-parl.ch-lit { opacity: .55; }
+.c2-plift { pointer-events: none; opacity: 0; transition: opacity .2s var(--ease); }
+.c2-plift.on { opacity: 1; }
+.c2-phalo { fill: none; stroke: var(--c); stroke-width: 7; stroke-opacity: .16; stroke-linecap: round; stroke-linejoin: round; }
+.c2-ptop { fill: none; stroke: var(--c); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.c2-plift.med .c2-phalo { stroke-width: 9; }
+.c2-plift.med .c2-ptop { stroke-width: 2.8; }
+.c2-parhit { fill: transparent; }
+/* density: one soft field of all items, a pale wash of the theme's accent (never a grey fog), each group's median a
+   clear line */
+:root { --c2-dens: var(--accent-fill); --c2-dens-a: .38; }
+:root[data-theme="dark"] { --c2-dens: var(--accent-fill); --c2-dens-a: .3; }
+.c2-pdens { pointer-events: none; transition: opacity .3s var(--ease); }
+.c2-pdens.dim { opacity: .45; }
+.c2-pmoving .c2-pdens { opacity: 0; transition-duration: .15s; }
+.c2-pmed { fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; transition: opacity .28s var(--ease); }
+:root:not([data-theme="dark"]) .c2-pmed { stroke: color-mix(in oklab, var(--c) 84%, #24344a); }
+.c2-pmeds.dim { opacity: .5; }
+.ch-focusing .c2-pmed:not(.ch-lit) { opacity: .3; }
+/* the lit group's middle half (opaque on the shade) and its own lines fade in under the medians */
+.c2-pgrp { opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); }
+.ch-focusing .c2-pgrp.ch-lit { opacity: 1; }
+.c2-pband { fill: color-mix(in oklab, var(--c) 24%, var(--paper)); stroke: none; }
+.c2-parl.ghost { stroke: color-mix(in oklab, var(--c) 55%, var(--paper)); stroke-width: 1; }
+/* dark: a paper mix of a warm hue turns olive over navy, so the band is the hue lifted well toward white, a pale wash */
+:root[data-theme="dark"] .c2-pband { fill: color-mix(in oklab, color-mix(in oklch, var(--c) 45%, #fff) 17%, var(--paper)); }
+:root[data-theme="dark"] .c2-parl.ghost { stroke: color-mix(in oklab, var(--c) 70%, var(--paper)); }
+.c2-pstrip { transition: opacity .2s var(--ease); }
+.c2-pstrip.out { opacity: .15; }
+.c2-paxl { stroke: var(--ch-axis); stroke-width: 1.2; transition: stroke .2s var(--ease); }
+.c2-ptk { stroke: var(--ch-axis); }
+.c2-paxhit { fill: transparent; cursor: ns-resize; }
+.c2-pax.hot .c2-paxl { stroke: var(--accent-fill); stroke-width: 2; }
+/* tick numbers sit where lines cross the axis: a paper halo is their ground */
+.c2-pax .ch-tk { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+/* an axis name is a handle: drag it sideways to move the axis (the others make way), ← → when focused */
+.c2-pathit { fill: transparent; cursor: grab; outline: none; transition: fill .18s var(--ease); }
+.c2-pathit:hover, .c2-pathit:focus-visible { fill: color-mix(in oklab, var(--accent-fill) 12%, transparent); }
+.c2-pathit:focus-visible { stroke: var(--accent-fill); stroke-width: 1.2; }
+.c2-pax .ch-at { pointer-events: none; transition: fill .18s var(--ease); }
+.c2-pax.held .c2-pathit { cursor: grabbing; fill: color-mix(in oklab, var(--accent-fill) 16%, transparent); }
+.c2-pax.held .ch-at { fill: var(--accent-ink, var(--accent-fill)); }
+.c2-pax.held .c2-paxl { stroke: var(--accent-fill); stroke-width: 2; }
+.c2-pmoving .c2-paxhit, .c2-pmoving .c2-parhit { pointer-events: none; }
+
+/* radar */
+.c2-rring { fill: none; stroke: var(--ch-grid); stroke-width: 1; stroke-linejoin: round; }
+.c2-rspoke { stroke: var(--ch-grid); stroke-width: 1; }
+/* several series: outlines only, so translucent polygons never stack into a third colour; the lit one fills (on top of
+   faded peers) and a polygon alone (small multiples) keeps its one translucent wash over paper — as in dark */
+.c2-rpoly { fill: transparent; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; transition: fill .2s var(--ease), opacity .2s var(--ease); }
+.c2-rpoly.solo { fill: color-mix(in srgb, var(--c) 16%, transparent); }
+.ch-focusing .c2-rpoly.ch-lit { fill: color-mix(in srgb, var(--c) 18%, transparent); }
+.c2-rpoly.stroke { fill: transparent; stroke-width: 1.8; }
+.ch-focusing .c2-rpoly.stroke.ch-lit { fill: color-mix(in srgb, var(--c) 22%, transparent); stroke-width: 2.4; }
+.c2-rdot.stroke { opacity: 0; transition: opacity .2s var(--ease); }
+.ch-focusing .c2-rdot.stroke.ch-lit { opacity: 1; }
+.c2-rdot { transition: opacity .2s var(--ease); }
+.ch-focusing .c2-rdots.one .c2-rdot.ch-lit:not(.on), .ch-pinning .ch-focusing .c2-rdots .c2-rdot.ch-lit:not(.ch-pinned) { opacity: .35; }
+.ch-selecting .c2-rdot.stroke.ch-sel { opacity: 1; }
+.c2-rmed { fill: none; stroke: color-mix(in srgb, var(--ink-3) 60%, var(--paper)); stroke-width: var(--ln-guide-w, 1.1); stroke-dasharray: var(--ln-guide-dash, 2 3); }
+.c2-rring.thin { stroke-width: .8; }
+.c2-rkeylead { fill: none; stroke: color-mix(in srgb, var(--ink-3) 35%, var(--paper)); stroke-width: .8; }
+.c2-rsmall { font-size: 11px; }
+.c2-rv { font-size: 11px; opacity: .8; }
+
+/* dense heatmap: one mosaic with 1 px paper seams, the field's outer corners rounded (§6); pillow cells (cell:
+   "pillow") keep a small gap, the shared corner (Charts.cellR), a soft light and a small shadow of their own hue.
+   Hover lights the row and column, or with SlimCells one tile lifts and glides while the other rows and columns dim
+   ([data-cells]) */
+.c2-cell { transition: filter .18s var(--ease); }
+.c2-heat.pillow .c2-cell { filter: drop-shadow(0 1.5px 2px oklch(from var(--cf) calc(l - .32) calc(c * 1.5) h / .35)); }
+.c2-cell-lit { pointer-events: none; }
+:root { --heat-lit: .3; --heat-foot: .05; }
+:root[data-theme="dark"] { --heat-lit: .06; --heat-foot: .12; }
+:root[data-theme="dark"] .c2-heat.pillow .c2-cell { filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)); }
+[data-cells] .c2-cell.ch-hot-glow:hover, [data-cells] .c2-cell.ch-hot-glow.ch-hover { filter: none; }
+.c2-cellv { fill: var(--ink); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.c2-heat.roomy .c2-cellv { font-size: 13px; font-weight: 650; }
+/* a block of cells chosen by hand: one accent outline that glides from cell to cell while the drag runs */
+.c2-block { fill: color-mix(in srgb, var(--accent-fill) 10%, transparent); stroke: var(--accent); stroke-width: 2; pointer-events: none;
+  transition: x .12s var(--ease), y .12s var(--ease), width .12s var(--ease), height .12s var(--ease); }
+.c2-blocking [data-cells-tile], .c2-blocking .ch-cross { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .c2-block { transition: none; } }
+/* the heatmap's compact scale key above the grid */
+.c2-hkey-n { fill: var(--ink-3); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.c2-hkey-t { fill: var(--ink-3); font-size: 11.5px; font-weight: 500; }
+.c2-hl { fill: var(--hl-sel); }
+
+/* Pareto frontier: a floating dotted line under every marker, a soft wash on the dominated side */
+.c2-pwash { fill: rgba(var(--hl-rgb), .08); }
+.c2-pline, .c2-pglow2 { fill: none; stroke: var(--accent-fill); stroke-width: var(--ln-j-w, 2.6); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--ln-j-dash, .1 6.5); }
+.c2-pglow2 { stroke: var(--glow); stroke-width: 10; opacity: .1; }
+.c2-psolid { fill: none; stroke: var(--accent-fill); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.c2-pglow { fill: none; stroke: var(--glow); stroke-width: 7; opacity: .22; stroke-linecap: round; stroke-linejoin: round; }
+.ch-off .c2-pline { animation-play-state: paused; }
+.c2-pdom { opacity: .55; }
+.c2-pdom.c2-pdim { opacity: .22; }   /* left out by a filter (spec.dim): same place, faded, unnamed */
+.c2-pfocus .c2-pt { opacity: .14; }
+.c2-pfocus .c2-pt.c2-pon { opacity: .45; }
+.c2-pfocus .c2-pt.me, .c2-pfocus .c2-pt.beat { opacity: 1; }
+.c2-plead { stroke: color-mix(in srgb, var(--ink-3) 55%, transparent); stroke-width: 1; stroke-linecap: round; }
+.c2-plab { fill: var(--ink-2); font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+
+/* treemap and icicle: corners follow each tile's size; labels in deep ink only on light tints */
+.c2-tgbg { fill: color-mix(in srgb, var(--c) 14%, var(--paper)); }
+.c2-tgbg.jig { fill: transparent; }
+.c2-tile[data-lift="1"] { filter: drop-shadow(0 4px 7px color-mix(in srgb, var(--c) 45%, transparent)); }
+.c2-tl.big { font-weight: 650; letter-spacing: -.01em; }
+.c2-tgl { fill: var(--ink); font-size: 11.5px; font-weight: 650; pointer-events: none; }
+.c2-tile, .c2-ice { transition: filter .18s var(--ease), opacity .2s var(--ease); }
+.c2-tl { fill: var(--ink); font-size: 11.5px; font-weight: 600; }
+.c2-tv { fill: color-mix(in srgb, var(--ink) 60%, var(--ink-2)); font-size: 11px; font-variant-numeric: tabular-nums; }  /* counts on pastel tiles reach 4.5:1 at the regular weight */
+.c2-back { fill: var(--accent); }
+.c2-back:hover { text-decoration: underline; }
+
+/* sankey: soft ribbons; hover lights a path and its nodes, the rest fades. Ribbon colours are opaque mixes toward the
+   paper (--c2-rib, in charts-rel.js), so crossing ribbons occlude with a paper seam instead of compositing new pinks */
+:root { --c2-rib: 44%; }
+:root[data-theme="dark"] { --c2-rib: 86%; }
+.c2-rib { fill-opacity: 1; stroke: var(--paper); stroke-width: .75; transition: fill-opacity .28s var(--ease); }
+:root[data-theme="dark"] .c2-ribbons.lit .c2-rib { fill-opacity: .16; }
+:root[data-theme="dark"] .c2-ribbons.lit .c2-rib.on { fill-opacity: 1; }
+/* labels on near-solid pastel tiles in dark mode take the navy of the page, not the light ink */
+:root[data-theme="dark"] .c2-tl { fill: var(--bg); }
+:root[data-theme="dark"] .c2-tv { fill: color-mix(in srgb, var(--bg) 78%, transparent); }
+:root[data-theme="dark"] .c2-tl.c2-ondim { fill: var(--ink); }
+:root[data-theme="dark"] .c2-tv.c2-ondim { fill: var(--ink); }   /* full ink: at .9 it read 4.5 : 1 on a mid tile (peach) */
+:root[data-theme="dark"] .c2-tgbg { fill: color-mix(in srgb, var(--c) 22%, var(--paper)); }
+.c2-ribbons.lit .c2-rib { fill-opacity: .1; }
+.c2-ribbons.lit .c2-rib.on { fill-opacity: 1; }
+.c2-node { transition: opacity .2s var(--ease); }
+.c2-nodes.lit .c2-node:not(.on) { opacity: .3; }
+.c2-nl { fill: var(--ink); font-size: 12px; font-weight: 600; }
+/* node labels: beside the plot in free space; over ribbons on a small matte card of the paper (.c2-nmat), never a
+   text stroke, so the glyphs stay crisp on every ribbon in both themes */
+.c2-nmat { fill: var(--paper); fill-opacity: .86; pointer-events: none; }
+:root[data-theme="dark"] .c2-nmat { fill-opacity: .9; }
+.c2-nv { fill: var(--ink-2); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* funnel: rounded blocks, the light translucent necks between them (under the blocks), drops and the legend line */
+.c2-fneck { opacity: .5; pointer-events: none; transition: opacity .25s var(--ease); }
+:root[data-theme="dark"] .c2-fneck { opacity: .6; }
+.c2-ftrap, .c2-fshade { stroke: none; }
+.c2-fblock { transition: filter .2s var(--ease), opacity .25s var(--ease); }
+.c2-funnel.lit .c2-fblock:not(.on) { opacity: .72; }
+.c2-funnel.lit .c2-fneck.on { opacity: .78; }
+.c2-funnel.lit .c2-fneck:not(.on) { opacity: .32; }
+/* depth: a soft shadow in a deep tone of the funnel's own hue (--fh), never grey */
+.c2-funnel.deep .c2-fblock:not(:hover):not(.ch-pinned) { filter: drop-shadow(0 1px 1px oklch(from var(--fh, var(--ink)) calc(l * .55) c h / .2)) drop-shadow(0 3px 5px oklch(from var(--fh, var(--ink)) calc(l * .55) c h / .14)); }
+.c2-flift { pointer-events: none; transition: opacity .25s var(--ease); }
+.c2-funnel.lit .c2-flift { opacity: .72; }
+/* two steps compared by hand: a bracket beside them that glides from step to step, kept share and loss beside it */
+.c2-funnel.c2-fcmp .c2-fneck { opacity: .32; }
+.c2-fcmping .c2-fdrop { opacity: 0; }
+.c2-fbr-l { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: d .14s var(--ease); }
+.c2-fbr-t { fill: var(--ink); font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; transition: transform .14s var(--ease); }
+.c2-fbr-t .c2-fbr-s { fill: var(--ink-3); font-weight: 600; font-size: 11.5px; }
+@media (prefers-reduced-motion: reduce) { .c2-fbr-l, .c2-fbr-t { transition: none; } }
+.c2-fval { fill: var(--ink); font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.c2-fdrop { fill: var(--ink-3); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; dominant-baseline: central; transition: fill .2s var(--ease); }
+.c2-fdrop.on { fill: var(--ink); font-weight: 650; }
+.c2-fdrop.big { fill: var(--bad); }
+.c2-flegt { fill: var(--ink-3); font-size: 11px; font-weight: 560; }
+
+@media (prefers-reduced-motion: reduce) { .c2-pt .pi, .c2-parl, .c2-rib, .c2-plift, .c2-pgrp, .c2-pdens, .c2-pmed { transition: none; } .c2-pline { animation: none; } .c2-pop { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .c2-lock { animation: none; } .c2-hd .kn { transition: none; } }
+.c2-pline.ch-drift { animation-duration: 9s; }
+
+/* ================= dark pages: near-solid data fills (§4: warm hues over navy turn brown or olive) ================= */
+:root[data-theme="dark"] .c2-box .bx { fill: color-mix(in srgb, var(--c) 86%, transparent); stroke: none; }
+:root[data-theme="dark"] .c2-box .md, :root[data-theme="dark"] .c2-box.soft .md { stroke: var(--paper); }
+:root[data-theme="dark"] .c2-box.locked .bx { fill: var(--c); }
+:root[data-theme="dark"] .c2-dot { fill: color-mix(in oklab, var(--c, var(--accent-fill)) 88%, var(--paper)); stroke: var(--paper); stroke-width: .7; }
+:root[data-theme="dark"] .c2-pt .mk { fill: color-mix(in oklab, var(--c) 86%, var(--paper)); stroke: var(--paper); stroke-width: .8; }
+:root[data-theme="dark"] .c2-bub { fill: color-mix(in oklab, var(--c) 86%, var(--paper)); stroke: var(--paper); stroke-width: 1.2; }
+:root[data-theme="dark"] .c2-rpoly { fill: transparent; }
+:root[data-theme="dark"] .c2-rpoly.fill, :root[data-theme="dark"] .ch-focusing .c2-rpoly.stroke.ch-lit { fill: transparent; }
+:root[data-theme="dark"] .ch-focusing .c2-rpoly.ch-lit { stroke-width: 3; }
+:root[data-theme="dark"] .c2-rpoly.solo { fill: color-mix(in srgb, var(--c) 70%, transparent); }
+:root[data-theme="dark"] .c2-gap { fill-opacity: 0; }
+.c2-darea { fill-opacity: 0; transition: fill-opacity .25s var(--ease); }
+.ch-focusing .c2-darea.ch-lit { fill-opacity: .82; }
+:root[data-theme="dark"] .c2-ribbons.lit .c2-rib:not(.on) { fill: var(--ch-7) !important; fill-opacity: .1; }
+
+/* ================= sets, networks, time spans (charts-sets-graph-time.js) ================= */
+.c2-uband { fill: rgba(var(--hl-rgb), .045); }
+.c2-ubar { transition: filter .18s var(--ease); }
+.c2-udot { fill: color-mix(in srgb, var(--accent-fill) 18%, var(--paper)); }
+.c2-udot.in { stroke: var(--paper); stroke-width: 1.2; }
+.c2-ulink { stroke-width: 2.4; stroke-linecap: round; }
+.c2-uhit { fill: transparent; transition: fill .15s var(--ease); }
+.c2-ucol { cursor: pointer; transition: opacity .2s var(--ease); }
+.c2-ucol:hover .c2-uhit, .c2-ucol.picked .c2-uhit { fill: rgba(var(--hl-rgb), .1); }
+.c2-ucol.picked .c2-uhit { fill: rgba(var(--hl-rgb), .16); }
+.c2-ulit .c2-ucol:not(.on) { opacity: .22; }
+.c2-uset { cursor: default; }
+.c2-nhit { fill: transparent; cursor: grab; }
+.c2-nedge { fill: none; stroke-width: 1.3; stroke-opacity: .55; stroke-linecap: round; transition: stroke-opacity .2s var(--ease); }
+.c2-nnode { cursor: grab; }
+.c2-nnode circle { stroke: var(--paper); stroke-width: 1.4; transition: transform .22s cubic-bezier(.34,1.56,.64,1); transform-box: fill-box; transform-origin: center; }
+.c2-nnode:hover circle { transform: scale(1.3); }
+.c2-nlab { fill: var(--ink-2); font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; transition: opacity .2s var(--ease); }
+.c2-nlit .c2-nnode:not(.on), .c2-nlit .c2-nlab:not(.on) { opacity: .2; }
+.c2-nlit .c2-nedge { stroke-opacity: .07; }
+.c2-nlit .c2-nedge.on { stroke-opacity: .95; stroke-width: 2; }
+.c2-ablock { fill: rgba(var(--hl-rgb), .06); }
+.c2-gbar, .c2-gms { transition: filter .18s var(--ease); }
+.c2-glab { fill: var(--ink-2); font-size: 11px; font-weight: 560; letter-spacing: .005em; }
+.c2-glab.in { fill: color-mix(in srgb, var(--ink) 88%, transparent); }
+.c2-gbar { cursor: pointer; }
+.c2-gbar.picked { filter: drop-shadow(0 0 0.5px var(--c)) drop-shadow(0 2px 6px color-mix(in srgb, var(--c) 45%, transparent)); }
+.c2-gantt.st .c2-gbar.planned { stroke: color-mix(in srgb, var(--c) 70%, transparent); stroke-width: var(--ln-guide-w, 1.1); stroke-dasharray: var(--ln-guide-dash, 2 3); }
+:root[data-theme="dark"] .c2-glab.in { fill: var(--bg); }
+.c2-today { stroke: var(--ch-cross); stroke-width: 1.2; stroke-dasharray: var(--ln-guide-dash, 2 3); }
+/* the Today label may land on a bar that starts today: a paper halo keeps it readable there */
+.c2-today-t { paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .c2-nnode circle { transition: none; } }
+.c2-pt.picked .pi { transform: scale(1.3); filter: drop-shadow(0 0 5px var(--glow)); }
+/* ECDF: where each line crosses the mark, and the leader to its number when the number had to move */
+.c2-xlead { fill: none; stroke: color-mix(in srgb, var(--c) 60%, transparent); stroke-width: 1; stroke-linecap: round; }
+/* radar, split view: the other series as faint outlines behind the one in colour */
+.c2-rctx { fill: none; stroke: color-mix(in srgb, var(--c) 45%, var(--ch-grid)); stroke-width: 1; opacity: .7; }
+/* UpSet's top-left corner: the colour key, or the reading summary */
+.c2-ubig { fill: var(--ink); font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.c2-ubar.seg { pointer-events: none; }
+/* network as a nebula: clouds, bands between them, nodes as specks */
+.c2-nband { fill: none; stroke-linecap: round; opacity: .22; transition: opacity .2s var(--ease); }
+.c2-nband:hover { opacity: .5; }
+:root[data-theme="dark"] .c2-nband { opacity: .3; }
+.c2-nspeck { opacity: .55; pointer-events: none; }
+.c2-ncloud { transition: filter .2s var(--ease); }
+.c2-nclab { fill: var(--ink-2); font-size: 11px; font-weight: 600; pointer-events: none; }
+/* bubble guides: medians and the four corners named */
+.c2-bmed { stroke: var(--ch-cross); stroke-width: var(--ln-guide-w, 1.1); stroke-dasharray: var(--ln-guide-dash, 2 3); }
+.c2-bquad { fill: var(--ink-3); font-size: 11px; font-weight: 600; font-style: italic; }
+.c2-row.c2-few { opacity: .55; }   /* a box plot row of under four items: its dots, no box */

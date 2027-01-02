@@ -1,0 +1,59 @@
+/* Change kit (change.js) and Link kit (link.js). Tokens from references/tokens.css; fallbacks keep them standalone. */
+
+/* Change: the block glides to its new height; the old content fades out over the new one */
+.chg-glide { overflow: clip; }
+.chg-ghost { pointer-events: none; z-index: 1; }
+.chg-xfade { position: absolute; inset: 0 auto auto 0; width: 100%; box-sizing: border-box; overflow: hidden; }
+
+/* Link: related marks in the linked blocks take the source's colour in a soft box that fades in once: a thin frame in
+   a fresh tone of the colour and an even lighter, near-transparent wash inside (the owner: "it shouldn't feel like
+   there's anything there, but when you take a closer look, there's some colour behind it").
+   Boxes never overlap: a mark alone (lk-solo) gets its box inset 2 px, so two neighbours keep a 4 px gap; a run that
+   is one continuous span of the source (lk-head, lk-mid, lk-tail, set by link.js) shares one box, each piece
+   reaching down over the gap to the next (--lk-gb). The box sits behind the mark's text (isolation + z-index -1). */
+.lk-on:not(svg *):not(svg) { isolation: isolate; }
+.lk-on.lk-pos { position: relative; }
+.lk-on:not(svg *):not(svg)::after {
+  content: ""; position: absolute; inset: 2px; z-index: -1; pointer-events: none; border-radius: 6px;
+  background: color-mix(in oklab, var(--lk-c, var(--accent-fill, #8cbde8)) 12%, transparent);
+  transition: background-color .18s, box-shadow .18s;
+}
+.lk-on.lk-lock:not(svg *):not(svg)::after { background: color-mix(in oklab, var(--lk-c, var(--accent-fill, #8cbde8)) 16%, transparent); }
+.lk-on.lk-head::after, .lk-on.lk-mid::after, .lk-on.lk-tail::after {
+  --lk-r: color-mix(in oklab, var(--lk-c, var(--accent-fill, #8cbde8)) 72%, transparent);
+  left: 2px; right: 2px; top: 0; bottom: calc(-1 * var(--lk-gb, 0px)); border-radius: 0;
+}
+.lk-on.lk-head::after { top: 2px; border-radius: 6px 6px 0 0; }
+.lk-on.lk-tail::after { bottom: 2px; border-radius: 0 0 6px 6px; }
+/* Two box modes. "fill" (default): the colour alone, a light wash and no frame line. "frame": a thin frame in a fresh
+   tone of the colour around an even lighter wash. Set on any ancestor (data-lk-box="frame") or per group
+   (Link.group(name, { box: "frame" })). */
+:is([data-lk-box="frame"] .lk-on, .lk-on[data-lk-box="frame"]) { --lk-w: 1.25px; }
+:is([data-lk-box="frame"] .lk-on, .lk-on[data-lk-box="frame"]).lk-lock { --lk-w: 1.5px; }
+:is([data-lk-box="frame"] .lk-on, .lk-on[data-lk-box="frame"]):not(svg *):not(svg)::after {
+  background: color-mix(in oklab, var(--lk-c, var(--accent-fill, #8cbde8)) 7%, transparent);
+  box-shadow: inset 0 0 0 var(--lk-w) color-mix(in oklab, var(--lk-c, var(--accent-fill, #8cbde8)) 72%, transparent);
+}
+:is([data-lk-box="frame"] .lk-on, .lk-on[data-lk-box="frame"]).lk-lock:not(svg *):not(svg)::after { background: color-mix(in oklab, var(--lk-c, var(--accent-fill, #8cbde8)) 10%, transparent); }
+:is([data-lk-box="frame"] .lk-on, .lk-on[data-lk-box="frame"]):is(.lk-mid)::after { box-shadow: inset var(--lk-w) 0 0 var(--lk-r), inset calc(-1 * var(--lk-w)) 0 0 var(--lk-r); }
+:is([data-lk-box="frame"] .lk-on, .lk-on[data-lk-box="frame"]).lk-head::after {
+  box-shadow: inset var(--lk-w) 0 0 var(--lk-r), inset calc(-1 * var(--lk-w)) 0 0 var(--lk-r), inset 0 var(--lk-w) 0 var(--lk-r); }
+:is([data-lk-box="frame"] .lk-on, .lk-on[data-lk-box="frame"]).lk-tail::after {
+  box-shadow: inset var(--lk-w) 0 0 var(--lk-r), inset calc(-1 * var(--lk-w)) 0 0 var(--lk-r), inset 0 calc(-1 * var(--lk-w)) 0 var(--lk-r); }
+svg .lk-on, svg.lk-on { filter: drop-shadow(0 0 3px color-mix(in oklab, var(--lk-c, #8cbde8) 70%, transparent)); }
+
+/* the dotted cue between two blocks, drawn on one page-wide layer */
+.lk-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 40; overflow: visible; }
+.lk-cue {
+  fill: none; stroke: color-mix(in oklab, var(--lk-c, var(--accent, #5b7fd6)) 75%, transparent);
+  stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 0.1 6;
+  opacity: .9; transition: opacity .2s;
+}
+.lk-cue.in { animation: lk-cue-in .32s cubic-bezier(.22,.8,.24,1); }
+.lk-cue.out { opacity: 0; }
+@keyframes lk-cue-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lk-on, .lk-cue { transition: none; }
+  .lk-cue.in { animation: none; }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "7a7f3efb-ba1a-4190-905f-bad686de63a7",
+  "task_name": "terminal-bench/data-anonymization",
+  "trial_name": "data-anonymization__385b29e5",
+  "trial_uri": "file:///tmp/tb4-reupload/final-no-regrade/tb4-fable-5-1-claude-code/data-anonymization__385b29e5",
+  "task_id": {
+    "path": "/tmp/hosted-harbor-task-o7cdse2j/task"
+  },
+  "source": "terminal-bench/terminal-bench",
+  "task_checksum": "01e2d707a4173c0ca64e815016835c4ec307befb60229164d036332d8fa56349",
+  "config": {
+    "task": {
+      "path": null,
+      "git_url": null,
+      "git_commit_id": null,
+      "name": "terminal-bench/data-anonymization",
+      "ref": "sha256:dec4261252665cf2981783df104ea10c901dcab3720b27b4bf8909a059713f08",
+      "overwrite": false,
+      "download_dir": null,
+      "source": "terminal-bench/terminal-bench"
+    },
+    "trial_name": "data-anonymization__385b29e5",
+    "trials_dir": "/tmp/tb4-reupload/final-no-regrade/tb4-fable-5-1-claude-code",
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "claude-code",
+      "import_path": null,
+      "model_name": "anthropic/claude-fable-5-1",
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [],
+      "kwargs": {
+        "version": "2.1.257",
+        "reasoning_effort": "max",
+        "litellm_model_registry": "\"claude-fable-5-1\": { \"mode\": \"chat\", \"litellm_provider\": \"anthropic\", \"max_output_tokens\": 128000, \"supports_reasoning\": true, \"supports_adaptive_thinking\": true, \"supports_max_reasoning_effort\": true }"
+      },
+      "env": {
+        "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "modal",
+      "import_path": "hosted_harbor.modal_environment:HostedModalEnvironment",
+      "force_build": false,
+      "delete": true,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {
+        "dynamic_network": true,
+        "hosted_modal_proxy_name": "hh-proxy"
+      },
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "a6319b9c-7dbc-42b1-8483-6c022e292ae2",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "claude-code",
+    "version": "2.1.257",
+    "model_info": {
+      "name": "claude-fable-5-1",
+      "provider": "anthropic"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 8424486,
+    "n_cache_tokens": 8028110,
+    "n_output_tokens": 203858,
+    "cost_usd": 17.139020000000002,
+    "rollout_details": null,
+    "metadata": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "exception_info": null,
+  "started_at": "2026-09-01T18:38:32.445942Z",
+  "finished_at": "2026-09-01T19:36:28.233392Z",
+  "environment_setup": {
+    "started_at": "2026-09-01T18:38:32.494468Z",
+    "finished_at": "2026-09-01T18:38:35.255099Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-09-01T18:38:35.255169Z",
+    "finished_at": "2026-09-01T18:41:12.440057Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-09-01T18:41:12.583476Z",
+    "finished_at": "2026-09-01T19:31:00.294214Z"
+  },
+  "verifier": {
+    "started_at": "2026-09-01T19:31:07.276873Z",
+    "finished_at": "2026-09-01T19:36:28.233371Z"
+  },
+  "step_results": null
+}

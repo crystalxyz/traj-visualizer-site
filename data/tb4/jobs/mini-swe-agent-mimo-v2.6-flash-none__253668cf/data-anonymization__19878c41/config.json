@@ -1,0 +1,26 @@
+{
+    "task": {
+        "path": "/tmp/hosted-harbor-task-cmn5gl1b/task",
+        "source": "terminal-bench/terminal-bench"
+    },
+    "trial_name": "data-anonymization__19878c41",
+    "trials_dir": "/work/trials/399bbb15-3074-4487-8eb3-09fff51ac762",
+    "agent": {
+        "name": "mini-swe-agent",
+        "model_name": "openrouter/xiaomi/mimo-v2.6-flash",
+        "base_url": "https://openrouter.ai/api/v1",
+        "model_api_key_name": "OPENROUTER_API_KEY",
+        "model_api_format": "openai_chat_completions",
+        "kwargs": {
+            "version": "2.4.6"
+        },
+        "env": {
+            "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+        }
+    },
+    "environment": {
+        "type": "modal",
+        "import_path": "hosted_harbor.isolation.environment:SupervisorEnvironment"
+    },
+    "job_id": "399bbb15-3074-4487-8eb3-09fff51ac762"
+}

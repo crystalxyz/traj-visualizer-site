@@ -1,0 +1,132 @@
+{
+  "id": "be0e9a58-9ae2-4132-8540-afc82a221dd0",
+  "task_name": "terminal-bench/data-anonymization",
+  "trial_name": "data-anonymization__76a1a873",
+  "trial_uri": "file:///Users/alexgshaw/Developer/harbor/harbor/jobs/tb4-grok-4.7-xhigh/data-anonymization__76a1a873",
+  "task_id": {
+    "path": "/tmp/hosted-harbor-task-1xo2f2mt/task"
+  },
+  "source": "terminal-bench/terminal-bench",
+  "task_checksum": "01e2d707a4173c0ca64e815016835c4ec307befb60229164d036332d8fa56349",
+  "config": {
+    "task": {
+      "path": "/tmp/hosted-harbor-task-1xo2f2mt/task",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": "terminal-bench/terminal-bench"
+    },
+    "trial_name": "data-anonymization__76a1a873",
+    "trials_dir": "/Users/alexgshaw/Developer/harbor/harbor/jobs/tb4-grok-4.7-xhigh",
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "grok-build",
+      "import_path": null,
+      "model_name": "xai/grok-4.7",
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [],
+      "kwargs": {
+        "grok_config": {
+          "model": {
+            "grok-4.7": {
+              "supports_reasoning_effort": true,
+              "inference_idle_timeout_secs": 1800
+            }
+          }
+        },
+        "reasoning_effort": "xhigh"
+      },
+      "env": {
+        "XAI_API_KEY": "${XAI_API_KEY}"
+      },
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "modal",
+      "import_path": "hosted_harbor.isolation.environment:SupervisorEnvironment",
+      "force_build": false,
+      "delete": true,
+      "stream": false,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "30225ce2-25f4-44c4-9fc5-67bf80dd4d17",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "grok-build",
+    "version": "1.0.34",
+    "model_info": {
+      "name": "grok-4.7",
+      "provider": "xai"
+    }
+  },
+  "agent_result": {
+    "n_input_tokens": 4359952,
+    "n_cache_tokens": 3902336,
+    "n_output_tokens": 29138,
+    "cost_usd": 3.041228,
+    "model_usage": null,
+    "rollout_details": null,
+    "metadata": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "exception_info": null,
+  "started_at": "2026-09-19T21:12:10.381587Z",
+  "finished_at": "2026-09-19T21:56:35.860946Z",
+  "environment_setup": {
+    "started_at": "2026-09-19T21:12:10.429887Z",
+    "finished_at": "2026-09-19T21:12:11.195390Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-09-19T21:12:11.195452Z",
+    "finished_at": "2026-09-19T21:12:20.526019Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-09-19T21:12:20.655624Z",
+    "finished_at": "2026-09-19T21:49:47.091480Z"
+  },
+  "verifier": {
+    "started_at": "2026-09-19T21:50:02.674274Z",
+    "finished_at": "2026-09-19T21:56:35.860913Z"
+  },
+  "step_results": null
+}

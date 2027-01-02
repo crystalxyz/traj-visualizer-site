@@ -1,0 +1,31 @@
+{
+  "task": {
+    "source": "terminal-bench/terminal-bench",
+    "name": "terminal-bench/data-anonymization",
+    "ref": "sha256:637eb5104e786048f53f6629b0dbe95c5ce30dc95d051bb8b87c1372a4b09a1d"
+  },
+  "trial_name": "data-anonymization__fc7fe736",
+  "trials_dir": "hosted-runs/caf6e433-9fff-4475-b0bc-977f14ac7052",
+  "agent": {
+    "name": "codex",
+    "model_name": "openai/gpt-6-astra",
+    "kwargs": {
+      "version": "0.151.0",
+      "reasoning_effort": "xhigh"
+    },
+    "env": {
+      "OPENAI_PROJECT": "REDACTED_OPENAI_PROJECT",
+      "OPENAI_ORGANIZATION": "REDACTED_OPENAI_ORGANIZATION",
+      "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+    }
+  },
+  "environment": {
+    "type": "modal",
+    "import_path": "hosted_harbor.modal_environment:HostedModalEnvironment",
+    "kwargs": {
+      "dynamic_network": true,
+      "hosted_modal_proxy_name": "hh-proxy"
+    }
+  },
+  "job_id": "caf6e433-9fff-4475-b0bc-977f14ac7052"
+}

@@ -1,0 +1,694 @@
+/* 小清新 design tokens. Paste into a new page's stylesheet. */
+/* [data-theme="light" | "dark"] on any element scopes the whole set to that element (a preview card, a
+   light/dark comparison); on <html> it themes the page. Put data-theme and data-accent on the same element. */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg: #f0f6fc; --paper: #ffffff; --paper-2: #f6f9fd; --wash: #e6f0fa;
+  --line: #d4e2ef; --line-2: #e6eef7;
+  --ink: #1d3a50; --ink-2: #3d6487; --ink-3: #44709e; --focus: #3a7fc1;   /* ink-3: hints and captions, >= 4.5:1 on every theme's page and panels */
+  --accent: #2f6fae; --accent-soft: #e3f0fb; --accent-pastel: #b7d9f4;
+  --accent-fill: #8cbde8;   /* the accent as a fill: bars, ticks, checked boxes, playheads, lit edges. --accent itself is text only */
+
+  --mint: #a9dccb;    --mint-soft: #e2f4ed;    --mint-deep: #197963;
+  --iris: #c9c0ef;    --iris-soft: #eeebfb;    --iris-deep: #5a49b5;
+  --apricot: #f6cfa8; --apricot-soft: #fdf0e2; --apricot-deep: #9a5718;
+  --sky-soft: #e3f0f9; --sky-deep: #2f6f9f; --blossom-soft: #fcebec;
+
+  /* categorical series: light pastel fills for marks (OKLCH chroma <= .11; every pair >= 5 ΔE apart, the first five, one per hue family, >= 10 in
+     charts.css's default order); the -ink shades are for their labels only */
+  /* series palette (user's pick, round 2): verdict-free hues — no green / amber / rose / sky, so a series never reads as a verdict */
+  --series-1: #a3a6e7; --series-2: #66bec3; --series-3: #e8d88d; --series-4: #e79ec2; --series-5: #8fe6f0;
+  --series-6: #d9c6fe; --series-7: #a5c47e; --series-8: #c196de; --series-9: #dbaae8; --series-10: #f7c0e8;
+  --series-1-ink: #5a49b5; --series-2-ink: #0f6e72; --series-3-ink: #7a6608; --series-4-ink: #a3337a; --series-5-ink: #13707f;
+  --series-6-ink: #6a4bb0; --series-7-ink: #4b6209; --series-8-ink: #7d3fa8; --series-9-ink: #94308f; --series-10-ink: #a03c80;
+  /* the earlier series colours, kept for reference (Charts.palette = "v1") */
+  --series-v1-1: #6fcfa8; --series-v1-2: #a99cf0; --series-v1-3: #f2b77a;
+  --series-v1-1-ink: #1f7f62; --series-v1-2-ink: #5a49b5; --series-v1-3-ink: #9a5718;
+  /* proposed verdict-free series palette (no green / amber / rose / sky), not the default yet: see #/chartstyle "palette" */
+  --series-v2-1: #a3a6e7; --series-v2-2: #66bec3; --series-v2-3: #e8d88d; --series-v2-4: #e79ec2; --series-v2-5: #8fe6f0;
+  --series-v2-6: #d9c6fe; --series-v2-7: #a5c47e; --series-v2-8: #c196de; --series-v2-9: #dbaae8; --series-v2-10: #f7c0e8;
+  --series-v2-1-ink: #5a49b5; --series-v2-2-ink: #0f6e72; --series-v2-3-ink: #7a6608; --series-v2-4-ink: #a3337a; --series-v2-5-ink: #13707f;
+  --series-v2-6-ink: #6a4bb0; --series-v2-7-ink: #4b6209; --series-v2-8-ink: #7d3fa8; --series-v2-9-ink: #94308f; --series-v2-10-ink: #a03c80;
+
+  /* verdicts / status: always icon + label, same colours everywhere */
+  /* chip text on its own tint >= 4.5:1 (check_themes.py checks every chip pair in every theme) */
+  --ok: #25794a;   --ok-soft: #e1f3e7;
+  --warn: #975f05; --warn-soft: #fbf0d6; --warn-mark: #d9a33a;
+  --bad: #b83c52;  --bad-soft: #fbe5e8;  --bad-mark: #ec8fa1;
+  --mute-soft: #e8f3fb;
+
+  /* text ink: text takes the ink of its ground. Body --ink, muted --ink-3, strong --ink-strong; numbers --ink-num (calm,
+     a trace of the theme), links --accent. On a tinted shape the text uses its hue's -ink: deep, same hue, >= 4.5:1 on
+     the soft chip tint, the strongest tile / cell fill of that hue and every theme's paper (scripts/check_text_ink.py).
+     -on is the ink for text inside the hue's strongest fill (light: the -ink; dark: a deep ink on the luminous tile).
+     Never grey or navy on a tint; on a deep fill (a solid button) the text is --ink-on-fill */
+  --ink-strong: color-mix(in oklab, var(--ink) 78%, #000); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --ink-on-fill: #ffffff; --accent-ink: color-mix(in oklab, var(--accent) 84%, #000);
+  --ok-ink: #1d5b38; --warn-ink: #764b0e; --bad-ink: #7e2133; --iris-ink: #504599; --sky-ink: #245579;
+  --mint-ink: #1f6352; --apricot-ink: #834f23; --blossom-ink: #93375a;
+  --ok-on: var(--ok-ink); --warn-on: var(--warn-ink); --bad-on: var(--bad-ink); --iris-on: var(--iris-ink); --sky-on: var(--sky-ink);
+  /* text inside a full series fill (a treemap tile, a label inside a bar); on the 30 % series tint use --series-N-ink */
+  --series-1-on: #330b74; --series-2-on: #003233; --series-3-on: #574a00; --series-4-on: #5f004a; --series-5-on: #005860;
+  --series-6-on: #553d7b; --series-7-on: #34440c; --series-8-on: #450065; --series-9-on: #600f71; --series-10-on: #6f3462;
+
+  /* numeric fills: one hue per sign, magnitude = alpha (see patterns.md softFill) */
+  --fill-pos: 72, 199, 130; --fill-neg: 240, 104, 124; --fill-a: .3;
+  /* opaque score fills: mix lo → hi in oklch by |x|^.85; both ends are clear hues, so no value ever turns grey */
+  --fill-pos-lo: #e2f6eb; --fill-pos-hi: #afe4c7; --fill-neg-lo: #fde8ec; --fill-neg-hi: #f5bcc5;
+  --d-mid: #eaf3fc;                           /* score exactly in the middle (0.5 / Δ 0): pale sky, not grey */
+  --both-zero: #9ccbf0;                       /* both values zero: at least 10 ΔE from the Δ fills beside it */
+  --na-bg: #a9cdf1; --na-x: #ffffff;          /* no usable value: soft sky tile + white × (never grey) */
+  --ran: #c2dcf5;                             /* ran but unscored */
+  /* skipped by design: one flat pale tint per reason; never stripes, nothing drawn inside */
+  --skip-h: #e4e3fb; --skip-o: #dcedfb; --skip-ho: #f2e3f8; --skip-bg: #ffffff;
+  --v-disagree: #e6d6f6;  /* reviewers disagree: one flat tint; direction goes in words */
+  --missing: #c26b7a;                         /* missing: ink of the rose family */
+  --missing-fill: #e7a9b4; --notjudged-fill: #d4e6fb;   /* missing = rose tile + white ×; not judged = flat pale periwinkle */
+  --napp: #e8f3fd;                            /* not applicable: faint flat tile */
+
+  /* verdict fills for tiles and matrix cells (chips keep --ok-soft / --warn-soft / --bad-soft): light, bright
+     pastels, the strongest step at OKLCH L .83–.91, chroma about .07; amber lightest, rose deepest, so the three
+     still separate by lightness for red-green colour blindness. Text on them uses the deep ink of the same hue */
+  --v-accept: #abe3c4; --v-revise: #fcd8a4; --v-reject: #f2b7be; --v-none: #dcd4f5;
+  /* activity levels (discrete, GitHub-style): one hue, 0 = nothing, 4 = most; swap the hue per meaning */
+  --lv-0: #e3f0fb; --lv-1: #ddf3e6; --lv-2: #c9edd8; --lv-3: #b4e5c9; --lv-4: #9eddba;
+  /* absent states beyond the score ones */
+  --nodata: #d9eafb;      /* no data by design (e.g. a format without scores): fainter flat tile */
+  --notjudged: #86a9cf;   /* not judged yet (ink); its tile is --notjudged-fill */
+  --fill-floor: .08;      /* minimum alpha added to any score fill so low values never vanish */
+
+  /* four-way outcome grid: both good / verdict good only / target only / both bad */
+  --q-g: #7fd6a5; --q-b: #9ccbf2; --q-o: #f7c08a; --q-r: #f29aa6;
+  --mx-fill: 55%;   /* how much of a category colour a matrix cell shows: color-mix(in srgb, var(--c) var(--mx-fill), var(--paper)), opaque */
+
+  /* people / extra categories: hues that carry no other meaning */
+  --rc-peony: #f28fcf; --rc-orchid: #cf8ff0; --rc-lemon: #e8cc3f; --rc-turquoise: #3fcfd2; --rc-lime: #b8d63e;
+  /* use as fill rgba(hue, .2) with a darker ink of the same hue */
+
+  /* highlights: translucent, rounded, merged, never stacked */
+  --hl-sel:   rgba(64, 156, 245, .11);  /* selected item */
+  --hl-focus: rgba(64, 156, 245, .17);  /* the clicked citation */
+  --hl-mark:  rgba(64, 156, 245, .32);  /* exact phrase inside it */
+  --hl-hit:   rgba(255, 152, 56, .18);  /* other ranges of the same item */
+  --hit-ink:  #a25100;
+  --cited:    #b3a6f0;                  /* "cited elsewhere": 6px gutter dot, not a fill */
+  --up-s: rgba(60, 190, 150, .16); --down-s: rgba(255, 152, 56, .18); --cf-s: rgba(230, 110, 135, .14);
+
+  /* chart families (fill / stroke) */
+  --viz-reward: rgba(111, 208, 156, .38); --viz-reward-line: #6cc497;
+  --viz-run:    rgba(172, 158, 232, .36); --viz-run-line: #a594e4;
+  --viz-size:   rgba(246, 190, 140, .42); --viz-size-line: #e8a873;
+  --viz-base:   rgba(140, 190, 232, .42); --viz-base-line: #7fb2dc; --viz-median: #7fb2dc;
+
+  --shadow-1: 0 1px 0 rgba(29, 58, 80, .04), 0 6px 18px -10px rgba(29, 58, 80, .18);
+  --shadow-2: 0 24px 60px -24px rgba(29, 58, 80, .35);
+  /* radius grows with size (continuous-corner feel); nested shapes: inner = outer − padding */
+  --r-xs: 5px;   /* ≤ 20px tall: tags, small swatches, matrix cells */
+  --r-s: 8px;    /* 24–32px: buttons, chips, inputs */
+  --r-m: 11px;   /* 36–48px: segmented tracks, menus, toasts */
+  --r-l: 18px;   /* cards and panels */
+  --r-xl: 30px;  /* sheets, drawers, hero cards */
+  --r-pill: 999px;
+
+  /* font families, sizes and weights: the type presets at the end of this file (--f-ui, --f-body, --f-head, --f-num, --f-code) */
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);   /* small pops only */
+  /* durations (layout-motion.md §4.3 rule 1): hover; one reorder glide (Change.DUR); tabs, thumbs, cards;
+     page, drawer, modal; a new layout of the same items (Change.MORPH) */
+  --dur-hover: .18s; --dur-change: .26s; --dur-ui: .3s; --dur-panel: .45s; --dur-morph: .52s;
+  /* a theme change: the whole page cross-fades; light ↔ dark is dusk or dawn, slower and softer (ThemeEase: the te- rules after the type presets) */
+  --dur-theme: .45s; --dur-theme-day: .75s; --ease-day: cubic-bezier(.45, 0, .25, 1);
+}
+/* dark: fresh and clean at the right brightness — one clear, slightly lifted blue-navy family (not charcoal,
+   not near-black, not grey; every fill is a clear hue, nothing slate or muddy), soft off-white ink, data fills as translucent washes of the light-mode pastels.
+   Never neon blocks, never brown or maroon. Contrast on --paper: ink 11.8:1, ink-2 8.3:1, ink-3 5.9:1. */
+:root[data-theme="dark"], [data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #142638; --paper: #1a2f45; --paper-2: #1f364e; --wash: #233d58;
+  --line: #2f4b68; --line-2: #284360;
+  --ink: #e6f0f8; --ink-2: #b4d0e8; --ink-3: #95b9d9; --focus: #8cc6f2;   /* ink-3 >= 4.5:1 on the accent wash too */
+  --accent: #9fd0f7; --accent-soft: rgba(140, 198, 242, .16); --accent-pastel: rgba(140, 198, 242, .34); --accent-fill: #6fa8dc;
+  --mint: rgba(130, 214, 186, .42);  --mint-soft: rgba(130, 214, 186, .14);  --mint-deep: #9be3c8;
+  --iris: rgba(186, 174, 246, .42);  --iris-soft: rgba(186, 174, 246, .15);  --iris-deep: #cbc2fb;
+  /* a warm tint laid over navy turns grey (§4): in dark the warm soft tints are a cool wash and the hue moves to the
+     text and icon (--apricot-deep, --warn, --bad); verdict chips are near-solid pastels with navy text (below) */
+  --apricot: rgba(246, 196, 148, .42); --apricot-soft: rgba(140, 198, 242, .1); --apricot-deep: #f3c99e;
+  --sky-soft: rgba(140, 198, 242, .14); --sky-deep: #a8d4f5; --blossom-soft: rgba(244, 168, 184, .14);
+  --series-1: #9da0e0; --series-2: #5fb8bd; --series-3: #e1d187; --series-4: #e098bc; --series-5: #93e4ee;
+  --series-6: #d6c4fb; --series-7: #9fbd78; --series-8: #bb90d7; --series-9: #d4a4e1; --series-10: #f2bfe4;
+  --series-1-ink: #cbc2fb; --series-2-ink: #a6eef0; --series-3-ink: #f1e2a0; --series-4-ink: #f9c6e6; --series-5-ink: #bdf0f6;
+  --series-6-ink: #e4dcfe; --series-7-ink: #dcefa6; --series-8-ink: #e2c6fb; --series-9-ink: #f3cff7; --series-10-ink: #fad6ef;
+  --series-v1-1: #5cc7a4; --series-v1-2: #a797ee; --series-v1-3: #ecaa66;
+  --series-v1-1-ink: #9be3c8; --series-v1-2-ink: #cbc2fb; --series-v1-3-ink: #f3c99e;
+  --series-v2-1: #9da0e0; --series-v2-2: #5fb8bd; --series-v2-3: #e1d187; --series-v2-4: #e098bc; --series-v2-5: #93e4ee;
+  --series-v2-6: #d6c4fb; --series-v2-7: #9fbd78; --series-v2-8: #bb90d7; --series-v2-9: #d4a4e1; --series-v2-10: #f2bfe4;
+  --series-v2-1-ink: #cbc2fb; --series-v2-2-ink: #a6eef0; --series-v2-3-ink: #f1e2a0; --series-v2-4-ink: #f9c6e6; --series-v2-5-ink: #bdf0f6;
+  --series-v2-6-ink: #e4dcfe; --series-v2-7-ink: #dcefa6; --series-v2-8-ink: #e2c6fb; --series-v2-9-ink: #f3cff7; --series-v2-10-ink: #fad6ef;
+  --ok: #93dcb2; --ok-soft: rgba(120, 214, 160, .16); --warn: #efcb86; --warn-soft: rgba(140, 198, 242, .1); --warn-mark: #e2b55e;
+  --bad: #f2aebb; --bad-soft: rgba(140, 198, 242, .1); --bad-mark: #e8889c; --mute-soft: rgba(140, 198, 242, .1);
+  /* dark text ink: luminous light inks of the same hue on washes and navy (>= 4.5:1 on a 34 % wash of the hue over
+     every theme's dark paper), deep same-hue inks inside the luminous tiles; never grey */
+  --ink-strong: color-mix(in oklab, var(--ink) 70%, #fff); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --ink-on-fill: var(--bg); --accent-ink: color-mix(in oklab, var(--accent) 80%, #fff);
+  --ok-ink: #a5eec4; --warn-ink: #fedd9f; --bad-ink: #fecad3; --iris-ink: #d8d2fd; --sky-ink: #bbe1fe;
+  --mint-ink: #9ff0d2; --apricot-ink: #fedbb8; --blossom-ink: #ffc9df;
+  --ok-on: #044b28; --warn-on: #583601; --bad-on: #680621; --iris-on: #352676; --sky-on: #023455;
+  --series-1-on: #330b74; --series-2-on: #003233; --series-3-on: #574a00; --series-4-on: #5f004a; --series-5-on: #005860;
+  --series-6-on: #553d7b; --series-7-on: #34440c; --series-8-on: #450065; --series-9-on: #600f71; --series-10-on: #6f3462;
+  --fill-pos: 120, 220, 170; --fill-neg: 245, 145, 165; --fill-a: .52; --d-mid: #a3c2e3;
+  /* dark: magnitude runs from a soft low-chroma pastel to a bright pastel, both with navy ink; a score near the
+     middle is the quietest cell, never a deep mid tone, and never a wash over navy */
+  --fill-pos-lo: #a5d6c6; --fill-pos-hi: #9de3c1; --fill-neg-lo: #e1b1c4; --fill-neg-hi: #f0adba;
+  --both-zero: #6aa6e6; --na-bg: #79a9de; --na-x: #f2f7fc;
+  --ran: #3c6a99; --skip-h: #9ea4ec; --skip-o: #3d78ad; --skip-ho: #9a7ccc; --skip-bg: #1a2f45; --missing: #ee9fad; --napp: #2b5381; --v-disagree: #a690e6;
+  /* warm hues laid translucently over navy turn grey or brown, so dark matrix cells use near-solid pastels */
+  --q-g: #5fbf96; --q-b: #6f9fd0; --q-o: #dd9a7c; --q-r: #cc87a2; --mx-fill: 88%;
+  /* verdict cells: soft luminous pastels (L .75–.82, chroma about .085), lifted rather than deepened */
+  --v-accept: #7ec6a4; --v-revise: #e4bb84; --v-reject: #dd9aa7; --v-none: #a99ff0;
+  --lv-0: #244b72; --lv-1: #65b497; --lv-2: #7ec3a9; --lv-3: #95d6b9; --lv-4: #afe8cd;
+  --nodata: #30598a; --notjudged: #8db6dd; --fill-floor: .2; --missing-fill: #da91a2; --notjudged-fill: #4a73b0;
+  --hl-sel: rgba(120, 190, 250, .14); --hl-focus: rgba(120, 190, 250, .22); --hl-mark: rgba(120, 190, 250, .4);
+  /* related range: an orange wash goes grey on navy, so dark uses lilac; the cited dot turns peach (opaque, tiny) */
+  --hl-hit: rgba(186, 174, 246, .28); --hit-ink: #d6ccff; --cited: #f3b98c;
+  --viz-reward: rgba(120, 220, 170, .36); --viz-run: rgba(186, 174, 246, .36); --viz-size: rgba(246, 196, 148, .38);
+  --viz-base: rgba(140, 198, 242, .38); --viz-median: #9fd0f7;
+  --shadow-1: 0 1px 0 rgba(6, 16, 28, .25), 0 8px 22px -12px rgba(6, 16, 28, .6);
+  --shadow-2: 0 30px 70px -20px rgba(6, 16, 28, .7);
+}
+
+/* ---------------------------------------------------------------- colour themes
+   The reader picks a theme colour (data-accent on <html>) on top of light / dark. A theme changes the chrome
+   only: page and panel tints, the accent (links, selection, focus, tabs, toggles, sliders, the tour spotlight)
+   and the highlight washes. It never changes what carries meaning in the data: verdicts, score ramps, absent
+   states, people and series colours stay the same in every theme. Every theme stays 小清新: light, bright,
+   soft, washes translucent, nothing grey or muddy. Sky (no data-accent) is the default.
+   Dark keeps the clear navy surfaces of every theme (warm tints over navy turn brown); only the cool themes
+   lean the navy slightly toward their hue. Where a theme sits near a data hue, its washes move away from it
+   (peach: "other ranges" turns lilac instead of orange). In dark, warm themes keep their accent text and
+   fills but select with a cool wash: a translucent warm hue over navy turns grey.
+   Every dark block restates each token its light block sets, so no light value leaks into dark.
+   The selectors also match any element with data-accent (and data-theme), so a picker can preview a theme on
+   its own swatch and a comparison can show several themes on one page.
+   --wash-a / -b / -c / -d are each theme's ambient colours (translucent) for background gradients; --art-a..d
+   colour the page's own wash (transparent, except the painterly themes), drawn on body::before; --bg-art is the
+   same wash as one background value, for previews and swatches.
+   Groups in the picker: Clear (sky, lagoon, periwinkle, lavender), Warm (blossom, peach, ivory, clay),
+   Painterly (monet, sunrise), Quiet (haze, morandi, book, ink). Ink is the one neutral theme: see its block.
+   Text takes the ink of its ground: on a warm page (blossom, peach, ivory, oat, morandi, book, clay) the inks are warm
+   deep inks (brown-black, warm grey; plum-black on blossom), never the default navy, each >= 4.5:1 on every light
+   ground of its theme (page, panels, wash, accent soft); --ink-strong and --ink-num are restated so a scoped preview
+   gets them. Where the dark page is navy the dark block restates the cool inks. */
+:root, [data-theme="light"] { --glow: rgba(64, 156, 245, .55); --hl-rgb: 64, 156, 245;
+  --wash-a: rgba(120, 185, 245, .28); --wash-b: rgba(185, 170, 245, .24); --wash-c: rgba(130, 215, 230, .22); --wash-d: rgba(200, 185, 245, .18);
+  --art-a: transparent; --art-b: transparent; --art-c: transparent; --art-d: transparent; --bg-art: none; }
+:root[data-theme="dark"], [data-theme="dark"] { --glow: rgba(170, 215, 250, .6); --hl-rgb: 120, 190, 250;
+  --wash-a: rgba(120, 185, 245, .14); --wash-b: rgba(170, 160, 245, .12); --wash-c: rgba(110, 200, 220, .1); --wash-d: rgba(186, 174, 246, .08);
+  --art-a: transparent; --art-b: transparent; --art-c: transparent; --art-d: transparent; --bg-art: none; }
+/* the painterly wash: four soft corners in one fixed geometry, coloured by --art-a..d (transparent unless the
+   theme is painterly), so one theme's wash can cross-fade into another's (see body::before below) */
+:root, [data-theme] { --art-geo: radial-gradient(70% 60% at 0% 0%, var(--art-a), transparent 70%), radial-gradient(60% 55% at 100% 6%, var(--art-b), transparent 72%),
+  radial-gradient(55% 50% at 88% 100%, var(--art-c), transparent 70%), radial-gradient(45% 45% at 10% 98%, var(--art-d), transparent 70%); }
+:root[data-accent="lagoon"], [data-accent="lagoon"] {
+  --bg: #eef8f9; --paper-2: #f5fbfb; --wash: #e1f2f4; --line: #cfe6ea; --line-2: color-mix(in srgb, #cfe6ea 55%, #fff);
+  --accent: #1f7383; --accent-soft: #dff3f5; --accent-pastel: #ade3ea; --accent-fill: #7ccfdb; --focus: #2b8fa0;
+  --hl-rgb: 40, 175, 195; --hl-sel: rgba(40, 175, 195, .11); --hl-focus: rgba(40, 175, 195, .17); --hl-mark: rgba(40, 175, 195, .32); --glow: rgba(40, 175, 195, .55);
+  --wash-a: rgba(90, 200, 215, .26); --wash-b: rgba(120, 185, 245, .22); --wash-c: rgba(170, 200, 245, .2);
+}
+:root[data-theme="dark"][data-accent="lagoon"], [data-theme="dark"][data-accent="lagoon"], [data-theme="dark"] [data-accent="lagoon"]:not([data-theme="light"]) {
+  --bg: #11262c; --paper: #17323a; --paper-2: #1c3a43; --wash: #22444e; --line: #2d5560; --line-2: #24474f;
+  --wash-a: rgba(110, 210, 225, .13); --wash-b: rgba(120, 185, 245, .11); --wash-c: rgba(160, 190, 245, .09);
+  --accent: #8fe0ea; --accent-soft: rgba(120, 210, 225, .16); --accent-pastel: rgba(120, 210, 225, .34); --accent-fill: #5cbccb; --focus: #8fe0ea;
+  --hl-rgb: 120, 210, 225; --hl-sel: rgba(120, 210, 225, .14); --hl-focus: rgba(120, 210, 225, .22); --hl-mark: rgba(120, 210, 225, .4); --glow: rgba(120, 210, 225, .6);
+}
+:root[data-accent="periwinkle"], [data-accent="periwinkle"] {
+  --bg: #f1f3fd; --paper-2: #f7f8fe; --wash: #e7eafb; --line: #d6dbf3; --line-2: color-mix(in srgb, #d6dbf3 55%, #fff);
+  --accent: #3c4fae; --accent-soft: #e6e9fb; --accent-pastel: #c1c8f4; --accent-fill: #98a4ea; --focus: #5363c9;
+  --hl-rgb: 95, 110, 235; --hl-sel: rgba(95, 110, 235, .11); --hl-focus: rgba(95, 110, 235, .17); --hl-mark: rgba(95, 110, 235, .32); --glow: rgba(95, 110, 235, .55);
+  --wash-a: rgba(140, 150, 240, .26); --wash-b: rgba(185, 170, 245, .22); --wash-c: rgba(120, 185, 245, .2);
+}
+:root[data-theme="dark"][data-accent="periwinkle"], [data-theme="dark"][data-accent="periwinkle"], [data-theme="dark"] [data-accent="periwinkle"]:not([data-theme="light"]) {
+  --bg: #151d36; --paper: #1b2645; --paper-2: #212d52; --wash: #27345e; --line: #33406f; --line-2: #29365e;
+  --wash-a: rgba(150, 160, 245, .13); --wash-b: rgba(185, 165, 245, .11); --wash-c: rgba(120, 185, 245, .09);
+  --accent: #b4bdf7; --accent-soft: rgba(150, 160, 245, .16); --accent-pastel: rgba(150, 160, 245, .34); --accent-fill: #8f9cec; --focus: #b4bdf7;
+  --hl-rgb: 150, 160, 245; --hl-sel: rgba(150, 160, 245, .14); --hl-focus: rgba(150, 160, 245, .22); --hl-mark: rgba(150, 160, 245, .4); --glow: rgba(150, 160, 245, .6);
+}
+:root[data-accent="lavender"], [data-accent="lavender"] {
+  --bg: #f6f2fd; --paper-2: #faf7fe; --wash: #efe7fb; --line: #e1d6f3; --line-2: color-mix(in srgb, #e1d6f3 55%, #fff);
+  --accent: #6a3fae; --accent-soft: #f0e8fb; --accent-pastel: #d8c4f4; --accent-fill: #b897ea; --focus: #8257c9;
+  --hl-rgb: 150, 105, 235; --hl-sel: rgba(150, 105, 235, .11); --hl-focus: rgba(150, 105, 235, .17); --hl-mark: rgba(150, 105, 235, .32); --glow: rgba(150, 105, 235, .55);
+  --wash-a: rgba(185, 150, 240, .26); --wash-b: rgba(150, 160, 245, .22); --wash-c: rgba(230, 180, 235, .2);
+}
+:root[data-theme="dark"][data-accent="lavender"], [data-theme="dark"][data-accent="lavender"], [data-theme="dark"] [data-accent="lavender"]:not([data-theme="light"]) {
+  --bg: #1b1a35; --paper: #232144; --paper-2: #292750; --wash: #302d5c; --line: #3d3878; --line-2: #332f63;
+  --accent: #cdb5f7; --accent-soft: rgba(185, 160, 245, .16); --accent-pastel: rgba(185, 160, 245, .34); --accent-fill: #ad92ea; --focus: #cdb5f7;
+  --hl-rgb: 175, 150, 250; --hl-sel: rgba(175, 150, 250, .15); --hl-focus: rgba(175, 150, 250, .23); --hl-mark: rgba(175, 150, 250, .4); --glow: rgba(185, 160, 245, .6);
+  --wash-a: rgba(185, 160, 245, .13); --wash-b: rgba(150, 160, 245, .11); --wash-c: rgba(210, 160, 240, .09);
+}
+:root[data-accent="blossom"], [data-accent="blossom"], :root[data-accent="sakura"], [data-accent="sakura"] {
+  --bg: #fcf3f7; --paper-2: #fdf8fa; --wash: #f9e8f0; --line: #efd8e3; --line-2: color-mix(in srgb, #efd8e3 55%, #fff);
+  --ink: #34232b; --ink-2: #773c59; --ink-3: #874465;
+  --ink-strong: color-mix(in oklab, var(--ink) 78%, #000); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --accent: #a53a6e; --accent-soft: #fbe7f0; --accent-pastel: #f3c2d8; --accent-fill: #eb9cc0; --focus: #c4548a;
+  --hl-rgb: 236, 110, 160; --hl-sel: rgba(236, 110, 160, .11); --hl-focus: rgba(236, 110, 160, .17); --hl-mark: rgba(236, 110, 160, .32); --glow: rgba(236, 110, 160, .55);
+  --wash-a: rgba(245, 160, 195, .26); --wash-b: rgba(200, 175, 245, .22); --wash-c: rgba(250, 200, 215, .2);
+}
+/* Blossom pink dark: pink text and fills; its washes lean orchid on navy. */
+:root[data-theme="dark"][data-accent="blossom"], [data-theme="dark"][data-accent="blossom"], [data-theme="dark"] [data-accent="blossom"]:not([data-theme="light"]),
+:root[data-theme="dark"][data-accent="sakura"], [data-theme="dark"][data-accent="sakura"], [data-theme="dark"] [data-accent="sakura"]:not([data-theme="light"]) {
+  --bg: #142638; --paper: #1a2f45; --paper-2: #1f364e; --wash: #233d58; --line: #2f4b68; --line-2: #284360;
+  --ink: #e6f0f8; --ink-2: #b4d0e8; --ink-3: #95b9d9;
+  --ink-strong: color-mix(in oklab, var(--ink) 70%, #fff); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --accent: #f6b3cf; --accent-soft: rgba(240, 150, 190, .16); --accent-pastel: rgba(240, 150, 190, .34); --accent-fill: #e08ab0; --focus: #f6b3cf;
+  --hl-rgb: 200, 160, 250; --hl-sel: rgba(200, 160, 250, .14); --hl-focus: rgba(200, 160, 250, .22); --hl-mark: rgba(200, 160, 250, .4); --glow: rgba(240, 150, 190, .6);
+  --wash-a: rgba(200, 160, 250, .13); --wash-b: rgba(150, 165, 245, .11); --wash-c: rgba(120, 185, 245, .09);
+}
+:root[data-accent="peach"], [data-accent="peach"] {
+  --bg: #fdf5ef; --paper-2: #fef9f5; --wash: #fbebdf; --line: #f1dccd; --line-2: color-mix(in srgb, #f1dccd 55%, #fff);
+  --ink: #342619; --ink-2: #694b31; --ink-3: #785539;
+  --ink-strong: color-mix(in oklab, var(--ink) 78%, #000); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --accent: #a3561f; --accent-soft: #fdeadb; --accent-pastel: #f8cfae; --accent-fill: #f2ad7e; --focus: #c46c2c;
+  --hl-rgb: 245, 150, 90; --hl-sel: rgba(245, 150, 90, .11); --hl-focus: rgba(245, 150, 90, .17); --hl-mark: rgba(245, 150, 90, .32); --glow: rgba(245, 150, 90, .55);
+  --hl-hit: rgba(150, 120, 235, .2); --hit-ink: #5a49b5;
+  --wash-a: rgba(250, 185, 140, .26); --wash-b: rgba(245, 170, 185, .2); --wash-c: rgba(190, 175, 245, .2);
+}
+/* peach dark: peach text and fills; selection is the sky wash, since a translucent orange over navy turns grey */
+:root[data-theme="dark"][data-accent="peach"], [data-theme="dark"][data-accent="peach"], [data-theme="dark"] [data-accent="peach"]:not([data-theme="light"]) {
+  --bg: #142638; --paper: #1a2f45; --paper-2: #1f364e; --wash: #233d58; --line: #2f4b68; --line-2: #284360;
+  --ink: #e6f0f8; --ink-2: #b4d0e8; --ink-3: #95b9d9;
+  --ink-strong: color-mix(in oklab, var(--ink) 70%, #fff); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --accent: #ffc9a3; --accent-soft: rgba(245, 180, 130, .16); --accent-pastel: rgba(245, 180, 130, .34); --accent-fill: #f0a06e; --focus: #ffc9a3;
+  --hl-rgb: 120, 190, 250; --hl-sel: rgba(120, 190, 250, .14); --hl-focus: rgba(120, 190, 250, .22); --hl-mark: rgba(120, 190, 250, .4); --glow: rgba(245, 180, 130, .6);
+  --hl-hit: rgba(186, 174, 246, .28); --hit-ink: #d6ccff;
+  --wash-a: rgba(120, 185, 245, .13); --wash-b: rgba(186, 174, 246, .11); --wash-c: rgba(110, 200, 220, .09);
+}
+/* ---- ivory 米白: the yellowed page of an old book — a pale but warm orange-gold ground, warm cream panels and a
+   black-tea accent. The tea leans red of Revise amber and darker, and the panels stay lighter than the Revise
+   chip's tint, so a Revise chip or tile still reads as itself (measured distances in notes/themes-skill-text.md).
+   "Other ranges" turns lilac, as for peach; in dark the washes go cool. */
+:root[data-accent="ivory"], [data-accent="ivory"] {
+  --bg: #ffe7c9; --paper: #fffbf3; --paper-2: #fef5e8; --wash: #f8ebd5; --line: #efd5b4; --line-2: #fdeedb;
+  --ink: #322618; --ink-2: #674d2f; --ink-3: #755736;
+  --ink-strong: color-mix(in oklab, var(--ink) 78%, #000); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --accent: #8a4826; --accent-soft: #fce2d6; --accent-pastel: #f8c9b1; --accent-fill: #e2a078; --focus: #a85a30;
+  --hl-rgb: 205, 120, 70; --hl-sel: rgba(205, 120, 70, .11); --hl-focus: rgba(205, 120, 70, .17); --hl-mark: rgba(205, 120, 70, .3); --glow: rgba(205, 120, 70, .45);
+  --hl-hit: rgba(150, 120, 235, .2); --hit-ink: #5a49b5;
+  --wash-a: rgba(242, 200, 135, .32); --wash-b: rgba(236, 168, 125, .22); --wash-c: rgba(190, 175, 235, .18);
+}
+:root[data-theme="dark"][data-accent="ivory"], [data-theme="dark"][data-accent="ivory"], [data-theme="dark"] [data-accent="ivory"]:not([data-theme="light"]) {
+  --bg: #142638; --paper: #1a2f45; --paper-2: #1f364e; --wash: #233d58; --line: #2f4b68; --line-2: #284360;
+  --ink: #e6f0f8; --ink-2: #b4d0e8; --ink-3: #95b9d9;
+  --ink-strong: color-mix(in oklab, var(--ink) 70%, #fff); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --accent: #f3c3a2; --accent-soft: rgba(240, 170, 125, .16); --accent-pastel: rgba(240, 170, 125, .34); --accent-fill: #e2996f; --focus: #f3c3a2;
+  --hl-rgb: 186, 174, 246; --hl-sel: rgba(186, 174, 246, .15); --hl-focus: rgba(186, 174, 246, .23); --hl-mark: rgba(186, 174, 246, .4); --glow: rgba(240, 170, 125, .55);
+  --hl-hit: rgba(120, 190, 250, .22); --hit-ink: #a8d4f5;
+  --wash-a: rgba(186, 174, 246, .12); --wash-b: rgba(120, 185, 245, .1); --wash-c: rgba(110, 200, 220, .08);
+}
+/* ---- oat 燕麦: a deeper oat-milk ground, warm cocoa-rose accent. Cocoa sits near orange, so "other ranges"
+   turns lilac (as for peach); in dark the washes go cool. */
+:root[data-accent="oat"], [data-accent="oat"] {
+  --bg: #f3eee5; --paper: #fffcf7; --paper-2: #f9f5ee; --wash: #ede4d5; --line: #e1d4c0; --line-2: #ece4d7;
+  --ink: #34251a; --ink-2: #6c4a31; --ink-3: #7b5339;
+  --ink-strong: color-mix(in oklab, var(--ink) 78%, #000); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --accent: #8b5444; --accent-soft: #f6eae4; --accent-pastel: #ebd1c6; --accent-fill: #dcae9d; --focus: #a5654f;
+  --hl-rgb: 205, 135, 110; --hl-sel: rgba(205, 135, 110, .11); --hl-focus: rgba(205, 135, 110, .17); --hl-mark: rgba(205, 135, 110, .3); --glow: rgba(205, 135, 110, .5);
+  --hl-hit: rgba(150, 120, 235, .2); --hit-ink: #5a49b5;
+  --wash-a: rgba(225, 195, 160, .32); --wash-b: rgba(235, 190, 175, .24); --wash-c: rgba(190, 180, 235, .2);
+}
+:root[data-theme="dark"][data-accent="oat"], [data-theme="dark"][data-accent="oat"], [data-theme="dark"] [data-accent="oat"]:not([data-theme="light"]) {
+  --bg: #142638; --paper: #1a2f45; --paper-2: #1f364e; --wash: #233d58; --line: #2f4b68; --line-2: #284360;
+  --ink: #e6f0f8; --ink-2: #b4d0e8; --ink-3: #95b9d9;
+  --ink-strong: color-mix(in oklab, var(--ink) 70%, #fff); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --accent: #f0c6b4; --accent-soft: rgba(235, 175, 150, .16); --accent-pastel: rgba(235, 175, 150, .34); --accent-fill: #d99c86; --focus: #f0c6b4;
+  --hl-rgb: 186, 174, 246; --hl-sel: rgba(186, 174, 246, .15); --hl-focus: rgba(186, 174, 246, .23); --hl-mark: rgba(186, 174, 246, .4); --glow: rgba(235, 175, 150, .6);
+  --hl-hit: rgba(120, 190, 250, .22); --hit-ink: #a8d4f5;
+  --wash-a: rgba(186, 174, 246, .12); --wash-b: rgba(120, 185, 245, .1); --wash-c: rgba(110, 200, 220, .08);
+}
+/* ---- Water garden: water-lily colours — pale aqua water, lilac, blush and a touch of light gold — with a
+   blue-violet accent. Blush and gold only appear in the page's ambient wash, never on a control or highlight,
+   so they never read as Reject or Revise. */
+:root[data-accent="monet"], [data-accent="monet"] {
+  --bg: #f0f6f5; --paper: #ffffff; --paper-2: #f6faf9; --wash: #e1f1f0; --line: #cbe5e3; --line-2: #e0f0ee;
+  --accent: #5250a2; --accent-soft: #ecebf8; --accent-pastel: #d2cff2; --accent-fill: #aaa6e8; --focus: #6763c2;
+  --hl-rgb: 115, 110, 230; --hl-sel: rgba(115, 110, 230, .11); --hl-focus: rgba(115, 110, 230, .17); --hl-mark: rgba(115, 110, 230, .32); --glow: rgba(115, 110, 230, .5);
+  --wash-a: rgba(140, 210, 210, .34); --wash-b: rgba(195, 180, 240, .3); --wash-c: rgba(245, 190, 205, .24); --wash-d: rgba(245, 222, 150, .2);
+  --art-a: var(--wash-a); --art-b: var(--wash-b); --art-c: var(--wash-c); --art-d: var(--wash-d); --bg-art: var(--art-geo);
+}
+:root[data-theme="dark"][data-accent="monet"], [data-theme="dark"][data-accent="monet"], [data-theme="dark"] [data-accent="monet"]:not([data-theme="light"]) {
+  --bg: #15223a; --paper: #1b2b47; --paper-2: #20324f; --wash: #263a5a; --line: #314767; --line-2: #2a4060;
+  --accent: #c4c1f7; --accent-soft: rgba(170, 165, 245, .16); --accent-pastel: rgba(170, 165, 245, .34); --accent-fill: #9c98ec; --focus: #c4c1f7;
+  --hl-rgb: 160, 160, 245; --hl-sel: rgba(160, 160, 245, .14); --hl-focus: rgba(160, 160, 245, .22); --hl-mark: rgba(160, 160, 245, .4); --glow: rgba(170, 165, 245, .6);
+  --wash-a: rgba(110, 200, 205, .13); --wash-b: rgba(170, 160, 240, .13); --wash-c: rgba(200, 150, 230, .09); --wash-d: rgba(120, 185, 245, .08);
+  --art-a: var(--wash-a); --art-b: var(--wash-b); --art-c: var(--wash-c); --art-d: var(--wash-d); --bg-art: var(--art-geo);
+}
+/* ---- sunrise 日出: a dawn sky — soft blue overhead, rose and pale orange at the horizon — in the page wash,
+   with a dawn-blue accent. Rose and orange stay in the background wash only (never on a control or a
+   highlight), so they never read as Reject or Revise; the chrome is blue like the morning sky above them. */
+:root[data-accent="sunrise"], [data-accent="sunrise"] {
+  --bg: #f3f4fb; --paper: #ffffff; --paper-2: #f8f9fd; --wash: #e8ebf8; --line: #d6dcf1; --line-2: #e7eaf7;
+  --accent: #3c539b; --accent-soft: #e7ebf9; --accent-pastel: #c9d1f1; --accent-fill: #9fafe7; --focus: #4e66b8;
+  --hl-rgb: 95, 120, 225; --hl-sel: rgba(95, 120, 225, .11); --hl-focus: rgba(95, 120, 225, .17); --hl-mark: rgba(95, 120, 225, .32); --glow: rgba(95, 120, 225, .5);
+  --wash-a: rgba(135, 172, 242, .38); --wash-b: rgba(244, 158, 186, .3); --wash-c: rgba(252, 178, 120, .42); --wash-d: rgba(250, 196, 150, .34);
+  --art-a: var(--wash-a); --art-b: var(--wash-b); --art-c: var(--wash-c); --art-d: var(--wash-d); --bg-art: var(--art-geo);
+}
+:root[data-theme="dark"][data-accent="sunrise"], [data-theme="dark"][data-accent="sunrise"], [data-theme="dark"] [data-accent="sunrise"]:not([data-theme="light"]) {
+  --bg: #152139; --paper: #1b2a46; --paper-2: #20314f; --wash: #263959; --line: #314668; --line-2: #2a3f60;
+  --accent: #bac6f6; --accent-soft: rgba(150, 170, 245, .16); --accent-pastel: rgba(150, 170, 245, .34); --accent-fill: #96a7ee; --focus: #bac6f6;
+  --hl-rgb: 140, 162, 245; --hl-sel: rgba(140, 162, 245, .14); --hl-focus: rgba(140, 162, 245, .22); --hl-mark: rgba(140, 162, 245, .4); --glow: rgba(160, 178, 245, .6);
+  --wash-a: rgba(115, 155, 245, .18); --wash-b: rgba(230, 130, 170, .12); --wash-c: rgba(248, 160, 100, .12); --wash-d: rgba(235, 150, 140, .08);
+  --art-a: var(--wash-a); --art-b: var(--wash-b); --art-c: var(--wash-c); --art-d: var(--wash-d); --bg-art: var(--art-geo);
+}
+/* ---- haze 雾蓝: a quieter sky — the same family with less colour, for long sessions. Still a clear blue,
+   never slate: every token keeps HSL saturation >= 0.32. */
+:root[data-accent="haze"], [data-accent="haze"] {
+  --bg: #f1f5f8; --paper: #ffffff; --paper-2: #f7f9fb; --wash: #e6edf4; --line: #d4e0ec; --line-2: #e5ecf3;
+  --accent: #375f84; --accent-soft: #e6eef6; --accent-pastel: #c6d7e8; --accent-fill: #9cb9d6; --focus: #4b749b;
+  --hl-rgb: 85, 135, 190; --hl-sel: rgba(85, 135, 190, .11); --hl-focus: rgba(85, 135, 190, .17); --hl-mark: rgba(85, 135, 190, .32); --glow: rgba(85, 135, 190, .5);
+  --wash-a: rgba(150, 185, 215, .3); --wash-b: rgba(175, 185, 225, .24); --wash-c: rgba(160, 205, 215, .22);
+}
+:root[data-theme="dark"][data-accent="haze"], [data-theme="dark"][data-accent="haze"], [data-theme="dark"] [data-accent="haze"]:not([data-theme="light"]) {
+  --bg: #142638; --paper: #1a2f45; --paper-2: #1f364e; --wash: #233d58; --line: #2f4b68; --line-2: #284360;
+  --accent: #b5cde6; --accent-soft: rgba(150, 185, 225, .16); --accent-pastel: rgba(150, 185, 225, .34); --accent-fill: #7fa3c8; --focus: #b5cde6;
+  --hl-rgb: 130, 175, 230; --hl-sel: rgba(130, 175, 230, .14); --hl-focus: rgba(130, 175, 230, .22); --hl-mark: rgba(130, 175, 230, .4); --glow: rgba(150, 185, 225, .6);
+  --wash-a: rgba(130, 175, 230, .12); --wash-b: rgba(160, 165, 235, .1); --wash-c: rgba(110, 190, 215, .08);
+}
+/* ---- Dusty blue and Celadon grey: the soft-neutral themes, with
+   the grey-celadon of old porcelain. Their chrome is grey with a trace of hue — never a dead grey: every chrome colour
+   keeps HSL saturation >= 0.06 (check_colours.py allows it only in these two blocks and in references/palettes.css).
+   Dusty blue has a warm greige page with a dusty grey-blue accent; Celadon grey is a cool blue-teal grey (it leans blue, never
+   green). In dark both keep a slate-navy ladder (warm greys over a dark page turn brown). */
+:root[data-accent="morandi"], [data-accent="morandi"] {
+  --bg: #f6efe9; --paper: #fefcfa; --paper-2: #faf6f2; --wash: #efe6df; --line: #e2d7ce; --line-2: #f3ebe6;
+  --ink: #34291f; --ink-2: #5d5045; --ink-3: #6c5d52;
+  --ink-strong: color-mix(in oklab, var(--ink) 78%, #000); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --accent: #435d7b; --accent-soft: #e5eef7; --accent-pastel: #c4d7ea; --accent-fill: #9bb4cf; --focus: #597797;
+  /* highlights a step clearer than the dusty chrome: a block plus its mark must keep chroma >= .04 after compositing (§7) */
+  --hl-rgb: 84, 132, 198; --hl-sel: rgba(84, 132, 198, .11); --hl-focus: rgba(84, 132, 198, .17); --hl-mark: rgba(84, 132, 198, .3); --glow: rgba(107, 137, 169, .45);
+  --wash-a: rgba(214, 180, 172, .26); --wash-b: rgba(160, 182, 206, .24); --wash-c: rgba(222, 208, 170, .2);
+}
+:root[data-theme="dark"][data-accent="morandi"], [data-theme="dark"][data-accent="morandi"], [data-theme="dark"] [data-accent="morandi"]:not([data-theme="light"]) {
+  --bg: #121a22; --paper: #1c242c; --paper-2: #212a33; --wash: #27303a; --line: #323d48; --line-2: #2c353f;
+  --ink: #e3e8ee; --ink-2: #bac6d2; --ink-3: #98a6b6;
+  --ink-strong: color-mix(in oklab, var(--ink) 70%, #fff); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --accent: #bfd3eb; --accent-soft: rgba(160, 187, 215, .14); --accent-pastel: rgba(160, 187, 215, .3); --accent-fill: #8da8c3; --focus: #bfd3eb;
+  --hl-rgb: 160, 187, 215; --hl-sel: rgba(160, 187, 215, .12); --hl-focus: rgba(160, 187, 215, .2); --hl-mark: rgba(160, 187, 215, .36); --glow: rgba(160, 187, 215, .5);
+  --wash-a: rgba(160, 187, 215, .1); --wash-b: rgba(186, 174, 220, .08); --wash-c: rgba(150, 190, 205, .06);
+}
+:root[data-accent="qinghui"], [data-accent="qinghui"] {
+  --bg: #e7f3f4; --paper: #fafefe; --paper-2: #f1f9fa; --wash: #dcebed; --line: #cbdddf; --line-2: #e4eff1;
+  --ink: #1c343d; --ink-2: #3f5a63; --ink-3: #4b666f;
+  --accent: #28616e; --accent-soft: #e0f0f3; --accent-pastel: #badbe1; --accent-fill: #8bbbc2; --focus: #407c88;
+  --hl-rgb: 64, 146, 164; --hl-sel: rgba(64, 146, 164, .11); --hl-focus: rgba(64, 146, 164, .17); --hl-mark: rgba(64, 146, 164, .3); --glow: rgba(89, 144, 154, .45);
+  --wash-a: rgba(150, 200, 206, .26); --wash-b: rgba(160, 182, 220, .22); --wash-c: rgba(196, 186, 226, .18);
+}
+:root[data-theme="dark"][data-accent="qinghui"], [data-theme="dark"][data-accent="qinghui"], [data-theme="dark"] [data-accent="qinghui"]:not([data-theme="light"]) {
+  --bg: #0d1c20; --paper: #162629; --paper-2: #1c2c30; --wash: #213237; --line: #2c3f44; --line-2: #26373c;
+  --ink: #e1eaec; --ink-2: #b3c8ce; --ink-3: #90aab0;
+  --accent: #b0dae1; --accent-soft: rgba(147, 193, 201, .14); --accent-pastel: rgba(147, 193, 201, .3); --accent-fill: #7cafb7; --focus: #b0dae1;
+  --hl-rgb: 147, 193, 201; --hl-sel: rgba(147, 193, 201, .12); --hl-focus: rgba(147, 193, 201, .2); --hl-mark: rgba(147, 193, 201, .36); --glow: rgba(147, 193, 201, .5);
+  --wash-a: rgba(147, 193, 201, .1); --wash-b: rgba(150, 175, 225, .08); --wash-c: rgba(180, 170, 225, .06);
+}
+/* ---- lotus 藕荷: the soft lilac-pink of lotus root — a mauve between Lavender and Blossom pink, clear of Reject
+   rose (it leans purple). In dark the washes lean lilac. */
+:root[data-accent="lotus"], [data-accent="lotus"] {
+  --bg: #f8f3f6; --paper: #ffffff; --paper-2: #fbf8fa; --wash: #f3e4ee; --line: #e9d3e2; --line-2: #f2e3ed;
+  --accent: #8a4580; --accent-soft: #f5e9f2; --accent-pastel: #e9cde1; --accent-fill: #d7a7cb; --focus: #a8539b;
+  --hl-rgb: 195, 120, 180; --hl-sel: rgba(195, 120, 180, .11); --hl-focus: rgba(195, 120, 180, .17); --hl-mark: rgba(195, 120, 180, .3); --glow: rgba(195, 120, 180, .5);
+  --wash-a: rgba(225, 175, 210, .3); --wash-b: rgba(195, 175, 235, .26); --wash-c: rgba(240, 200, 215, .22);
+}
+:root[data-theme="dark"][data-accent="lotus"], [data-theme="dark"][data-accent="lotus"], [data-theme="dark"] [data-accent="lotus"]:not([data-theme="light"]) {
+  --bg: #181f3a; --paper: #1f2848; --paper-2: #252f52; --wash: #2b365d; --line: #38436d; --line-2: #2f3a62;
+  --accent: #ecbde0; --accent-soft: rgba(225, 165, 215, .16); --accent-pastel: rgba(225, 165, 215, .34); --accent-fill: #c98bbd; --focus: #ecbde0;
+  --hl-rgb: 190, 160, 250; --hl-sel: rgba(190, 160, 250, .14); --hl-focus: rgba(190, 160, 250, .22); --hl-mark: rgba(190, 160, 250, .4); --glow: rgba(225, 165, 215, .6);
+  --wash-a: rgba(190, 160, 250, .13); --wash-b: rgba(150, 160, 245, .1); --wash-c: rgba(215, 160, 230, .08);
+}
+/* ---- ink 墨白: pure white and pure black pages (in dark the one exception to clear navy), with a ladder of neutral greys doing the surfaces, separation and
+   selection — the one neutral theme. The exception to "no grey" is narrow: only the chrome tokens in these two
+   blocks (surfaces, lines, the three inks, accent, focus, washes, shadows) may be neutral, and each neutral is
+   exactly neutral or a hair cool, never warm or brown. The accent is near-black / near-white, for text and the
+   focus treatment only. Data colours stay the same pastels, so the data is the only colour on the page.
+   check_colours.py allows these neutrals inside [data-accent="ink"] chrome tokens and nowhere else.
+   The grey ladder, lightest to darkest in light (and the reverse in dark): page, panel, header and zebra fill,
+   wash, line; each step is about 3-4% lightness apart, so separation comes from the step, never from a frame. */
+:root[data-accent="ink"], [data-accent="ink"] {
+  --bg: #ffffff; --paper: #f7f7f8; --paper-2: #efeff1; --wash: #e8e8eb; --line: #dcdce0; --line-2: #ebebee;
+  --ink: #1f1f24; --ink-2: #45454d; --ink-3: #64646d;
+  --accent: #1f1f24; --accent-soft: #e9e9ec; --accent-pastel: #d6d6da; --accent-fill: #b2b2b9; --focus: #52525b;
+  --hl-rgb: 40, 40, 48; --hl-sel: rgba(40, 40, 48, .06); --hl-focus: rgba(40, 40, 48, .1); --hl-mark: rgba(40, 40, 48, .2); --glow: rgba(40, 40, 48, .26);
+  --wash-a: rgba(160, 160, 170, .2); --wash-b: rgba(185, 185, 195, .18); --wash-c: rgba(140, 140, 150, .14);
+  --shadow-1: 0 1px 0 rgba(0, 0, 0, .03), 0 6px 18px -10px rgba(0, 0, 0, .16); --shadow-2: 0 24px 60px -24px rgba(0, 0, 0, .3);
+}
+:root[data-theme="dark"][data-accent="ink"], [data-theme="dark"][data-accent="ink"], [data-theme="dark"] [data-accent="ink"]:not([data-theme="light"]) {
+  --bg: #000000; --paper: #141416; --paper-2: #1b1b1e; --wash: #232327; --line: #2e2e33; --line-2: #202024;
+  --ink: #e4e4e8; --ink-2: #b9b9c0; --ink-3: #909099;
+  --accent: #ececef; --accent-soft: rgba(255, 255, 255, .08); --accent-pastel: rgba(255, 255, 255, .18); --accent-fill: #a1a1aa; --focus: #d4d4d8;
+  --hl-rgb: 255, 255, 255; --hl-sel: rgba(255, 255, 255, .06); --hl-focus: rgba(255, 255, 255, .1); --hl-mark: rgba(255, 255, 255, .2); --glow: rgba(255, 255, 255, .28);
+  --wash-a: rgba(255, 255, 255, .05); --wash-b: rgba(220, 220, 230, .04); --wash-c: rgba(200, 200, 215, .035);
+  --shadow-1: 0 1px 0 rgba(0, 0, 0, .4), 0 8px 22px -12px rgba(0, 0, 0, .8); --shadow-2: 0 30px 70px -20px rgba(0, 0, 0, .85);
+}
+/* ---- book 书页: the white of a good book's paper — white with a faint warm yellow (page OKLCH .978 / .015 / 94°,
+   lighter and less yellow than a reader app's sepia and than ivory), warm near-black ink, a calm ink-blue accent.
+   Dark is a night-reading page: deep warm grey-brown paper, soft cream ink, a lamplight sand selection (a cool wash
+   over brown turns grey). Its warm greys keep a trace of hue (check_colours.py allows them in this block). */
+:root[data-accent="book"], [data-accent="book"] {
+  --bg: #fcfbf5; --paper: #fffefb; --paper-2: #f9f7f0; --wash: #f4f1e8; --line: #ebe5d6; --line-2: #f3f0e7;   /* owner 11 Dec: paler, only a faint yellow */
+  --ink: #2a2621; --ink-2: #574f44; --ink-3: #6a6052;
+  --ink-strong: color-mix(in oklab, var(--ink) 78%, #000); --ink-num: color-mix(in oklab, var(--ink) 84%, #7a5230);   /* a trace of sepia, not the blue accent */
+  --accent: #2e5885; --accent-soft: #e5ecf4; --accent-pastel: #f8c9b1; --accent-fill: #e2a078; --focus: #436f9e;   /* bars take ivory's warm fill (owner); links stay ink-blue */
+  --hl-rgb: 70, 115, 170; --hl-sel: rgba(70, 115, 170, .1); --hl-focus: rgba(70, 115, 170, .16); --hl-mark: rgba(70, 115, 170, .3); --glow: rgba(70, 115, 170, .45);
+  --wash-a: rgba(240, 222, 170, .26); --wash-b: rgba(225, 210, 180, .2); --wash-c: rgba(165, 190, 220, .14);
+  --shadow-1: 0 1px 0 rgba(60, 45, 20, .04), 0 6px 18px -10px rgba(60, 45, 20, .16); --shadow-2: 0 24px 60px -24px rgba(60, 45, 20, .3);
+}
+:root[data-theme="dark"][data-accent="book"], [data-theme="dark"][data-accent="book"], [data-theme="dark"] [data-accent="book"]:not([data-theme="light"]) {
+  --bg: #1e1b17; --paper: #26221d; --paper-2: #2d2822; --wash: #342e27; --line: #3f382f; --line-2: #322d26;
+  --ink: #ede5d3; --ink-2: #cdc2ad; --ink-3: #afa38d;
+  --ink-strong: color-mix(in oklab, var(--ink) 70%, #fff); --ink-num: color-mix(in oklab, var(--ink) 84%, #e4c084);   /* a trace of lamplight sand */
+  --accent: #b3cbe6; --accent-soft: rgba(160, 190, 228, .14); --accent-pastel: rgba(240, 170, 125, .34); --accent-fill: #e2996f; --focus: #b3cbe6;   /* bars: ivory's warm fill, as in light */
+  --hl-rgb: 228, 192, 132; --hl-sel: rgba(228, 192, 132, .16); --hl-focus: rgba(228, 192, 132, .24); --hl-mark: rgba(228, 192, 132, .4); --glow: rgba(228, 192, 132, .45);
+  --wash-a: rgba(228, 192, 132, .08); --wash-b: rgba(205, 175, 140, .06); --wash-c: rgba(160, 190, 228, .05);
+  --shadow-1: 0 1px 0 rgba(0, 0, 0, .35), 0 8px 22px -12px rgba(0, 0, 0, .7); --shadow-2: 0 30px 70px -20px rgba(0, 0, 0, .8);
+}
+/* ---- Clay orange: an ivory ground with cloud-grey steps, warm brown-black ink and a clay orange accent
+   (#d97757); fills take it a step lighter like every theme's
+   fill (#e3957a, OKLCH L .74), text a deeper clay to stay >= 4.5:1,
+   and kraft and manilla as the soft page washes. Clay sits near orange, so "other ranges" turns lilac (as for
+   peach). Dark uses warm charcoal (#1f1e1d / #262624), ivory ink and the same clay. Its greys
+   keep a trace of warm hue (check_colours.py allows them in this block). */
+:root[data-accent="clay"], [data-accent="clay"] {
+  --bg: #f0eee6; --paper: #faf9f5; --paper-2: #f5f4ed; --wash: #e8e6dc; --line: #dedcd1; --line-2: #eceae2;
+  --ink: #24170f; --ink-2: #4c3f36; --ink-3: #6d6155;
+  --ink-strong: color-mix(in oklab, var(--ink) 78%, #000); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --accent: #96452a; --accent-soft: #f8e6dd; --accent-pastel: #f4d0c0; --accent-fill: #e3957a; --focus: #c6613f;
+  --hl-rgb: 217, 119, 87; --hl-sel: rgba(217, 119, 87, .1); --hl-focus: rgba(217, 119, 87, .16); --hl-mark: rgba(217, 119, 87, .3); --glow: rgba(217, 119, 87, .45);
+  --hl-hit: rgba(150, 120, 235, .2); --hit-ink: #5a49b5;
+  --wash-a: rgba(212, 162, 127, .24); --wash-b: rgba(235, 219, 188, .34); --wash-c: rgba(204, 120, 92, .12);
+  --shadow-1: 0 1px 0 rgba(31, 30, 29, .04), 0 6px 18px -10px rgba(31, 30, 29, .16); --shadow-2: 0 24px 60px -24px rgba(31, 30, 29, .3);
+}
+:root[data-theme="dark"][data-accent="clay"], [data-theme="dark"][data-accent="clay"], [data-theme="dark"] [data-accent="clay"]:not([data-theme="light"]) {
+  --bg: #1f1e1d; --paper: #262624; --paper-2: #30302e; --wash: #383835; --line: #3e3e3a; --line-2: #33332f;
+  --ink: #faf9f5; --ink-2: #c2c0b6; --ink-3: #a8a497;
+  --ink-strong: color-mix(in oklab, var(--ink) 70%, #fff); --ink-num: color-mix(in oklab, var(--ink) 80%, var(--accent));
+  --accent: #eca88d; --accent-soft: rgba(217, 119, 87, .16); --accent-pastel: rgba(217, 119, 87, .26); --accent-fill: #dc8466; --focus: #eca88d;
+  --hl-rgb: 217, 119, 87; --hl-sel: rgba(217, 119, 87, .16); --hl-focus: rgba(217, 119, 87, .24); --hl-mark: rgba(217, 119, 87, .4); --glow: rgba(217, 119, 87, .5);
+  --hl-hit: rgba(186, 174, 246, .28); --hit-ink: #d6ccff;
+  --wash-a: rgba(217, 119, 87, .08); --wash-b: rgba(212, 162, 127, .06); --wash-c: rgba(235, 219, 188, .04);
+  --shadow-1: 0 1px 0 rgba(0, 0, 0, .35), 0 8px 22px -12px rgba(0, 0, 0, .7); --shadow-2: 0 30px 70px -20px rgba(0, 0, 0, .8);
+}
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.62 var(--f-ui);
+  font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+/* the theme's painterly wash, on one fixed layer behind the page. Its four colours are registered, so a theme
+   change cross-fades them like every other colour; they don't inherit, so the fade restyles this layer only. */
+@property --art-a-now { syntax: "<color>"; inherits: false; initial-value: transparent; }
+@property --art-b-now { syntax: "<color>"; inherits: false; initial-value: transparent; }
+@property --art-c-now { syntax: "<color>"; inherits: false; initial-value: transparent; }
+@property --art-d-now { syntax: "<color>"; inherits: false; initial-value: transparent; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  --art-a-now: var(--art-a); --art-b-now: var(--art-b); --art-c-now: var(--art-c); --art-d-now: var(--art-d);
+  background-image: radial-gradient(70% 60% at 0% 0%, var(--art-a-now), transparent 70%), radial-gradient(60% 55% at 100% 6%, var(--art-b-now), transparent 72%),
+    radial-gradient(55% 50% at 88% 100%, var(--art-c-now), transparent 70%), radial-gradient(45% 45% at 10% 98%, var(--art-d-now), transparent 70%);
+  transition: --art-a-now .32s var(--ease), --art-b-now .32s var(--ease), --art-c-now .32s var(--ease), --art-d-now .32s var(--ease); }
+.num, .tnum { font-variant-numeric: tabular-nums; }
+/* the ink of a computed fill (score ramps, mixed cells): the fill's own hue, deep (L x .34) on a light fill, luminous
+   (L .985) on a dark one, switching at OKLCH L .555; just above the switch the deep ink runs to near black (a mid fill
+   reads 4.5:1 only against black or white); set --ground to the fill. >= 4.5:1 except grey fills right at L .555.
+   Always solid (`/ 1`); set --ground to an opaque colour (a translucent one is read as if it were solid). */
+.ink-of-fill { color: oklch(from var(--ground) calc(.985 - (.985 - l * .34 * min(1, (l - .5) / .22)) * clamp(0, (l - .555) * 100000, 1)) calc(c * .3 + (c * .9 + .02) * clamp(0, (l - .555) * 100000, 1)) h / 1); }
+/* scrollbars: thin, rounded, a light tint of the theme — never the system's grey rectangles. The track is
+   transparent so a scrolling area keeps its own background; the thumb gets a little stronger on hover. */
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent-fill) 55%, transparent) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent-fill) 45%, transparent); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--accent-fill) 75%, transparent); }
+*::-webkit-scrollbar-corner { background: transparent; }
+/* range sliders: pale track, light knob; the browser default draws a dark track */
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 16px; background: transparent; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--accent-pastel); }
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--accent-pastel); }
+input[type="range"]::-moz-range-progress { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--focus) 55%, #fff); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; border: 0;
+  background: color-mix(in srgb, var(--focus) 55%, #fff); box-shadow: 0 1px 4px rgba(29, 58, 80, .22); transition: transform .18s var(--ease, ease); }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; border: 0; background: color-mix(in srgb, var(--focus) 55%, #fff); box-shadow: 0 1px 4px rgba(29, 58, 80, .22); }
+input[type="range"]:hover::-webkit-slider-thumb, input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.18); }
+.v-Accept { background: var(--ok-soft); color: var(--ok); }
+.v-Revise { background: var(--warn-soft); color: var(--warn); }
+.v-Reject { background: var(--bad-soft); color: var(--bad); }
+/* dark: verdict chips are near-solid pastels of their verdict colour with the deep ink of the same hue (a warm wash over navy goes grey);
+   a chip inside a light preview on a dark page keeps the light chip */
+[data-theme="dark"] :is(.vchip, .ap-v, .tp-chip).v-Accept:not([data-theme="dark"] [data-theme="light"] *), [data-theme="dark"] .sc-vchip[data-v="Accept"]:not([data-theme="dark"] [data-theme="light"] *) { background: color-mix(in oklab, var(--v-accept) 78%, #fff); color: var(--ok-on); }
+[data-theme="dark"] :is(.vchip, .ap-v, .tp-chip).v-Revise:not([data-theme="dark"] [data-theme="light"] *), [data-theme="dark"] .sc-vchip[data-v="Revise"]:not([data-theme="dark"] [data-theme="light"] *) { background: color-mix(in oklab, var(--v-revise) 86%, #fff); color: var(--warn-on); }
+[data-theme="dark"] :is(.vchip, .ap-v, .tp-chip).v-Reject:not([data-theme="dark"] [data-theme="light"] *), [data-theme="dark"] .sc-vchip[data-v="Reject"]:not([data-theme="dark"] [data-theme="light"] *) { background: color-mix(in oklab, var(--v-reject) 84%, #fff); color: var(--bad-on); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- type presets: one switch sets every family, size step and weight (data-type on <html>, or on any block
+   to show a preset in place; Professional when absent). Every stack starts with fonts the system already has, so the
+   page works offline and from file://; Inter and JetBrains Mono ship as woff2; no preset needs a webfont.
+   Families: --f-ui labels and controls, --f-body reading text, --f-head headings, --f-num big numbers, --f-code code,
+   paths and ids. Steps multiply the house sizes: --t-body reading text, --t-head headings, --t-num big numbers. */
+:root {
+  --fc-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei";
+  --fc-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", "SimSun";
+  --f-code: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, var(--fc-sans), monospace;
+}
+:root, [data-type="professional"] {
+  --f-ui: "Inter", var(--fc-sans), system-ui, sans-serif; --f-body: var(--f-ui); --f-head: var(--f-ui); --f-num: var(--f-ui);
+  --t-body: 1; --t-head: 1; --t-num: 1; --w-head: 650; --w-strong: 650; --w-num: 650; --lh-body: 1.62; --ls-head: -.022em;
+}
+/* Academic: a calm text serif for reading and headings, the sans for labels and numbers */
+[data-type="academic"] {
+  --f-ui: "Inter", var(--fc-sans), system-ui, sans-serif;
+  --f-body: "Charter", "Iowan Old Style", "Source Serif 4", "Source Serif Pro", "Georgia", var(--fc-serif), serif; --f-head: var(--f-body); --f-num: var(--f-ui);
+  --t-body: 1.04; --t-head: 1; --t-num: 1; --w-head: 600; --w-strong: 650; --w-num: 600; --lh-body: 1.68; --ls-head: -.012em;
+}
+/* Presentation: display headings and bigger numbers, read from across a room; text a little tighter */
+[data-type="presentation"] {
+  --f-ui: "Inter", var(--fc-sans), system-ui, sans-serif; --f-body: var(--f-ui);
+  --f-head: "Avenir Next", "Avenir", "Montserrat", "Futura", "Segoe UI", var(--fc-sans), system-ui, sans-serif; --f-num: var(--f-head);
+  --t-body: 1.08; --t-head: 1.36; --t-num: 1.5; --w-head: 600; --w-strong: 600; --w-num: 600; --lh-body: 1.5; --ls-head: -.018em;
+}
+/* Friendly: a rounded sans everywhere, soft weights; lovely, not childish. Where no rounded text face is installed,
+   headings and numbers still take Arial Rounded (every Mac has it, bold only) */
+[data-type="friendly"] {
+  --f-ui: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Hiragino Maru Gothic ProN", "Arial Rounded MT", "Yuanti SC", var(--fc-sans), system-ui, sans-serif;
+  --f-body: var(--f-ui); --f-head: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Arial Rounded MT Bold", var(--f-ui); --f-num: var(--f-head);
+  --t-body: 1.02; --t-head: 1; --t-num: 1.04; --w-head: 600; --w-strong: 600; --w-num: 600; --lh-body: 1.66; --ls-head: -.006em;
+}
+/* the rounded Japanese face covers only part of Chinese, so Chinese takes Yuanti or PingFang before it */
+[data-type="friendly"]:lang(zh) {
+  --f-ui: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Yuanti SC", var(--fc-sans), system-ui, sans-serif;
+  --f-body: var(--f-ui); --f-head: var(--f-ui); --f-num: var(--f-ui);
+}
+/* Reading: a book serif at a larger size and open leading for long text; headings and labels stay sans */
+[data-type="reading"] {
+  --f-ui: "Inter", var(--fc-sans), system-ui, sans-serif;
+  --f-body: "Iowan Old Style", "Charter", "Palatino", "Georgia", var(--fc-serif), serif; --f-head: var(--f-ui); --f-num: var(--f-ui);
+  --t-body: 1.12; --t-head: .96; --t-num: 1; --w-head: 600; --w-strong: 650; --w-num: 600; --lh-body: 1.85; --ls-head: -.016em;
+}
+:where(p, blockquote, .lede, .expl, .md, .prose) { font-family: var(--f-body); }
+:where(h1, h2, h3, h4, h5) { font-family: var(--f-head); }
+:where(strong, b) { font-weight: var(--w-strong); }
+
+/* ---------- emphasis: only when the reader must find something (SKILL.md §2.5).
+   .ty-key   the one thing the eye must find (a key number, a verdict, a term on first definition): weight, always
+   .ty-cite  the span a claim cites: drawn in the emphasis style the preset or the reader picked (data-emph)
+   .ty-it    titles of works, foreign words, a quoted phrase: italic in Latin, upright in Chinese
+   .ty-dot   Chinese emphasis dots 着重号, where Latin text would use italic
+   Styles are numeric switches, so the nearest data-emph wins and a block can show another style in place. */
+:root, [data-emph="wash"] { --em-wash: 1; --em-line: 0; --em-bold: 0; --em-ink: 0; }
+[data-emph="underline"] { --em-wash: 0; --em-line: 1; --em-bold: 0; --em-ink: 0; }
+[data-emph="weight"] { --em-wash: 0; --em-line: 0; --em-bold: 1; --em-ink: 0; }
+[data-emph="ink"] { --em-wash: 0; --em-line: 0; --em-bold: 0; --em-ink: 1; }
+.ty-key { font-weight: var(--w-strong); color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+/* the wash covers every glyph, ascenders to descenders, Latin and Chinese, in every preset: some faces (rounded,
+   PingFang) draw past their own line box, so the padding reaches .06em above and .14em below it */
+.ty-cite { padding: .06em .1em .14em; margin: 0 -.1em; border-radius: .24em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: color-mix(in srgb, var(--hl-mark) calc(var(--em-wash) * 52%), transparent);
+  text-decoration-line: underline; text-decoration-color: color-mix(in srgb, var(--accent-fill) calc(var(--em-line) * 80%), transparent);
+  text-decoration-thickness: .14em; text-underline-offset: .22em; text-decoration-skip-ink: none;
+  font-weight: calc(400 + var(--em-bold) * (var(--w-strong) - 400)); }
+/* on the wash the span takes the body ink (a muted paragraph ink reads under 4.5:1 on the dark-mode mark) */
+.ty-cite { color: color-mix(in oklab, var(--accent-ink) calc(var(--em-ink) * 100%), color-mix(in oklab, var(--ink) calc(var(--em-wash) * 100%), currentColor)); }
+.ty-link { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.ty-it { font-style: italic; }
+:where(em, cite, .ty-it):lang(zh) { font-style: normal; }
+.ty-dot { -webkit-text-emphasis: filled dot; text-emphasis: filled dot; -webkit-text-emphasis-position: under; text-emphasis-position: under right;
+  -webkit-text-emphasis-color: var(--accent-fill); text-emphasis-color: var(--accent-fill); }
+/* a preset change cross-fades the whole page (View Transitions), held to the house timing */
+html.ty-swap::view-transition-old(root), html.ty-swap::view-transition-new(root) { animation-duration: .34s; animation-timing-function: var(--ease); }
+/* a theme change eases in over the whole page at once (ThemeEase in templates/page/page.js and gallery.js), never
+   from a corner. A colour theme or Apply cross-fades (te-fade). Light ↔ dark is dusk or dawn: the old page dims
+   (dusk) or brightens (dawn) as it fades, and the new one comes up from a little brighter (dusk's afterglow) or a
+   little dimmer (dawn's first light), so the middle reads as twilight, not a mix of two pages; a soft start and a
+   long settle (--ease-day). Without View Transitions, and for hover previews, the colours transition only while
+   html.theme-easing is on, so hovers keep their own pace; :not(#_) outranks a page's "no transitions while switching"
+   rule. Reduced motion: the script switches at once. */
+html.te-fade::view-transition-old(root), html.te-fade::view-transition-new(root) { animation-duration: var(--dur-theme); animation-timing-function: var(--ease); }
+html:is(.te-dusk, .te-dawn)::view-transition-old(root), html:is(.te-dusk, .te-dawn)::view-transition-new(root) { animation-duration: var(--dur-theme-day); animation-timing-function: var(--ease-day); animation-fill-mode: both; }
+html.te-dusk::view-transition-old(root) { animation-name: te-dusk-out; }
+html.te-dusk::view-transition-new(root) { animation-name: te-dusk-in; }
+html.te-dawn::view-transition-old(root) { animation-name: te-dawn-out; }
+html.te-dawn::view-transition-new(root) { animation-name: te-dawn-in; }
+@keyframes te-dusk-out { to { opacity: 0; filter: brightness(.72); } }
+@keyframes te-dusk-in { from { opacity: 0; filter: brightness(1.1); } to { opacity: 1; filter: none; } }
+@keyframes te-dawn-out { to { opacity: 0; filter: brightness(1.3); } }
+@keyframes te-dawn-in { from { opacity: 0; filter: brightness(.86); } to { opacity: 1; filter: none; } }
+/* the gallery's rail is its own layer during the change: only its live picture shows, its colours easing over the
+   same time and curve, so whatever moves in it meanwhile (a hint leaving, a label changing) never shows twice; icons
+   follow their text colour through currentColor, so they carry no transitions of their own */
+html:is(.te-fade, .te-dusk, .te-dawn) .shell > .rail { view-transition-name: te-rail; }
+html:is(.te-fade, .te-dusk, .te-dawn)::view-transition-old(te-rail) { display: none; }
+html:is(.te-fade, .te-dusk, .te-dawn)::view-transition-new(te-rail), html:is(.te-fade, .te-dusk, .te-dawn)::view-transition-group(te-rail) { animation: none; }
+html:is(.te-fade, .te-dusk, .te-dawn) .shell > .rail, html:is(.te-fade, .te-dusk, .te-dawn) .shell > .rail :not(svg, svg *, #_),
+html:is(.te-fade, .te-dusk, .te-dawn) .shell > .rail :not(svg, svg *, #_)::before, html:is(.te-fade, .te-dusk, .te-dawn) .shell > .rail :not(svg, svg *, #_)::after {
+  --te-d: var(--dur-theme); --te-e: var(--ease);
+  transition: background-color var(--te-d) var(--te-e), color var(--te-d) var(--te-e), border-color var(--te-d) var(--te-e),
+    fill var(--te-d) var(--te-e), stroke var(--te-d) var(--te-e), box-shadow var(--te-d) var(--te-e) !important; }
+html:is(.te-dusk, .te-dawn) .shell > .rail, html:is(.te-dusk, .te-dawn) .shell > .rail :not(svg, svg *, #_),
+html:is(.te-dusk, .te-dawn) .shell > .rail :not(svg, svg *, #_)::before, html:is(.te-dusk, .te-dawn) .shell > .rail :not(svg, svg *, #_)::after { --te-d: var(--dur-theme-day); --te-e: var(--ease-day); }
+html.theme-easing, html.theme-easing *:not(#_), html.theme-easing *:not(#_)::before, html.theme-easing *:not(#_)::after {
+  transition: background-color var(--dur-theme) var(--ease), color var(--dur-theme) var(--ease), border-color var(--dur-theme) var(--ease),
+    outline-color var(--dur-theme) var(--ease), fill var(--dur-theme) var(--ease), stroke var(--dur-theme) var(--ease) !important; }
+
+/* ---------- cells: every rows × columns view of coloured cells (heatmap, number matrix, score cells, calendar, item
+   matrix) takes one corner. The radius is --cell-r-k of the cell's shorter side, between --cell-r-min and
+   --cell-r-max (cells under 8 px: a quarter of the side), so a big tile stays nearly rectangular and a tiny one keeps a
+   soft edge. A view writes its cells' shorter side as --cell-s on a .cell-r element and its cells read var(--cell-r);
+   a gapless field rounds only its outer corners, by --cell-field-r. SVG views take the same numbers through
+   Charts.cellR(w, h) / SlimCells.r(w, h). The hover that lifts a cell (references/effects.css, SlimCells in
+   templates/effects/effects.js) scales it by --cell-lift, glides in --cell-glide and dims the other cells by --cell-dim. */
+:root { --cell-r-k: .16; --cell-r-min: 2px; --cell-r-max: 4px; --cell-s: 24px; --cell-r: 3.84px; --cell-field-r: 7px;
+  --cell-lift: 1.06; --cell-glide: .22s; --cell-dim: .18; }
+/* the dim stays slight: a stronger veil makes a dimmed high value read lower than a lit middling one, and on a dark
+   page it greys a pastel */
+:root[data-theme="dark"] { --cell-dim: .13; }
+.cell-r { --cell-r: max(min(calc(var(--cell-s) * .25), var(--cell-r-min)), min(var(--cell-r-max), calc(var(--cell-s) * var(--cell-r-k))));
+  --cell-field-r: calc(var(--cell-r) + 3px); }
+
+/* ---------- tiles: heatmaps and number matrices are one family, so their cells share one set of fills. Light: the
+   score fills themselves (--fill-pos/neg, --d-mid, --lv-*). Dark: calm deep tiles of the same hues (OKLCH L .34–.5,
+   chroma <= .065) that take the light ink of their ground, never bright pastel blocks on navy. One-hue tiles (counts,
+   Cramér's V) mix their hue into the paper after --tile-l / --tile-l0 / --tile-c take it to the dark tile tone:
+   oklch(from HUE calc(l * var(--tile-l) + var(--tile-l0)) min(c, var(--tile-c)) h); light leaves the hue as it is.
+   Read through Charts.tileFill / tileSoft / tileMix and G.tileFill / tileSoft / tileMix; DataTable's score cells use
+   the same dark ramp. */
+:root, [data-theme="light"] { --tile-pos-lo: var(--fill-pos-lo); --tile-pos-hi: var(--fill-pos-hi); --tile-neg-lo: var(--fill-neg-lo);
+  --tile-neg-hi: var(--fill-neg-hi); --tile-mid: var(--d-mid); --tile-na: var(--na-bg);
+  --tile-lv-0: var(--lv-0); --tile-lv-1: var(--lv-1); --tile-lv-2: var(--lv-2); --tile-lv-3: var(--lv-3); --tile-lv-4: var(--lv-4); --tile-l: 1; --tile-l0: 0; --tile-c: 1; }
+:root[data-theme="dark"], [data-theme="dark"] { --tile-pos-lo: oklch(.36 .035 172); --tile-pos-hi: oklch(.5 .06 166);
+  --tile-neg-lo: oklch(.36 .035 4); --tile-neg-hi: oklch(.5 .062 4); --tile-mid: oklch(.34 .03 245); --tile-na: oklch(.31 .025 250);
+  --tile-lv-0: oklch(.295 .018 172); --tile-lv-1: oklch(.34 .03 170); --tile-lv-2: oklch(.39 .04 168); --tile-lv-3: oklch(.445 .05 167); --tile-lv-4: oklch(.5 .06 166);
+  --tile-l: 0; --tile-l0: .5; --tile-c: .065; }
+
+/* ---------- bars: every bar is its own thing. Its colour fades along its own length, palest at its stem (the zero or
+   baseline it grows from) and fullest at its value end; bars are never toned against each other by value. The stem is
+   square, the value end round (--bar-r, or half the bar's thickness when it is thinner). SVG bars take the same numbers
+   through c.bar / c.barFill (templates/charts); an HTML bar adds .bar-fade (or the same mask in its own rule) and keeps
+   painting its own colour: --bar-to names the value end's side (right, left, top, bottom; --bar-at puts a left or top bar's
+   mask at its stem: right / bottom), --bar-size the painted box when the bar is a full-size layer revealed by
+   clip-path (calc(var(--p) * 1%) 100%). --bar-stem is how much of the colour shows at the stem. */
+:root, [data-theme="light"] { --bar-stem: 42%; --bar-r: 5px; }
+:root[data-theme="dark"], [data-theme="dark"] { --bar-stem: 46%; }
+/* the same fade as a mask image per direction, for a kit's own bar rule (mask: var(--bar-fade-right) …) */
+:root, [data-theme] { --bar-fade-right: linear-gradient(to right, rgb(0 0 0 / var(--bar-stem)), #000); --bar-fade-left: linear-gradient(to left, rgb(0 0 0 / var(--bar-stem)), #000);
+  --bar-fade-top: linear-gradient(to top, rgb(0 0 0 / var(--bar-stem)), #000); --bar-fade-bottom: linear-gradient(to bottom, rgb(0 0 0 / var(--bar-stem)), #000); }
+.bar-fade { -webkit-mask: linear-gradient(to var(--bar-to, right), rgb(0 0 0 / var(--bar-stem)), #000) var(--bar-at, 0 0) / var(--bar-size, 100% 100%) no-repeat;
+  mask: linear-gradient(to var(--bar-to, right), rgb(0 0 0 / var(--bar-stem)), #000) var(--bar-at, 0 0) / var(--bar-size, 100% 100%) no-repeat; }

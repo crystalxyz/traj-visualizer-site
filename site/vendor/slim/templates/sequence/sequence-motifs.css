@@ -1,0 +1,375 @@
+/* Progress motifs (sequence-motifs.js). Tokens from references/tokens.css. One hue family in steps (the accent) for
+   the journey, the house pink for a blocked stage, a small warm pennant for milestones; matte fills, no frame lines. */
+.sqm {
+  --af: var(--accent-fill); --ease: cubic-bezier(.22, .8, .24, 1);
+  --m-track: color-mix(in oklab, var(--accent-pastel) 52%, var(--wash));
+  --m-walk: color-mix(in oklab, var(--af) 88%, var(--paper));
+  --m-ink: var(--accent-ink, var(--accent));
+  --m-block: var(--series-4); --m-block-ink: var(--series-4-ink);
+  position: relative; display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; min-height: 0; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+/* the journey card when it is the page's one card (Charts.tip, in <body>): the same tokens as the figure */
+.sqm-cbody { --af: var(--accent-fill); --m-ink: var(--accent-ink, var(--accent)); --m-block: var(--series-4); --m-block-ink: var(--series-4-ink);
+  max-width: 300px; font-size: 12.5px; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; }
+:is(.sqm, .sqm-cbody) [data-st="done"] { --a1: color-mix(in oklab, var(--af) 26%, var(--paper)); --a2: color-mix(in oklab, var(--af) 50%, var(--paper)); --a3: color-mix(in oklab, var(--af) 72%, var(--paper)); --gl: var(--paper); }
+:is(.sqm, .sqm-cbody) [data-st="current"] { --a1: color-mix(in oklab, var(--af) 40%, var(--paper)); --a2: color-mix(in oklab, var(--af) 70%, var(--paper)); --a3: var(--af); --gl: var(--paper); }
+:is(.sqm, .sqm-cbody) [data-st="next"] { --a1: color-mix(in oklab, var(--af) 9%, var(--paper)); --a2: color-mix(in oklab, var(--af) 17%, var(--paper)); --a3: color-mix(in oklab, var(--af) 30%, var(--paper)); --gl: var(--m-ink); }
+:is(.sqm, .sqm-cbody) [data-st="upcoming"] { --a1: color-mix(in oklab, var(--af) 5%, var(--paper)); --a2: color-mix(in oklab, var(--af) 10%, var(--paper)); --a3: color-mix(in oklab, var(--af) 18%, var(--paper)); --gl: var(--ink-3); }
+:is(.sqm, .sqm-cbody) [data-st="blocked"] { --a1: color-mix(in oklab, var(--m-block) 16%, var(--paper)); --a2: color-mix(in oklab, var(--m-block) 32%, var(--paper)); --a3: color-mix(in oklab, var(--m-block) 52%, var(--paper)); --gl: var(--m-block-ink); }
+[data-theme="dark"] .sqm { --m-track: color-mix(in oklab, rgb(var(--hl-rgb)) 22%, var(--paper)); }
+[data-theme="dark"] :is(.sqm, .sqm-cbody) [data-st="done"] { --a1: color-mix(in oklab, var(--af) 30%, var(--paper)); --a2: color-mix(in oklab, var(--af) 56%, var(--paper)); --a3: color-mix(in oklab, var(--af) 80%, var(--paper)); --gl: var(--paper); }
+[data-theme="dark"] :is(.sqm, .sqm-cbody) :is([data-st="upcoming"], [data-st="next"]) { --a1: color-mix(in oklab, var(--af) 10%, var(--paper)); --a2: color-mix(in oklab, var(--af) 18%, var(--paper)); --a3: color-mix(in oklab, var(--af) 30%, var(--paper)); }
+
+/* top: where we are, the key, replay */
+.sqm-top { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 28px; margin-bottom: 6px; font-size: 12.5px; }
+.sqm-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; color: var(--ink-2); }
+.sqm-sum b { color: var(--ink); font-weight: 650; }
+.sqm-muted { color: var(--ink-3); }
+.sqm-key { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-left: auto; color: var(--ink-2); font-size: 12px; }
+.sqm-ki { display: inline-flex; align-items: center; gap: 6px; }
+.sqm-ki i { width: 10px; height: 10px; border-radius: 50%; background: var(--a3); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px color-mix(in oklab, var(--a3) 30%, transparent); }
+.sqm-ki[data-st="next"] i { background: var(--paper); box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--af) 60%, var(--paper)); }
+.sqm-ki-ms svg { width: 11px; height: 16px; overflow: visible; }
+.sqm-rp { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 8px; border: 0; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); font: 500 12px/1 inherit; font-family: inherit; cursor: pointer; transition: background .15s var(--ease), color .15s var(--ease), transform .15s var(--ease); }
+.sqm-rp:hover { background: var(--wash); color: var(--accent); }
+.sqm-rp:active { transform: scale(.95); }
+.sqm-rp svg { width: 12px; height: 12px; fill: currentColor; }
+
+/* the view */
+.sqm-view { position: relative; flex: 1 1 auto; min-height: 0; outline: none; border-radius: 16px; }
+.sqm-view:focus-visible { box-shadow: 0 0 0 3px var(--hl-focus); }
+.sqm-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.sqm-fx, .sqm-labs { position: absolute; inset: 0; pointer-events: none; }
+.sqm-p { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sqm-n { cursor: pointer; transition: opacity .35s var(--ease); transform-box: fill-box; transform-origin: 50% 60%; }
+.sqm-n.on { filter: drop-shadow(0 3px 6px color-mix(in oklab, var(--a3) 45%, transparent)); }
+.sqm-locked .sqm-n:not(.lk), .sqm-locked .sqm-l:not(.lk):not(.sqm-aside) { opacity: .3; }
+.sqm-l, .sqm-today { transition: opacity .35s var(--ease); }
+
+/* shared lines and marks */
+.sqm-tr-base { stroke: var(--m-track); stroke-width: 5; }
+.sqm-tr-plan { stroke: color-mix(in oklab, var(--af) 42%, var(--paper)); stroke-width: 2.6; stroke-dasharray: 0 7; }
+.sqm-walk { stroke: var(--m-walk); stroke-width: 5; }
+.sqm-halo { fill: color-mix(in oklab, var(--a3) 20%, transparent); }
+.sqm-ring { fill: var(--paper); }
+.sqm-core { fill: var(--a3); }
+[data-st="next"] > g > .sqm-core, [data-st="upcoming"] > g > .sqm-core { fill: var(--a1); stroke: var(--a3); stroke-width: 1.8; }
+[data-st="next"] > g > .sqm-core { stroke: color-mix(in oklab, var(--af) 62%, var(--paper)); }
+.sqm-mid { fill: var(--paper); }
+.sqm-glyph { fill: none; stroke: var(--gl); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sqm-num { fill: var(--gl); font: 650 10px/1 var(--f-ui, Inter, system-ui, sans-serif); text-anchor: middle; dominant-baseline: middle; }
+.sqm-bang { fill: var(--m-block-ink); font-size: 12px; font-weight: 750; }
+.sqm [data-st="blocked"] .sqm-bang { fill: color-mix(in oklab, var(--m-block-ink) 78%, var(--ink)); }
+[data-theme="dark"] .sqm [data-st="blocked"] > g > .sqm-core, [data-theme="dark"] .sqm-ki[data-st="blocked"] i { fill: color-mix(in oklab, var(--m-block) 34%, var(--paper)); background: color-mix(in oklab, var(--m-block) 34%, var(--paper)); }
+[data-theme="dark"] .sqm [data-st="blocked"] .sqm-bang { fill: var(--m-block-ink); }
+.sqm-flag { pointer-events: none; }
+.sqm-pole { stroke: color-mix(in oklab, var(--apricot-ink, #a0562c) 70%, var(--paper)); stroke-width: 1.4; stroke-linecap: round; }
+.sqm-pen { fill: var(--apricot, #f2b38a); }
+.sqm-foot { fill: color-mix(in oklab, var(--apricot, #f2b38a) 36%, transparent); }
+.sqm-pw { position: absolute; width: 0; height: 0; pointer-events: none; }
+.sqm-pulse { position: absolute; left: 0; top: 0; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--af) 42%, transparent) 0 46%, color-mix(in srgb, var(--af) 0%, transparent) 70%);
+  animation: sqm-breathe 2.8s ease-in-out infinite; will-change: transform, opacity; }
+/* the page keeps one ambient loop, on its lead figure: the journey's loops rest until the pointer is on the picture */
+.sqm-pulse, .sqm-ripple i, .sqm-sway, .sqm-glint { animation-play-state: paused; }
+.sqm-view:hover :is(.sqm-pulse, .sqm-ripple i, .sqm-sway, .sqm-glint) { animation-play-state: running; }
+@keyframes sqm-breathe { 0%, 100% { transform: scale(.78); opacity: .75; } 50% { transform: scale(1.12); opacity: .3; } }
+.sqm-ripple { position: absolute; left: 0; top: 0; width: var(--d); height: calc(var(--d) * .5); margin: calc(var(--d) / -4) 0 0 calc(var(--d) / -2); }
+.sqm-ripple i { position: absolute; inset: 0; border-radius: 50%; border: 1.6px solid color-mix(in srgb, var(--af) 60%, transparent); animation: sqm-ripple 3.2s ease-out infinite; will-change: transform, opacity; }
+.sqm-ripple i + i { animation-delay: -1.6s; }
+@keyframes sqm-ripple { 0% { transform: scale(.62); opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
+
+/* labels: title, dates, a status word; full words, wrapped, never cut */
+.sqm-l { position: absolute; width: max-content; font-size: 12.5px; line-height: 1.32; text-align: center; pointer-events: auto; cursor: pointer; }
+.sqm-l[data-a="n"] { transform: translate(-50%, -100%); }
+.sqm-l[data-a="s"] { transform: translate(-50%, 0); }
+.sqm-l[data-a="e"] { transform: translate(0, -50%); text-align: left; }
+.sqm-l[data-a="w"] { transform: translate(-100%, -50%); text-align: right; }
+.sqm-l[data-a="c"] { transform: translate(-50%, -50%); }
+.sqm-l b { display: block; font-weight: 600; color: var(--ink); }
+.sqm-l span { display: block; font-size: 11.5px; color: var(--ink-3); }
+.sqm-l em { display: inline-block; white-space: nowrap; margin-top: 3px; padding: 1px 7px; border-radius: 999px; font-style: normal; font-size: 11px; font-weight: 600; line-height: 1.5; }
+.sqm-l .sqm-tag { background: color-mix(in oklab, var(--af) 18%, var(--paper)); color: var(--m-ink); }
+.sqm-l[data-st="blocked"] .sqm-tag { background: color-mix(in oklab, var(--m-block) 22%, var(--paper)); color: var(--m-block-ink); }
+.sqm-l[data-st="next"] .sqm-tag { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--af) 40%, var(--paper)); }
+.sqm-l .sqm-ms { margin-left: 4px; background: color-mix(in oklab, var(--apricot, #f2b38a) 26%, var(--paper)); color: var(--apricot-ink, #8a4a22); }
+.sqm-l[data-st="upcoming"] b, .sqm-l[data-st="next"] b { color: var(--ink-2); }
+.sqm-l.on > b { color: var(--m-ink); }
+.sqm-l[data-st="blocked"].on > b { color: var(--m-block-ink); }
+.sqm-compact { padding: 3px 8px 4px; border-radius: 10px; background: color-mix(in oklab, var(--paper) 92%, transparent); box-shadow: var(--shadow-1); line-height: 1.28; }
+.sqm-compact span { display: inline; margin-left: 6px; }
+.sqm-compact em { margin-top: 2px; margin-left: 6px; }
+.sqm-aside { padding: 0; font-size: 11.5px; line-height: 1.35; color: var(--ink-3); font-style: italic; pointer-events: none; text-align: left; }
+.sqm-aside[data-a="n"] { text-align: center; }
+.sqm-today { position: absolute; transform: translate(-50%, -100%); padding: 1px 7px; border-radius: 999px; background: var(--paper); color: var(--m-ink); font-size: 11px; font-weight: 650; box-shadow: var(--shadow-1); pointer-events: none; }
+.sqm-today[data-a="s"] { transform: translate(-50%, 0); }
+.sqm-today[data-a="w"] { transform: translate(-100%, -50%); }
+.sqm-note { flex: 1 0 100%; margin: 0; color: var(--ink-3); font-size: 12px; }
+.sqm-scrub { touch-action: pan-y; }
+.sqm-scrub.ges-dragging { cursor: grabbing; }
+
+/* the card: hover follows, click pins it so it can be read and copied */
+.sqm-card { position: absolute; left: 0; top: 0; z-index: 3; width: 280px; padding: 10px 13px 11px; border-radius: 13px; background: var(--paper); box-shadow: var(--shadow-2); font-size: 12.5px; line-height: 1.45; pointer-events: none; transition: transform .22s var(--ease), opacity .2s var(--ease); }
+.sqm-card.pinned { pointer-events: auto; user-select: text; box-shadow: var(--shadow-2), 0 0 0 2px color-mix(in oklab, var(--af) 34%, transparent); }
+.sqm-card p, .sqm-cbody p { margin: 6px 0 0; color: var(--ink-2); }
+.sqm-ch { display: flex; align-items: baseline; gap: 8px; justify-content: space-between; }
+.sqm-ch b { font-size: 13.5px; }
+.sqm-cd { margin-top: 2px; font-size: 11.5px; color: var(--ink-3); }
+.sqm-chip { flex: none; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--a1); color: var(--m-ink); }
+.sqm-chip[data-st="blocked"] { color: var(--m-block-ink); }
+.sqm-chip[data-st="upcoming"] { color: var(--ink-2); }
+.sqm-why { padding: 6px 9px; border-radius: 9px; background: color-mix(in oklab, var(--m-block) 12%, var(--paper)); }
+.sqm-why b { color: var(--m-block-ink); font-weight: 600; }
+.sqm-cms { color: var(--apricot-ink, #8a4a22) !important; font-weight: 600; }
+
+/* stem: a tapered vine (fills come from gradients in the drawing), sap running to today, leaves in a breeze */
+.sqm-sapdot { position: absolute; left: 0; top: 0; width: calc(var(--s) * 3.4); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) * -1.7); border-radius: 50%; opacity: 0; pointer-events: none; will-change: transform, opacity;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--paper) 92%, transparent), color-mix(in oklab, var(--paper) 0%, transparent)); }
+[data-theme="dark"] .sqm-sapdot { background: radial-gradient(closest-side, color-mix(in oklab, var(--ink) 75%, transparent), color-mix(in oklab, var(--ink) 0%, transparent)); }
+.sqm-tendril { stroke: color-mix(in oklab, var(--af) 36%, var(--paper)); stroke-width: 1.6; }
+.sqm-rootlet { stroke: color-mix(in oklab, var(--af) 56%, var(--paper)); stroke-width: 1.3; }
+.sqm-ki-bloom svg { width: 13px; height: 13px; }
+.sqm-ki-bloom .sqm-bloom path { fill: color-mix(in oklab, var(--apricot, #f2b38a) 80%, var(--paper)); }
+.sqm-twig { fill: none; stroke: color-mix(in oklab, var(--af) 40%, var(--paper)); stroke-width: 1.8; stroke-linecap: round; }
+[data-st="next"] > .sqm-twig, [data-st="upcoming"] > .sqm-twig { stroke: color-mix(in oklab, var(--af) 24%, var(--paper)); }
+.sqm-sway { animation: sqm-sway 6s ease-in-out infinite; }
+@keyframes sqm-sway { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.6deg); } }
+[data-st="next"] .sqm-leaf, [data-st="upcoming"] .sqm-leaf { stroke: color-mix(in oklab, var(--af) 48%, var(--paper)); stroke-width: 1.1; }
+[data-st="blocked"] .sqm-leaf { stroke: color-mix(in oklab, var(--m-block) 50%, var(--paper)); stroke-width: .8; }
+.sqm-rib { fill: none; stroke: color-mix(in oklab, var(--paper) 72%, transparent); stroke-width: 1.1; stroke-linecap: round; }
+.sqm-vein { fill: none; stroke: color-mix(in oklab, var(--paper) 50%, transparent); stroke-width: .8; stroke-linecap: round; }
+.sqm-fold { fill: none; stroke: color-mix(in oklab, var(--af) 40%, var(--paper)); stroke-width: 1; stroke-linecap: round; }
+.sqm-leaf-bang { font-size: 11px; }
+.sqm-bud { fill: var(--a3); stroke: var(--paper); stroke-width: 1.4; }
+.sqm-tip { fill: color-mix(in oklab, var(--af) 70%, var(--paper)); stroke: var(--paper); stroke-width: 1.4; }
+.sqm-bloom-c { fill: color-mix(in oklab, var(--apricot, #f2b38a) 30%, var(--paper)); }
+[data-theme="dark"] .sqm-rib { stroke: color-mix(in oklab, var(--paper) 55%, transparent); }
+
+/* footprints */
+.sqm-ribbon { stroke: color-mix(in oklab, var(--accent-pastel) 26%, var(--paper-2)); stroke-width: 26; }
+[data-theme="dark"] .sqm-ribbon { stroke: color-mix(in oklab, rgb(var(--hl-rgb)) 10%, var(--paper-2)); }
+.sqm-fp-plan { stroke-dasharray: 0 9; }
+.sqm-print ellipse { fill: var(--a3); }
+.sqm-rest { fill: var(--a2); stroke: var(--paper); stroke-width: 2; }
+[data-st="next"] .sqm-rest, [data-st="upcoming"] .sqm-rest { fill: var(--paper); stroke: var(--a3); stroke-width: 1.6; }
+[data-st="blocked"] .sqm-rest { fill: var(--a2); }
+.sqm-rest-sh { fill: color-mix(in oklab, var(--a3) 22%, transparent); }
+[data-st="done"] .sqm-rest + .sqm-glyph, .sqm-rest ~ .sqm-glyph { stroke: var(--paper); }
+.sqm-fence path { stroke: color-mix(in oklab, var(--m-block) 70%, var(--paper)); stroke-width: 3; stroke-linecap: round; fill: none; }
+.sqm-fence circle { fill: color-mix(in oklab, var(--m-block) 80%, var(--paper)); }
+
+/* stairs */
+.sqm-floor { fill: color-mix(in oklab, var(--af) 10%, var(--paper-2)); }
+.sqm-front { fill: var(--a2); }
+.sqm-tread { fill: var(--a1); }
+.sqm-side { fill: var(--a3); }
+[data-st="current"] .sqm-front { fill: var(--a1); }
+[data-st="current"] .sqm-tread { fill: color-mix(in oklab, var(--af) 22%, var(--paper)); }
+.sqm-front-done { fill: var(--a2); }
+.sqm-tread-done { fill: var(--a1); }
+.sqm-riser { fill: color-mix(in oklab, var(--m-ink) 82%, var(--a2)); font: 550 11px/1 var(--f-ui, Inter, system-ui, sans-serif); }
+[data-st="next"] .sqm-riser, [data-st="upcoming"] .sqm-riser { fill: var(--ink-3); }
+[data-st="blocked"] .sqm-riser { fill: var(--m-block-ink); }
+.sqm-stair-ck { stroke: var(--m-ink); opacity: .75; }
+.sqm-figure .sqm-fig-sh { fill: color-mix(in oklab, var(--ink) 16%, transparent); }
+.sqm-fig-b, .sqm-fig-h { fill: var(--m-ink); }
+[data-theme="dark"] .sqm-fig-b, [data-theme="dark"] .sqm-fig-h { fill: color-mix(in oklab, var(--af) 50%, white); }
+
+/* garden maze */
+.sqm-hedge { fill: color-mix(in oklab, var(--mint, #9fd8c0) 24%, var(--paper)); }
+[data-theme="dark"] .sqm-hedge { fill: color-mix(in oklab, var(--mint, #9fd8c0) 12%, var(--paper)); }
+.sqm-corr { fill: none; stroke: var(--paper); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+.sqm-corr-side { stroke-width: 22; }
+.sqm-maze-plan { stroke-dasharray: 0 8; }
+.sqm-dead { stroke: color-mix(in oklab, var(--af) 40%, var(--paper)); stroke-width: 3; stroke-dasharray: 5 5; }
+.sqm-detour { stroke: color-mix(in oklab, var(--m-block) 50%, var(--paper)); stroke-dasharray: 0 7; }
+.sqm-x path { stroke: color-mix(in oklab, var(--af) 60%, var(--paper)); stroke-width: 2; stroke-linecap: round; }
+.sqm-gate path { fill: none; stroke: color-mix(in oklab, var(--apricot, #f2b38a) 80%, var(--paper)); stroke-width: 3.2; stroke-linecap: round; }
+.sqm-gate .sqm-gate-in { stroke: color-mix(in oklab, var(--apricot, #f2b38a) 36%, var(--paper)); stroke-width: 2; }
+
+/* footprints, one per stage: sole and toes; strokes stay 1.5 px at any size */
+.sqm-fp > *, .sqm-fp-out > *, .sqm-fp-fill > * { vector-effect: non-scaling-stroke; }
+.sqm-fp > * { fill: var(--a2); }
+[data-st="done"] .sqm-fp > * { fill: color-mix(in oklab, var(--af) 66%, var(--paper)); }
+.sqm-fp-out > * { fill: var(--a1); stroke: var(--a3); stroke-width: 1.5px; }
+.sqm-fp-fill > * { fill: var(--a3); }
+[data-st="next"] .sqm-fp > * { fill: var(--paper); stroke: color-mix(in oklab, var(--af) 66%, var(--paper)); stroke-width: 1.5px; stroke-dasharray: 4 3.2; }
+[data-st="upcoming"] .sqm-fp > * { fill: color-mix(in oklab, var(--af) 6%, var(--paper)); stroke: color-mix(in oklab, var(--af) 38%, var(--paper)); stroke-width: 1.2px; stroke-dasharray: 1.5 3; stroke-linecap: round; }
+[data-st="blocked"] .sqm-fp > * { fill: color-mix(in oklab, var(--m-block) 34%, var(--paper)); stroke: color-mix(in oklab, var(--m-block) 60%, var(--paper)); stroke-width: 1.2px; }
+.sqm-fp-sh { fill: color-mix(in oklab, var(--a3) 11%, transparent); }
+[data-st="next"] .sqm-fp-sh, [data-st="upcoming"] .sqm-fp-sh { fill: none; }
+.sqm-fp-ck { stroke: var(--paper); stroke-width: 2.2; }
+.sqm-fp-bang { font-size: 13px; }
+.sqm-hurdle-post { stroke: color-mix(in oklab, var(--m-block) 78%, var(--ink) 8%); stroke-width: 2.2; stroke-linecap: round; }
+.sqm-hurdle-bar { stroke: color-mix(in oklab, var(--m-block) 66%, var(--paper)); stroke-width: 4; stroke-linecap: round; }
+.sqm-hurdle-sh { fill: color-mix(in oklab, var(--ink) 10%, transparent); }
+.sqm[data-motif="prints"] .sqm-n.on { filter: drop-shadow(0 3px 5px color-mix(in oklab, var(--a3) 40%, transparent)); }
+
+/* stairs: a tread lights where the figure lands */
+.sqm-flash { fill: color-mix(in oklab, var(--paper) 70%, var(--af)); opacity: 0; pointer-events: none; }
+
+/* climbing line over the stairs */
+.sqm-climb-plan { stroke: color-mix(in oklab, var(--af) 46%, var(--paper)); stroke-width: 2.4; stroke-dasharray: 0 7; }
+.sqm-climb-walk { stroke-width: 3; }
+.sqm-hill { fill: color-mix(in oklab, var(--af) 24%, var(--paper)); opacity: .8; pointer-events: none; }
+.sqm[data-motif="stairs"] [data-st="blocked"] .sqm-front, .sqm[data-motif="climb"] [data-st="blocked"] .sqm-front { fill: color-mix(in oklab, var(--m-block) 14%, var(--paper)); }
+.sqm[data-motif="stairs"] [data-st="blocked"] .sqm-tread, .sqm[data-motif="climb"] [data-st="blocked"] .sqm-tread { fill: color-mix(in oklab, var(--m-block) 40%, var(--paper)); }
+.sqm[data-motif="stairs"] [data-st="blocked"] .sqm-side, .sqm[data-motif="climb"] [data-st="blocked"] .sqm-side { fill: color-mix(in oklab, var(--m-block) 34%, var(--paper)); }
+.sqm-nose { fill: var(--paper); stroke: color-mix(in oklab, var(--af) 60%, var(--paper)); stroke-width: 1.6; }
+[data-st="done"] > .sqm-nose, [data-st="current"] > .sqm-nose { fill: var(--m-walk); stroke: var(--paper); }
+[data-st="blocked"] > .sqm-nose { stroke: color-mix(in oklab, var(--m-block) 70%, var(--paper)); }
+
+/* maze of tries */
+.sqm[data-motif="dfs"] .sqm-hedge { fill: color-mix(in oklab, var(--mint, #9fd8c0) 40%, var(--paper)); }
+.sqm-hedge-dots circle { fill: color-mix(in oklab, var(--mint, #9fd8c0) 58%, var(--paper)); opacity: .24; }
+.sqm-hedge-dots2 circle { fill: color-mix(in oklab, var(--mint, #9fd8c0) 26%, var(--paper)); opacity: .28; }
+.sqm-hedge-rim { fill: none; stroke: color-mix(in oklab, var(--mint, #9fd8c0) 62%, var(--mint-deep, #197963) 10%); stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.sqm-corr-sh { fill: none; stroke: color-mix(in oklab, var(--mint, #9fd8c0) 46%, color-mix(in oklab, var(--ink) 8%, var(--paper))); stroke-linecap: round; stroke-linejoin: round; }
+[data-theme="dark"] .sqm[data-motif="dfs"] .sqm-hedge { fill: color-mix(in oklab, var(--mint-deep, #9be3c8) 16%, var(--paper)); }
+[data-theme="dark"] .sqm-hedge-dots circle { fill: color-mix(in oklab, var(--mint-deep, #9be3c8) 10%, var(--paper)); opacity: .45; }
+[data-theme="dark"] .sqm-hedge-dots2 circle { fill: color-mix(in oklab, var(--mint-deep, #9be3c8) 22%, var(--paper)); opacity: .35; }
+[data-theme="dark"] .sqm-hedge-rim { stroke: color-mix(in oklab, var(--mint-deep, #9be3c8) 30%, var(--paper)); }
+[data-theme="dark"] .sqm-corr-sh { stroke: color-mix(in oklab, black 30%, var(--paper)); }
+[data-theme="dark"] .sqm[data-motif="dfs"] .sqm-corr { stroke: color-mix(in oklab, var(--ink) 8%, var(--paper)); }
+.sqm-maze-walk { stroke-width: 4.4; }
+.sqm { --m-x: color-mix(in oklab, var(--apricot-deep, #9a5718) 34%, color-mix(in oklab, var(--ink-3) 62%, var(--paper))); }
+.sqm-tried { stroke: color-mix(in oklab, var(--apricot-deep, #9a5718) 18%, color-mix(in oklab, var(--ink-3) 46%, var(--paper))); stroke-width: 2.4; stroke-dasharray: 6 5; }
+[data-theme="dark"] .sqm { --m-x: color-mix(in oklab, var(--apricot-deep) 40%, var(--ink-2)); }
+[data-theme="dark"] .sqm-tried { stroke: color-mix(in oklab, var(--apricot-deep) 24%, color-mix(in oklab, var(--ink-3) 60%, var(--paper))); }
+.sqm-hit { fill: none; stroke: transparent; pointer-events: stroke; }
+.sqm-xm path { fill: none; stroke: var(--m-x); stroke-width: 2.6; stroke-linecap: round; }
+.sqm-xm .sqm-xm-halo { stroke: var(--paper); stroke-width: 6.5; opacity: .9; }
+.sqm-xm { transform-box: fill-box; transform-origin: center; }
+.sqm-try.on .sqm-tried, .sqm-try.lk .sqm-tried { stroke: color-mix(in oklab, var(--ink-3) 70%, var(--paper)); }
+.sqm-explorer { pointer-events: none; }
+.sqm-ex-h { fill: color-mix(in oklab, var(--af) 26%, transparent); }
+.sqm-ex-c { fill: var(--m-walk); stroke: var(--paper); stroke-width: 2; }
+.sqm-tl { padding: 2px 8px 3px; border-radius: 9px; background: color-mix(in oklab, var(--paper) 90%, transparent); font-size: 11.5px; line-height: 1.3; color: var(--ink-2); text-align: left; }
+.sqm-tl b { font-weight: 550; color: var(--ink-2); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--ink-3) 55%, transparent); text-decoration-thickness: 1px; }
+.sqm-tl[data-a="n"], .sqm-tl[data-a="s"] { text-align: center; }
+.sqm-tl.on b, .sqm-tl.lk b { color: var(--ink); }
+.sqm-ki-x svg { width: 14px; height: 14px; overflow: visible; }
+.sqm-chip[data-st="tried"] { background: color-mix(in oklab, var(--ink-3) 14%, var(--paper)); color: var(--ink-2); }
+.sqm-why-x { background: color-mix(in oklab, var(--ink-3) 9%, var(--paper)) !important; }
+.sqm-why-x b { color: var(--ink-2) !important; }
+.sqm-ctr { color: var(--ink-3) !important; font-size: 12px; }
+
+/* stepping stones: a stream with drifting glints, two sandy banks, river stones in layers */
+.sqm[data-motif="stones"] {
+  --st-water-1: color-mix(in oklab, var(--sky-deep, #2f6f9f) 15%, color-mix(in oklab, var(--mint, #a9dccb) 26%, var(--paper))); --st-water-2: color-mix(in oklab, var(--sky-deep, #2f6f9f) 24%, color-mix(in oklab, var(--mint, #a9dccb) 22%, var(--paper)));
+  --st-shadow: color-mix(in oklab, var(--sky-deep, #2f6f9f) 40%, color-mix(in oklab, var(--mint, #a9dccb) 30%, var(--paper)));
+  --st-sand: color-mix(in oklab, var(--apricot, #f6cfa8) 44%, var(--paper)); --st-sand-wet: color-mix(in oklab, var(--apricot, #f6cfa8) 50%, color-mix(in oklab, var(--ink) 12%, var(--paper)));
+  --st-grass: color-mix(in oklab, var(--mint-deep, #197963) 40%, var(--mint, #a9dccb));
+}
+[data-theme="dark"] .sqm[data-motif="stones"] {
+  --st-water-1: color-mix(in oklab, var(--sky-deep) 8%, color-mix(in oklab, var(--mint-deep) 5%, var(--paper))); --st-water-2: color-mix(in oklab, var(--sky-deep) 13%, color-mix(in oklab, var(--mint-deep) 6%, var(--paper)));
+  --st-shadow: color-mix(in oklab, black 34%, var(--paper));
+  --st-sand: color-mix(in oklab, var(--apricot-deep) 22%, var(--paper)); --st-sand-wet: color-mix(in oklab, var(--apricot-deep) 12%, var(--paper));
+  --st-grass: color-mix(in oklab, var(--mint-deep) 50%, var(--paper));
+}
+.sqm-glint { fill: none; stroke: color-mix(in oklab, var(--paper) 80%, var(--sky-deep, #2f6f9f)); stroke-width: 1.4; stroke-linecap: round; opacity: 0; animation: sqm-glint 9s ease-in-out infinite; }
+[data-theme="dark"] .sqm-glint { stroke: color-mix(in oklab, var(--sky-deep) 34%, var(--paper)); }
+@keyframes sqm-glint { 0% { transform: translateX(-18px); opacity: 0; } 30%, 60% { opacity: .9; } 100% { transform: translateX(26px); opacity: 0; } }
+.sqm-bank { fill: var(--st-sand); }
+.sqm-bank-wet { fill: var(--st-sand-wet); }
+.sqm-tuft { fill: none; stroke: var(--st-grass); stroke-width: 1.6; stroke-linecap: round; }
+.sqm-foam-edge { fill: none; stroke: color-mix(in oklab, var(--paper) 78%, var(--sky-deep, #2f6f9f)); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 18 7 30 9; opacity: .8; }
+.sqm-pebbles ellipse { fill: color-mix(in oklab, var(--apricot, #f6cfa8) 22%, color-mix(in oklab, var(--ink) 22%, var(--paper))); }
+[data-theme="dark"] .sqm-foam-edge { stroke: color-mix(in oklab, var(--sky-deep) 30%, var(--paper)); }
+[data-theme="dark"] .sqm-pebbles ellipse { fill: color-mix(in oklab, var(--ink) 26%, var(--paper)); }
+.sqm-stones-x {}
+.sqm[data-motif="stones"] [data-st] { --s-top: color-mix(in oklab, var(--apricot, #f6cfa8) 16%, color-mix(in oklab, var(--ink) 12%, var(--paper))); --s-side: color-mix(in oklab, var(--apricot, #f6cfa8) 12%, color-mix(in oklab, var(--ink) 28%, var(--paper))); --s-wet: color-mix(in oklab, var(--ink) 46%, var(--st-water-2)); }
+.sqm[data-motif="stones"] [data-st="done"] { --s-top: color-mix(in oklab, var(--apricot, #f6cfa8) 18%, color-mix(in oklab, var(--ink) 8%, var(--paper))); }
+.sqm[data-motif="stones"] [data-st="current"] { --s-top: color-mix(in oklab, var(--af) 34%, color-mix(in oklab, var(--ink) 8%, var(--paper))); --s-side: color-mix(in oklab, var(--af) 30%, color-mix(in oklab, var(--ink) 26%, var(--paper))); }
+[data-theme="dark"] .sqm[data-motif="stones"] [data-st] { --s-top: color-mix(in oklab, var(--apricot-deep) 8%, color-mix(in oklab, var(--ink) 25%, var(--paper))); --s-side: color-mix(in oklab, var(--ink) 18%, var(--paper)); --s-wet: color-mix(in oklab, black 26%, var(--paper)); }
+[data-theme="dark"] .sqm[data-motif="stones"] [data-st="done"] { --s-top: color-mix(in oklab, var(--apricot-deep) 8%, color-mix(in oklab, var(--ink) 32%, var(--paper))); }
+[data-theme="dark"] .sqm[data-motif="stones"] [data-st="current"] { --s-top: color-mix(in oklab, var(--af) 50%, var(--paper)); --s-side: color-mix(in oklab, var(--af) 26%, var(--paper)); }
+.sqm-st-shadow { fill: var(--st-shadow); opacity: .55; }
+.sqm-st-ring { fill: none; stroke: color-mix(in oklab, var(--paper) 88%, var(--sky-deep, #2f6f9f)); stroke-width: 1.3; stroke-linecap: round; opacity: .85; }
+.sqm-st-ring2 { opacity: .45; }
+[data-theme="dark"] .sqm-st-ring { stroke: color-mix(in oklab, var(--sky-deep) 30%, var(--paper)); }
+.sqm-st-wet { fill: var(--s-wet); }
+.sqm-st-side { fill: var(--s-side); }
+.sqm-st-top { fill: var(--s-top); }
+.sqm-st-lit { fill: var(--paper); opacity: .42; }
+.sqm-st-facet { fill: var(--paper); opacity: .2; }
+.sqm-st-crease { fill: none; stroke: var(--s-side); stroke-width: 1; stroke-linecap: round; opacity: .55; }
+.sqm-st-next { fill: none; stroke: color-mix(in oklab, var(--af) 70%, var(--paper)); stroke-width: 1.5; stroke-dasharray: 1.5 4.5; stroke-linecap: round; }
+.sqm-st-dark { fill: var(--ink); opacity: .08; }
+.sqm-st-speck circle { fill: var(--s-side); opacity: .7; }
+.sqm-st-sheet { fill: var(--st-water-2); opacity: .62; }
+.sqm-foam { fill: none; stroke: color-mix(in oklab, var(--paper) 90%, var(--sky-deep, #2f6f9f)); stroke-width: 1.5; stroke-linecap: round; }
+.sqm-buoy-b { fill: color-mix(in oklab, var(--m-block) 62%, var(--paper)); }
+.sqm-buoy-r { stroke: color-mix(in oklab, var(--paper) 70%, var(--sky-deep, #2f6f9f)); stroke-width: 1.4; stroke-linecap: round; }
+.sqm-buoy .sqm-bang { font-size: 8.5px; fill: var(--paper); }
+.sqm-on-stone circle { fill: var(--m-walk); stroke: color-mix(in oklab, var(--paper) 80%, transparent); stroke-width: 1.2; }
+.sqm-on-stone .sqm-glyph { stroke: var(--paper); stroke-width: 1.8; }
+.sqm-stone-num { fill: color-mix(in oklab, var(--ink) 52%, var(--paper)); }
+.sqm-land-ring { fill: none; stroke: color-mix(in oklab, var(--paper) 80%, var(--sky-deep, #2f6f9f)); stroke-width: 1.6; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+.sqm-hop-plan { stroke: color-mix(in oklab, var(--af) 40%, var(--paper)); stroke-width: 2; stroke-dasharray: 0 7; }
+.sqm-hop-dots circle { fill: color-mix(in oklab, var(--af) 92%, var(--ink) 8%); }
+.sqm[data-motif="stones"] .sqm-ripple { height: calc(var(--d) * .42); margin-top: calc(var(--d) * -.21); }
+
+/* mountain trail: sky, ranges, a lit and a shaded face, snow, foothills and trees, a trail bed in the slope */
+.sqm[data-motif="trail"] {
+  --tr-sky1: color-mix(in oklab, var(--sky-deep, #2f6f9f) 15%, var(--paper)); --tr-sky2: color-mix(in oklab, var(--apricot, #f6cfa8) 14%, var(--paper));
+  --tr-far2: color-mix(in oklab, var(--sky-deep, #2f6f9f) 13%, var(--paper)); --tr-far1: color-mix(in oklab, var(--sky-deep, #2f6f9f) 17%, color-mix(in oklab, var(--mint, #a9dccb) 22%, var(--paper)));
+  --tr-lit1: color-mix(in oklab, var(--sky-deep, #2f6f9f) 11%, var(--paper)); --tr-lit2: color-mix(in oklab, var(--sky-deep, #2f6f9f) 16%, color-mix(in oklab, var(--mint, #a9dccb) 32%, var(--paper)));
+  --tr-sh1: color-mix(in oklab, var(--sky-deep, #2f6f9f) 27%, var(--paper)); --tr-sh2: color-mix(in oklab, var(--sky-deep, #2f6f9f) 28%, color-mix(in oklab, var(--mint, #a9dccb) 34%, var(--paper)));
+  --tr-snow: var(--paper); --tr-snow-sh: color-mix(in oklab, var(--sky-deep, #2f6f9f) 13%, var(--paper));
+  --tr-hill1: color-mix(in oklab, var(--mint, #a9dccb) 66%, var(--paper)); --tr-hill2: color-mix(in oklab, var(--mint, #a9dccb) 48%, var(--paper));
+  --tr-tree: color-mix(in oklab, var(--mint-deep, #197963) 42%, var(--mint, #a9dccb)); --tr-tree-lit: color-mix(in oklab, var(--mint-deep, #197963) 18%, var(--mint, #a9dccb));
+  --tr-bed: color-mix(in oklab, var(--apricot, #f6cfa8) 42%, var(--paper)); --tr-bed-edge: color-mix(in oklab, var(--apricot-deep, #9a5718) 22%, var(--tr-lit2));
+  --tr-gully: color-mix(in oklab, var(--sky-deep, #2f6f9f) 30%, var(--paper)); --tr-sun: color-mix(in oklab, var(--apricot, #f6cfa8) 56%, var(--paper));
+}
+[data-theme="dark"] .sqm[data-motif="trail"] {
+  --tr-sky1: color-mix(in oklab, var(--sky-deep) 4%, var(--paper)); --tr-sky2: color-mix(in oklab, var(--sky-deep) 11%, var(--paper));
+  --tr-far2: color-mix(in oklab, var(--sky-deep) 14%, var(--paper)); --tr-far1: color-mix(in oklab, var(--sky-deep) 10%, color-mix(in oklab, var(--mint-deep) 6%, var(--paper)));
+  --tr-lit1: color-mix(in oklab, var(--sky-deep) 30%, var(--paper)); --tr-lit2: color-mix(in oklab, var(--sky-deep) 16%, color-mix(in oklab, var(--mint-deep) 10%, var(--paper)));
+  --tr-sh1: color-mix(in oklab, var(--sky-deep) 13%, var(--paper)); --tr-sh2: color-mix(in oklab, var(--sky-deep) 7%, var(--paper));
+  --tr-snow: color-mix(in oklab, var(--ink) 74%, var(--paper)); --tr-snow-sh: color-mix(in oklab, var(--ink) 40%, var(--paper));
+  --tr-hill1: color-mix(in oklab, var(--mint-deep) 24%, var(--paper)); --tr-hill2: color-mix(in oklab, var(--mint-deep) 17%, var(--paper));
+  --tr-tree: color-mix(in oklab, var(--mint-deep) 34%, var(--paper)); --tr-tree-lit: color-mix(in oklab, var(--mint-deep) 50%, var(--paper));
+  --tr-bed: color-mix(in oklab, var(--apricot-deep) 30%, var(--paper)); --tr-bed-edge: color-mix(in oklab, black 25%, var(--paper));
+  --tr-gully: color-mix(in oklab, black 22%, var(--paper)); --tr-sun: color-mix(in oklab, var(--ink) 50%, var(--paper));
+}
+.sqm-sun { fill: var(--tr-sun); opacity: .45; }
+.sqm-far2 { fill: var(--tr-far2); }
+.sqm-far1 { fill: var(--tr-far1); }
+.sqm-gully path { fill: none; stroke: var(--tr-gully); stroke-linecap: round; opacity: .6; }
+.sqm-rib path { fill: none; stroke: var(--tr-lit1); stroke-width: 1.2; stroke-linecap: round; opacity: .45; }
+.sqm-snow { fill: var(--tr-snow); }
+.sqm-snow-sh { fill: var(--tr-snow-sh); }
+.sqm-hill1 { fill: var(--tr-hill1); }
+.sqm-hill2 { fill: var(--tr-hill2); }
+.sqm-tree { fill: var(--tr-tree); }
+.sqm-tree-lit { fill: var(--tr-tree-lit); }
+.sqm-trunk { stroke: color-mix(in oklab, var(--apricot-deep, #9a5718) 40%, var(--tr-tree)); stroke-width: 1.4; stroke-linecap: round; }
+.sqm-bed { fill: var(--tr-bed); }
+.sqm-bed-edge { fill: var(--tr-bed-edge); opacity: 1; }
+.sqm-trod { fill: color-mix(in oklab, var(--af) 88%, var(--ink) 6%); }
+.sqm-bed-trod { fill: color-mix(in oklab, var(--apricot-deep, #9a5718) 14%, var(--tr-bed)); }
+[data-theme="dark"] .sqm-trod { fill: var(--af); }
+[data-theme="dark"] .sqm-bed-trod { fill: color-mix(in oklab, var(--apricot-deep) 40%, var(--paper)); }
+.sqm-trail-plan { stroke: color-mix(in oklab, var(--af) 60%, var(--paper)); stroke-width: 2; stroke-dasharray: 0 6; }
+.sqm[data-motif="dfs"] .sqm-tl { background: none; padding: 0; text-shadow: 0 0 2px var(--paper), 0 0 3px var(--paper), 0 0 6px var(--paper); }
+/* map labels: words on the picture with a soft paper halo, no cards */
+.sqm[data-motif="trail"] .sqm-compact, .sqm-maplab.sqm-compact { padding: 0; background: none; box-shadow: none; border-radius: 0;
+  text-shadow: 0 0 2px var(--paper), 0 0 3px var(--paper), 0 0 6px var(--paper), 0 0 10px color-mix(in oklab, var(--paper) 70%, transparent); }
+.sqm[data-motif="trail"] .sqm-compact em, .sqm-maplab.sqm-compact em { text-shadow: none; }
+
+/* puzzle */
+.sqm-piece { fill: var(--a2); stroke: var(--paper); stroke-width: 2; }
+[data-st="next"] .sqm-piece, [data-st="upcoming"] .sqm-piece { fill: var(--a1); stroke: var(--a3); stroke-width: 1.4; stroke-dasharray: 0 5; stroke-linecap: round; }
+[data-st="current"] .sqm-piece { fill: var(--a1); }
+.sqm-pz-done { fill: var(--a2); }
+.sqm-pz-sh { fill: color-mix(in oklab, var(--af) 16%, transparent); }
+
+@media (prefers-reduced-motion: reduce) { .sqm-pulse, .sqm-ripple i, .sqm-sway, .sqm-glint { animation: none; } .sqm-sapdot { display: none; } .sqm-glint { opacity: .6; } }
+body.calm .sqm-pulse, body.calm .sqm-ripple i, body.calm .sqm-sway, body.calm .sqm-glint { animation: none; }
+body.calm .sqm-sapdot { display: none; }
+body.calm .sqm-glint { opacity: .6; }
+[data-theme="dark"] .sqm-pen, [data-theme="dark"] .sqm-bloom ellipse { fill: color-mix(in oklab, #f6b88e 86%, white); }
+[data-theme="dark"] .sqm-pole { stroke: color-mix(in oklab, #f6b88e 60%, white); }
+[data-theme="dark"] .sqm-gate path { stroke: color-mix(in oklab, #f6b88e 80%, white); }
